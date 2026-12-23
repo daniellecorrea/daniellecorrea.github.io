@@ -119,6 +119,7 @@ dt { font-weight: 700; }
 .cert-list li::before { content: ""; flex: 0 0 .36rem; height: .36rem; border-radius: .1rem; background: var(--accent); }
 .contact-section { background: radial-gradient(ellipse at 0% 110%, #1a4549, transparent 65%), var(--bg); }
 .contact-actions { margin-top: 1.15rem; }
+.resume-downloads { margin-top: 2rem; }
 .footer { display: flex; justify-content: space-between; gap: .4rem 1.5rem; flex-wrap: wrap; padding-block: 1.2rem; border-top: 1px solid var(--border); color: var(--ink-muted); font-size: .83rem; }
 
 @media (max-width: 58rem) {
