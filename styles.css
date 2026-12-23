@@ -86,7 +86,8 @@ dt { font-weight: 700; }
 .about-section { background: var(--surface); border-block: 1px solid var(--border); }
 .contact-section { background: var(--accent); color: var(--surface); }
 .contact-section .section-head p { color: var(--accent-soft); }
-.contact-button { color: var(--surface); border-color: var(--surface); margin-top: 1.15rem; }
+.contact-actions { margin-top: 1.15rem; }
+.contact-button { color: var(--surface); border-color: var(--surface); }
 .contact-button:hover { color: var(--accent); }
 .contact-button:focus-visible { outline-color: var(--surface); }
 .footer { display: flex; justify-content: space-between; gap: .4rem 1.5rem; flex-wrap: wrap; padding-block: 1.2rem; color: var(--ink-muted); font-size: .83rem; }
