@@ -25,8 +25,21 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="wrap hero" aria-labelledby="titulo">
-      <div>
+    <section class="hero-banner" aria-labelledby="titulo">
+      <svg class="hero-grafismo" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="grafismo-hero" width="124" height="124" patternUnits="userSpaceOnUse" fill="none" stroke="#e0a458">
+            <path d="M62 0 124 62 62 124 0 62ZM62 18 106 62 62 106 18 62ZM62 37 87 62 62 87 37 62Z"/>
+            <path d="M0 26h13v-13h13V0m72 0v13h13v13h13M0 98h13v13h13v13m72 0v-13h13V98h13"/>
+          </pattern>
+          <pattern id="grafismo-friso" width="92" height="16" patternUnits="userSpaceOnUse" fill="none" stroke="#e0a458">
+            <path d="M0 8h15l8-6 8 6-8 6-8-6m16 0h11V4h8v8h8V8h3l8-6 8 6-8 6-8-6m16 0h15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grafismo-hero)"/>
+      </svg>
+      <div class="wrap hero">
+        <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> Portfólio profissional</p>
         <h1 id="titulo">Danielle Corrêa<span>.</span></h1>
         <p class="hero-headline">Tecnologia | Negócios | Projetos &amp; Implantação | Gestão de Processos | Qualidade de Software</p>
@@ -36,23 +49,108 @@
           <div><dt>Testes e QA</dt><dd>9 <small>anos</small></dd></div>
         </dl>
         <div class="actions">
-          <a class="button primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
-          <a class="button" href="https://github.com/daniellecorrea">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#projetos">Ver meu trabalho <span aria-hidden="true">↓</span></a>
+          <a class="button" href="assets/Danielle-Soares-Curriculo-Tecnico.pdf" download>Currículo Técnico (PDF)</a>
+          <a class="button" href="assets/Danielle-Soares-Curriculo-Processos.pdf" download>Currículo Processos (PDF)</a>
           <a class="button" href="https://www.linkedin.com/in/daniellecorrea/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/daniellecorrea">GitHub <span aria-hidden="true">↗</span></a>
         </div>
+        </div>
+        <svg class="hero-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <circle cx="120" cy="120" r="112" fill="#1b1316" stroke="#714534"/>
+          <circle cx="120" cy="120" r="100" fill="none" stroke="#e0a458" stroke-dasharray="2 7" opacity=".65"/>
+          <path d="M120 29 211 120 120 211 29 120ZM120 45 195 120 120 195 45 120Z" fill="none" stroke="#e07a52" opacity=".8"/>
+          <path d="M120 69v10l12 12-12 12-12-12 12-12m0 92v-10l-12-12 12-12 12 12-12 12M69 120h10l12-12 12 12-12 12-12-12m92 0h-10l-12 12-12-12 12-12 12 12" fill="none" stroke="#e0a458" stroke-width="1.5"/>
+          <path d="m120 108 12 12-12 12-12-12Z" fill="#e07a52"/>
+          <path d="M55 83V66h17V54h12m101 29V66h-17V54h-12M55 157v17h17v12h12m101-29v17h-17v12h-12" fill="none" stroke="#e07a52" opacity=".55"/>
+        </svg>
       </div>
-      <figure class="specimen">
-        <p class="specimen-label"><span aria-hidden="true">◆</span> Estudo em destaque</p>
-        <div class="specimen-head"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10v7H3zM19 17h10v7H19zM13 11.5h11V17M3 21h10"/></svg><span>Vitrine Smart</span></div>
-        <ol class="flow">
-          <li><span>Entrada</span><strong>Coleta de ofertas</strong></li>
-          <li><span>Processo</span><strong>Geração de links</strong></li>
-          <li><span>Saída</span><strong>Publicação de ofertas</strong></li>
-        </ol>
-        <figcaption>Visão geral do fluxo. <a href="#vitrine-smart">Ver estudo de caso</a></figcaption>
-      </figure>
     </section>
 
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
+    <section class="wrap spotlight-section" id="destaque" aria-labelledby="titulo-destaque">
+      <article class="spotlight">
+        <p class="spotlight-meta"><span class="spotlight-badge">Atuação voluntária</span><span>Desde <time datetime="2026-11-26">26/11/2026</time></span></p>
+        <h2 id="titulo-destaque">SouJunior — Mentora de QA</h2>
+        <p class="spotlight-intro">Lidero a frente de qualidade de um projeto web e acompanho o desenvolvimento da equipe, dos cenários de teste às revisões de entrega.</p>
+        <dl class="spotlight-highlights">
+          <div><dt>Frente de QA</dt><dd>Liderança da qualidade em um projeto web.</dd></div>
+          <div><dt>Reuniões 1:1</dt><dd>Conversas individuais com a equipe.</dd></div>
+          <div><dt>PDIs</dt><dd>Planos de desenvolvimento individual.</dd></div>
+          <div><dt>Revisões</dt><dd>Cenários de teste e entregas.</dd></div>
+        </dl>
+        <div class="spotlight-panels">
+          <div><h3>Qualidade do projeto</h3><p>Reviso e aprovo cenários de teste e entregas. Com a equipe, organizo cenários e bugs no GitHub por versão.</p></div>
+          <div><h3>Desenvolvimento da equipe</h3><p>Conduzo 1:1 e PDIs e acompanho a evolução da equipe de QA.</p></div>
+        </div>
+        <details class="spotlight-details">
+          <summary>Ver mais sobre a atuação</summary>
+          <p>Também mantenho alinhamentos com outros times e reporto a evolução da equipe.</p>
+        </details>
+      </article>
+      <section class="spotlight inventory" aria-labelledby="titulo-inventario">
+        <p class="eyebrow"><span aria-hidden="true"></span> Evidências públicas</p>
+        <h2 id="titulo-inventario">O trabalho em números</h2>
+        <p class="spotlight-intro">Medição de código público, separada do trabalho na SouJunior. Os totais abaixo excluem forks e repositórios vazios.</p>
+        <dl class="spotlight-highlights inventory-metrics">
+          <div><dt>Definições de teste</dt><dd><strong>39</strong><span>Cenários e testes declarados no código</span></dd></div>
+          <div><dt>Documentação e specs</dt><dd><strong>11</strong><span>9 arquivos Markdown e 2 Gherkin</span></dd></div>
+          <div><dt>Repositórios públicos</dt><dd><strong>16</strong><span>Não vazios, sem forks</span></dd></div>
+          <div><dt>Configurações Swagger</dt><dd><strong>12</strong><span>Classes Java, não documentos OpenAPI</span></dd></div>
+        </dl>
+        <div class="spotlight-panels">
+          <div><h3>Testes por área</h3><ul class="breakdown">
+              <li><span>APIs e backend</span><strong>32</strong><meter min="0" max="39" value="32" aria-label="APIs e backend: 32 de 39"></meter></li>
+              <li><span>Automação de QA</span><strong>7</strong><meter min="0" max="39" value="7" aria-label="Automação de QA: 7 de 39"></meter></li>
+          </ul></div>
+          <div><h3>Repositórios por área</h3><ul class="breakdown">
+              <li><span>APIs e backend</span><strong>10</strong><meter min="0" max="16" value="10" aria-label="APIs e backend: 10 de 16"></meter></li>
+              <li><span>Automação de QA</span><strong>3</strong><meter min="0" max="16" value="3" aria-label="Automação de QA: 3 de 16"></meter></li>
+              <li><span>Frontend</span><strong>1</strong><meter min="0" max="16" value="1" aria-label="Frontend: 1 de 16"></meter></li>
+              <li><span>Perfil e configuração de CI</span><strong>2</strong><meter min="0" max="16" value="2" aria-label="Perfil e configuração de CI: 2 de 16"></meter></li>
+          </ul></div>
+        </div>
+        <details class="spotlight-details">
+          <summary>Ver contagem por repositório e metodologia</summary>
+          <p>Conteúdo versionado nos commits indicados. Cada método de teste JUnit, cenário Gherkin e caso Robot conta como uma definição. Não são execuções, taxas de aprovação ou cenários únicos entre repositórios. A documentação inclui Markdown e arquivos Gherkin, sem dependências, relatórios gerados ou arquivos de build. Não encontrei arquivos OpenAPI estáticos nem planos de teste identificados separadamente nesse recorte.</p>
+          <table class="inventory-table">
+            <caption>Repositórios públicos, sem forks</caption>
+            <thead><tr><th scope="col">Repositório / commit</th><th scope="col">Testes</th><th scope="col">Docs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce024">CypressExercicios</a></th><td>3</td><td>2</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a5">cypress-test</a></th><td>3</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd5">robot-framework</a></th><td>1</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50c">agendaApi</a></th><td>1</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089cc">api-assinaturas</a></th><td>1</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7c">apiClientes</a></th><td>5</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955a">bd_sistemacontas</a></th><td>6</td><td>2</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910f">faturamentos-api</a></th><td>1</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb50">pedidos-api</a></th><td>0</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f823">productsApi</a></th><td>5</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb9">produtosApi</a></th><td>1</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f66841">usuarios-api</a></th><td>11</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf917">usuariosApi_ij</a></th><td>1</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/daniellecorrea.github.io/tree/8da6a7f1">daniellecorrea.github.io</a></th><td>0</td><td>1</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/api-clientes/tree/b6291501">api-clientes</a></th><td>0</td><td>0</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/daniellecorrea/tree/a527654f">daniellecorrea</a></th><td>0</td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>39</td><td>11</td></tr></tfoot>
+          </table>
+          <table class="inventory-table">
+            <caption>Forks de estudo (não somados ao total)</caption>
+            <thead><tr><th scope="col">Repositório / commit</th><th scope="col">Testes</th><th scope="col">Docs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228a">capybara_for_beginners</a></th><td>4</td><td>3</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-basico-v2/tree/e6f5a5b2">cypress-basico-v2</a></th><td>0</td><td>19</td></tr>
+              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-do-zero-a-nuvem/tree/d5635743">cypress-do-zero-a-nuvem</a></th><td>0</td><td>20</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>4</td><td>42</td></tr></tfoot>
+          </table>
+        </details>
+      </section>
+    </section>
+
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="project-section" id="projetos" aria-labelledby="titulo-projetos">
       <div class="wrap">
         <div class="section-head">
@@ -181,12 +279,20 @@
       </dl>
     </section>
 
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="about-section" id="sobre" aria-labelledby="titulo-sobre">
       <div class="wrap split chapter">
         <div class="section-head">
           <p class="eyebrow"><span aria-hidden="true"></span> 03 / Experiência</p>
           <h2 id="titulo-sobre">Trajetória profissional</h2>
           <p>Da implantação de sistemas hospitalares à estruturação de QA em bilhetagem, varejo e governança de software. Minha atuação inclui testes funcionais, de integração e de APIs REST, validação de dados com SQL e acompanhamento de defeitos até a homologação.</p>
+          <dl class="evolution" aria-label="Evolução técnica de 2021 a 2026">
+            <div><dt>2021–2022</dt><dd>QA em soluções de pagamento na Dock e gestão de uma loja virtual, incluindo integração de pagamentos.</dd></div>
+            <div><dt>2023–2024</dt><dd>Estruturação de QA para varejo e soluções financeiras.</dd></div>
+            <div><dt>2024–2025</dt><dd>Governança de qualidade, playbooks e apoio a auditorias no TJ-RJ.</dd></div>
+            <div><dt>2025–2026</dt><dd>Estruturação de QA em bilhetagem e certificação de entregas.</dd></div>
+            <div><dt>Desde 2026</dt><dd>Mentoria de QA e desenvolvimento de equipe na SouJunior.</dd></div>
+          </dl>
         </div>
         <div class="career">
           <div>
@@ -229,6 +335,7 @@
       </div>
     </section>
 
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="contact-section" id="contato" aria-labelledby="titulo-contato">
       <div class="wrap chapter section-head">
         <p class="eyebrow"><span aria-hidden="true"></span> 04 / Contato</p>
@@ -237,13 +344,6 @@
         <div class="actions contact-actions">
           <a class="button contact-button" href="https://github.com/daniellecorrea">GitHub <span aria-hidden="true">↗</span></a>
           <a class="button contact-button" href="https://www.linkedin.com/in/daniellecorrea/">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="resume-downloads">
-          <h3>Currículos em PDF</h3>
-          <div class="actions contact-actions">
-            <a class="button primary" href="assets/Danielle-Soares-Curriculo-Tecnico.pdf" download>Currículo Técnico <span aria-hidden="true">↓</span></a>
-            <a class="button" href="assets/Danielle-Soares-Curriculo-Processos.pdf" download>Currículo Processos <span aria-hidden="true">↓</span></a>
-          </div>
         </div>
       </div>
     </section>
