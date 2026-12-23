@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Danielle Corrêa: aplicações web, APIs Java e automação de testes.">
+  <title>Danielle Corrêa — Portfólio profissional</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="inicio">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#inicio">Danielle Corrêa<span aria-hidden="true">.</span></a>
+      <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="titulo">
+      <div>
+        <p class="context-label">Portfólio profissional</p>
+        <h1 id="titulo">Danielle Corrêa<span>.</span></h1>
+        <p class="intro">Reúno aqui projetos de automação de testes, APIs Java e aplicações web. Veja os problemas que cada projeto aborda, como as soluções foram construídas e o código que você pode explorar.</p>
+        <div class="actions">
+          <a class="button primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/daniellecorrea">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="specimen">
+        <div class="specimen-head"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10v7H3zM19 17h10v7H19zM13 11.5h11V17M3 21h10"/></svg><span>Vitrine Smart</span></div>
+        <ol class="flow">
+          <li><span>Entrada</span><strong>Coleta de ofertas</strong></li>
+          <li><span>Processo</span><strong>Geração de links</strong></li>
+          <li><span>Saída</span><strong>Publicação de ofertas</strong></li>
+        </ol>
+        <figcaption>Visão geral do fluxo. <a href="#vitrine-smart">Ver estudo de caso</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section" id="projetos" aria-labelledby="titulo-projetos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="titulo-projetos">Projetos e estudos de caso</h2>
+          <p>Explore repositórios públicos e resumos técnicos de projetos com código privado.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar projetos por área" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="python" aria-pressed="false">Python &amp; FastAPI</button>
+          <button type="button" data-filter="java" aria-pressed="false">Java &amp; Spring</button>
+          <button type="button" data-filter="qa" aria-pressed="false">QA &amp; Automação</button>
+          <button type="button" data-filter="full-stack" aria-pressed="false">Full-stack</button>
+        </div>
+        <p id="project-status" class="project-status" role="status" hidden></p>
+        <div class="project-grid">
+          <article class="case featured" id="vitrine-smart" data-categories="python full-stack" aria-labelledby="titulo-vitrine-smart">
+            <header class="case-head">
+              <p class="context-label">Estudo de caso · Código privado</p>
+              <h3 id="titulo-vitrine-smart">Vitrine Smart</h3>
+              <p>Da coleta de ofertas à publicação.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Problema</dt><dd>Organizar a seleção de ofertas, a geração de links de afiliado e a publicação em um só fluxo.</dd></div>
+              <div><dt>Arquitetura</dt><dd>Uma API com painel web e tarefas agendadas reúne o processo. Serviços separados cuidam da classificação, dos links e da publicação.</dd></div>
+              <div><dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL e Alembic.</dd></div>
+            </dl>
+          </article>
+          <article class="case" id="cypress" data-categories="qa" aria-labelledby="titulo-cypress">
+            <header class="case-head">
+              <p class="context-label">Código público</p>
+              <h3 id="titulo-cypress">CypressExercicios</h3>
+              <p>Automação de testes de login em BDD.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>Cenários em Gherkin cobrem login aceito, login rejeitado e campos em branco. O GitHub Actions está configurado para rodar Cypress no Chrome em modo headless.</dd></div>
+              <div><dt>Stack</dt><dd>JavaScript, Cypress, Cucumber e GitHub Actions.</dd></div>
+              <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/CypressExercicios/blob/master/cypress/e2e/tests/autenticar_usuarios.feature">Cenários de autenticação</a><a href="https://github.com/daniellecorrea/CypressExercicios">Repositório CypressExercicios</a></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="apis-java" data-categories="java" aria-labelledby="titulo-apis-java">
+            <header class="case-head">
+              <p class="context-label">Código público</p>
+              <h3 id="titulo-apis-java">Pedidos e faturamento</h3>
+              <p>Integração assíncrona entre duas APIs.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>A API registra o pedido no PostgreSQL e publica um evento no RabbitMQ. O consumidor encaminha o evento à API de faturamento, que grava o registro no MongoDB.</dd></div>
+              <div><dt>Stack</dt><dd>Java, Spring Boot, RabbitMQ, PostgreSQL e MongoDB.</dd></div>
+              <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/pedidos-api">Repositório pedidos-api</a><a href="https://github.com/daniellecorrea/faturamentos-api/blob/main/src/main/java/br/com/cotiinformatica/components/RabbitMQConsumer.java">Consumidor de eventos</a><a href="https://github.com/daniellecorrea/faturamentos-api">Repositório faturamentos-api</a></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="usuarios-api" data-categories="java" aria-labelledby="titulo-usuarios-api">
+            <header class="case-head">
+              <p class="context-label">Código público</p>
+              <h3 id="titulo-usuarios-api">usuarios-api</h3>
+              <p>Cadastro e autenticação de usuários.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>API em camadas de controller, serviço e repositório, com autenticação via JWT e testes de controller e serviço.</dd></div>
+              <div><dt>Stack</dt><dd>Java, Spring Boot, JPA e PostgreSQL.</dd></div>
+              <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/usuarios-api">Repositório usuarios-api</a></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="api-assinaturas" data-categories="java" aria-labelledby="titulo-api-assinaturas">
+            <header class="case-head">
+              <p class="context-label">Código público</p>
+              <h3 id="titulo-api-assinaturas">api-assinaturas</h3>
+              <p>Modelagem de clientes, planos e assinaturas.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>O fluxo de clientes permite criar, editar, excluir, buscar por ID e listar registros com paginação.</dd></div>
+              <div><dt>Stack</dt><dd>Java, Spring Boot, Spring Data JPA e PostgreSQL.</dd></div>
+              <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/api-assinaturas">Repositório api-assinaturas</a></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="robot-framework" data-categories="qa" aria-labelledby="titulo-robot-framework">
+            <header class="case-head">
+              <p class="context-label">Código público</p>
+              <h3 id="titulo-robot-framework">robot-framework</h3>
+              <p>Exercício de automação de carrinho de compras.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>Um cenário automatiza o fluxo de adicionar produtos ao carrinho em uma loja web.</dd></div>
+              <div><dt>Stack</dt><dd>Robot Framework e SeleniumLibrary.</dd></div>
+              <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/robot-framework/blob/main/carrinho-de-compras.robot">Cenário de carrinho</a><a href="https://github.com/daniellecorrea/robot-framework">Repositório robot-framework</a></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="movij" data-categories="python full-stack" aria-labelledby="titulo-movij">
+            <header class="case-head">
+              <p class="context-label">Estudo de caso · Código privado</p>
+              <h3 id="titulo-movij">MOVIJ Football Tracker</h3>
+              <p>Agenda e resultados do futebol da FFERJ.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Arquitetura</dt><dd>A aplicação compara registros públicos para detectar mudanças, oferece um calendário em formato iCalendar e distingue partidas coletadas de partidas confirmadas por uma pessoa.</dd></div>
+              <div><dt>Stack</dt><dd>Python, FastAPI, Beautiful Soup, SQLAlchemy e PostgreSQL.</dd></div>
+            </dl>
+          </article>
+          <article class="case" id="avenca" data-categories="full-stack" aria-labelledby="titulo-avenca">
+            <header class="case-head">
+              <p class="context-label">Estudo de caso · Código privado</p>
+              <h3 id="titulo-avenca">Avença</h3>
+              <p>Gestão da execução de contratos.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Arquitetura</dt><dd>Uma aplicação web com interface e rotas de API no Next.js reúne o acompanhamento de obrigações e a conferência de faturas.</dd></div>
+              <div><dt>Stack</dt><dd>TypeScript, Next.js, React, SQLite, PostgreSQL e Vitest.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split chapter" id="stack" aria-labelledby="titulo-stack">
+      <div class="section-head">
+        <h2 id="titulo-stack">Stack técnica</h2>
+        <p>Tecnologias usadas nos projetos, por área.</p>
+      </div>
+      <dl class="domain-list">
+        <div><dt>Backend &amp; APIs</dt><dd>Java e Spring Boot em <a href="#apis-java">Pedidos e faturamento</a>; Python e FastAPI em <a href="#vitrine-smart">Vitrine Smart</a>.</dd></div>
+        <div><dt>Automação &amp; QA</dt><dd>Cypress, Cucumber e GitHub Actions em <a href="#cypress">CypressExercicios</a>; SeleniumLibrary em <a href="#robot-framework">robot-framework</a>.</dd></div>
+        <div><dt>Dados &amp; mensageria</dt><dd>PostgreSQL, MongoDB e RabbitMQ em <a href="#apis-java">Pedidos e faturamento</a>.</dd></div>
+        <div><dt>Frontend</dt><dd>TypeScript, Next.js e React em <a href="#avenca">Avença</a>.</dd></div>
+      </dl>
+    </section>
+
+    <section class="about-section" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="wrap split chapter">
+        <div class="section-head">
+          <h2 id="titulo-sobre">Sobre mim</h2>
+        </div>
+        <p class="intro">Sou curiosa e gosto de aprender na prática. Gosto de entender as regras do problema, transformar cenários em testes e conectar os componentes necessários para entregar um fluxo completo.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato" aria-labelledby="titulo-contato">
+      <div class="wrap chapter section-head">
+        <h2 id="titulo-contato">Onde me encontrar</h2>
+        <p>Veja meu perfil e explore os repositórios públicos no GitHub.</p>
+        <a class="button contact-button" href="https://github.com/daniellecorrea">GitHub de Danielle <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Danielle Corrêa</span>
+    <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
