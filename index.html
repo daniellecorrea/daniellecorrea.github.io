@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Danielle Corrêa: aplicações web, APIs Java e automação de testes.">
+  <meta name="description" content="Trajetória e portfólio de Danielle Corrêa em qualidade de software, implantação de sistemas e gestão de processos.">
   <title>Danielle Corrêa — Portfólio profissional</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header" id="inicio">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#inicio">Danielle Corrêa<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#inicio"><span class="brand-mark" aria-hidden="true">DC</span> Danielle Corrêa</a>
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
       <nav id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
         <a href="#stack">Stack</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#sobre">Trajetória</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
@@ -27,9 +27,14 @@
   <main id="conteudo" tabindex="-1">
     <section class="wrap hero" aria-labelledby="titulo">
       <div>
-        <p class="context-label">Portfólio profissional</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> Portfólio profissional</p>
         <h1 id="titulo">Danielle Corrêa<span>.</span></h1>
-        <p class="intro">Reúno aqui projetos de automação de testes, APIs Java e aplicações web. Veja os problemas que cada projeto aborda, como as soluções foram construídas e o código que você pode explorar.</p>
+        <p class="hero-headline">Tecnologia | Negócios | Projetos &amp; Implantação | Gestão de Processos | Qualidade de Software</p>
+        <p class="intro">Tenho mais de 12 anos em tecnologia, sendo 9 em testes e qualidade de software. Conecto sistemas, processos e negócio: traduzo regras em critérios de validação e estruturo a qualidade desde o início dos projetos.</p>
+        <dl class="hero-stats" aria-label="Experiência profissional">
+          <div><dt>Tecnologia</dt><dd>12+ <small>anos</small></dd></div>
+          <div><dt>Testes e QA</dt><dd>9 <small>anos</small></dd></div>
+        </dl>
         <div class="actions">
           <a class="button primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
           <a class="button" href="https://github.com/daniellecorrea">GitHub <span aria-hidden="true">↗</span></a>
@@ -37,6 +42,7 @@
         </div>
       </div>
       <figure class="specimen">
+        <p class="specimen-label"><span aria-hidden="true">◆</span> Estudo em destaque</p>
         <div class="specimen-head"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10v7H3zM19 17h10v7H19zM13 11.5h11V17M3 21h10"/></svg><span>Vitrine Smart</span></div>
         <ol class="flow">
           <li><span>Entrada</span><strong>Coleta de ofertas</strong></li>
@@ -50,6 +56,7 @@
     <section class="project-section" id="projetos" aria-labelledby="titulo-projetos">
       <div class="wrap">
         <div class="section-head">
+          <p class="eyebrow"><span aria-hidden="true"></span> 01 / Portfólio</p>
           <h2 id="titulo-projetos">Projetos e estudos de caso</h2>
           <p>Explore repositórios públicos e resumos técnicos de projetos com código privado.</p>
         </div>
@@ -64,96 +71,96 @@
         <div class="project-grid">
           <article class="case featured" id="vitrine-smart" data-categories="python full-stack" aria-labelledby="titulo-vitrine-smart">
             <header class="case-head">
-              <p class="context-label">Estudo de caso · Código privado</p>
+              <p class="context-label">Automação · Código privado</p>
               <h3 id="titulo-vitrine-smart">Vitrine Smart</h3>
               <p>Da coleta de ofertas à publicação.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Problema</dt><dd>Organizar a seleção de ofertas, a geração de links de afiliado e a publicação em um só fluxo.</dd></div>
               <div><dt>Arquitetura</dt><dd>Uma API com painel web e tarefas agendadas reúne o processo. Serviços separados cuidam da classificação, dos links e da publicação.</dd></div>
-              <div><dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL e Alembic.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Alembic</span></dd></div>
             </dl>
           </article>
           <article class="case" id="cypress" data-categories="qa" aria-labelledby="titulo-cypress">
             <header class="case-head">
-              <p class="context-label">Código público</p>
+              <p class="context-label">QA · Código público</p>
               <h3 id="titulo-cypress">CypressExercicios</h3>
               <p>Automação de testes de login em BDD.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>Cenários em Gherkin cobrem login aceito, login rejeitado e campos em branco. O GitHub Actions está configurado para rodar Cypress no Chrome em modo headless.</dd></div>
-              <div><dt>Stack</dt><dd>JavaScript, Cypress, Cucumber e GitHub Actions.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>JavaScript</span><span>Cypress</span><span>Cucumber</span><span>GitHub Actions</span></dd></div>
               <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/CypressExercicios/blob/master/cypress/e2e/tests/autenticar_usuarios.feature">Cenários de autenticação</a><a href="https://github.com/daniellecorrea/CypressExercicios">Repositório CypressExercicios</a></dd></div>
             </dl>
           </article>
           <article class="case" id="apis-java" data-categories="java" aria-labelledby="titulo-apis-java">
             <header class="case-head">
-              <p class="context-label">Código público</p>
+              <p class="context-label">Integração · Código público</p>
               <h3 id="titulo-apis-java">Pedidos e faturamento</h3>
               <p>Integração assíncrona entre duas APIs.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>A API registra o pedido no PostgreSQL e publica um evento no RabbitMQ. O consumidor encaminha o evento à API de faturamento, que grava o registro no MongoDB.</dd></div>
-              <div><dt>Stack</dt><dd>Java, Spring Boot, RabbitMQ, PostgreSQL e MongoDB.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Java</span><span>Spring Boot</span><span>RabbitMQ</span><span>PostgreSQL</span><span>MongoDB</span></dd></div>
               <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/pedidos-api">Repositório pedidos-api</a><a href="https://github.com/daniellecorrea/faturamentos-api/blob/main/src/main/java/br/com/cotiinformatica/components/RabbitMQConsumer.java">Consumidor de eventos</a><a href="https://github.com/daniellecorrea/faturamentos-api">Repositório faturamentos-api</a></dd></div>
             </dl>
           </article>
           <article class="case" id="usuarios-api" data-categories="java" aria-labelledby="titulo-usuarios-api">
             <header class="case-head">
-              <p class="context-label">Código público</p>
+              <p class="context-label">API · Código público</p>
               <h3 id="titulo-usuarios-api">usuarios-api</h3>
               <p>Cadastro e autenticação de usuários.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>API em camadas de controller, serviço e repositório, com autenticação via JWT e testes de controller e serviço.</dd></div>
-              <div><dt>Stack</dt><dd>Java, Spring Boot, JPA e PostgreSQL.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Java</span><span>Spring Boot</span><span>JPA</span><span>PostgreSQL</span></dd></div>
               <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/usuarios-api">Repositório usuarios-api</a></dd></div>
             </dl>
           </article>
           <article class="case" id="api-assinaturas" data-categories="java" aria-labelledby="titulo-api-assinaturas">
             <header class="case-head">
-              <p class="context-label">Código público</p>
+              <p class="context-label">API · Código público</p>
               <h3 id="titulo-api-assinaturas">api-assinaturas</h3>
               <p>Modelagem de clientes, planos e assinaturas.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>O fluxo de clientes permite criar, editar, excluir, buscar por ID e listar registros com paginação.</dd></div>
-              <div><dt>Stack</dt><dd>Java, Spring Boot, Spring Data JPA e PostgreSQL.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>PostgreSQL</span></dd></div>
               <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/api-assinaturas">Repositório api-assinaturas</a></dd></div>
             </dl>
           </article>
           <article class="case" id="robot-framework" data-categories="qa" aria-labelledby="titulo-robot-framework">
             <header class="case-head">
-              <p class="context-label">Código público</p>
+              <p class="context-label">QA · Código público</p>
               <h3 id="titulo-robot-framework">robot-framework</h3>
               <p>Exercício de automação de carrinho de compras.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>Um cenário automatiza o fluxo de adicionar produtos ao carrinho em uma loja web.</dd></div>
-              <div><dt>Stack</dt><dd>Robot Framework e SeleniumLibrary.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Robot Framework</span><span>SeleniumLibrary</span></dd></div>
               <div><dt>Evidência</dt><dd><a href="https://github.com/daniellecorrea/robot-framework/blob/main/carrinho-de-compras.robot">Cenário de carrinho</a><a href="https://github.com/daniellecorrea/robot-framework">Repositório robot-framework</a></dd></div>
             </dl>
           </article>
           <article class="case" id="movij" data-categories="python full-stack" aria-labelledby="titulo-movij">
             <header class="case-head">
-              <p class="context-label">Estudo de caso · Código privado</p>
+              <p class="context-label">Python · Código privado</p>
               <h3 id="titulo-movij">MOVIJ Football Tracker</h3>
               <p>Agenda e resultados do futebol da FFERJ.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Arquitetura</dt><dd>A aplicação compara registros públicos para detectar mudanças, oferece um calendário em formato iCalendar e distingue partidas coletadas de partidas confirmadas por uma pessoa.</dd></div>
-              <div><dt>Stack</dt><dd>Python, FastAPI, Beautiful Soup, SQLAlchemy e PostgreSQL.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>Beautiful Soup</span><span>SQLAlchemy</span><span>PostgreSQL</span></dd></div>
             </dl>
           </article>
           <article class="case" id="avenca" data-categories="full-stack" aria-labelledby="titulo-avenca">
             <header class="case-head">
-              <p class="context-label">Estudo de caso · Código privado</p>
+              <p class="context-label">Full-stack · Código privado</p>
               <h3 id="titulo-avenca">Avença</h3>
               <p>Gestão da execução de contratos.</p>
             </header>
             <dl class="case-fields">
               <div><dt>Arquitetura</dt><dd>Uma aplicação web com interface e rotas de API no Next.js reúne o acompanhamento de obrigações e a conferência de faturas.</dd></div>
-              <div><dt>Stack</dt><dd>TypeScript, Next.js, React, SQLite, PostgreSQL e Vitest.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SQLite</span><span>PostgreSQL</span><span>Vitest</span></dd></div>
             </dl>
           </article>
         </div>
@@ -162,6 +169,7 @@
 
     <section class="wrap split chapter" id="stack" aria-labelledby="titulo-stack">
       <div class="section-head">
+        <p class="eyebrow"><span aria-hidden="true"></span> 02 / Ferramentas</p>
         <h2 id="titulo-stack">Stack técnica</h2>
         <p>Tecnologias usadas nos projetos, por área.</p>
       </div>
@@ -176,14 +184,48 @@
     <section class="about-section" id="sobre" aria-labelledby="titulo-sobre">
       <div class="wrap split chapter">
         <div class="section-head">
-          <h2 id="titulo-sobre">Sobre mim</h2>
+          <p class="eyebrow"><span aria-hidden="true"></span> 03 / Experiência</p>
+          <h2 id="titulo-sobre">Trajetória profissional</h2>
+          <p>Da implantação de sistemas hospitalares à estruturação de QA em bilhetagem, varejo e governança de software. Minha atuação inclui testes funcionais, de integração e de APIs REST, validação de dados com SQL e acompanhamento de defeitos até a homologação.</p>
         </div>
-        <p class="intro">Sou curiosa e gosto de aprender na prática. Gosto de entender as regras do problema, transformar cenários em testes e conectar os componentes necessários para entregar um fluxo completo.</p>
+        <div class="career">
+          <div>
+            <h3 id="titulo-experiencia">Experiência</h3>
+            <dl class="career-list timeline" aria-labelledby="titulo-experiencia">
+              <div><dt>Jaé · Senior Quality Assurance Analyst</dt><dd><span class="period">out. 2025 – abr. 2026</span><p>Estruturei a área de QA da operação de bilhetagem do Rio de Janeiro e validei aplicativos, sistemas web e integrações.</p></dd></div>
+              <div><dt>Digisystem · Quality Assurance</dt><dd><span class="period">dez. 2024 – mar. 2025</span><p>No TJ-RJ, apoiei a estruturação de processos de qualidade, a padronização de fluxos e as auditorias internas.</p></dd></div>
+              <div><dt>Grupo Profarma · Analista Qualidade TI II</dt><dd><span class="period">set. 2023 – set. 2024</span><p>Estruturei o QA da TI corporativa, defini planos de teste e validei sistemas de loja e soluções financeiras.</p></dd></div>
+              <div><dt>Dock · QA Analyst II</dt><dd><span class="period">set. 2019 – jun. 2023</span><p>Planejei e executei ciclos de teste para transações financeiras em terminais de pagamento e aplicativos móveis.</p></dd></div>
+              <div><dt>Stefanini Brasil · Analista de Qualidade</dt><dd><span class="period">ago. 2018 – ago. 2019</span><p>Analisei requisitos, testei integrações e acompanhei a homologação de soluções de pagamento.</p></dd></div>
+              <div><dt>Tecnoarte · Consultora de Sistemas Pleno</dt><dd><span class="period">nov. 2013 – mai. 2018</span><p>Implantei sistemas de gestão hospitalar e padronizei processos de implantação e treinamento.</p></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 id="titulo-formacao">Formação</h3>
+            <dl class="career-list credential-grid" aria-labelledby="titulo-formacao">
+              <div><dt>Pós-graduação em Direito Administrativo e Gestão Pública</dt><dd>FMP – Fundação Escola Superior do Ministério Público <span class="period">· mar. 2025</span></dd></div>
+              <div><dt>Pós em QA Teste de Software</dt><dd>Faculdade Facint <span class="period">· dez. 2022 – jan. 2024</span></dd></div>
+              <div><dt>MBA em Engenharia de Software (EngSoft)</dt><dd>Escola Politécnica da UFRJ <span class="period">· 2018 – 2020</span></dd></div>
+              <div><dt>Bacharelado em Análise de Sistemas de Computação</dt><dd>Universidade Estácio de Sá <span class="period">· 2011 – 2017</span></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3 id="titulo-certificacoes">Certificações e cursos</h3>
+            <ul class="credential-grid cert-list" aria-labelledby="titulo-certificacoes">
+              <li>ISO 9001:2015 — Sistemas de Gestão da Qualidade: Introdução</li>
+              <li>Java Web Developer — Formação Fullstack</li>
+              <li>Automação de Teste de Software</li>
+              <li>Competências Profissionais, Emocionais e Tecnológicas para Tempos de Mudança</li>
+              <li>Teste de Software</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="contact-section" id="contato" aria-labelledby="titulo-contato">
       <div class="wrap chapter section-head">
+        <p class="eyebrow"><span aria-hidden="true"></span> 04 / Contato</p>
         <h2 id="titulo-contato">Onde me encontrar</h2>
         <p>Explore meus repositórios públicos no GitHub ou encontre meu perfil no LinkedIn.</p>
         <div class="actions contact-actions">

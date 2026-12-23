@@ -54,8 +54,10 @@ function filterCases(selected) {
   let count = 0;
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
   cases.forEach(project => {
-    project.hidden = category !== 'all' && !project.dataset.categories.split(/\s+/).includes(category);
-    if (!project.hidden) count++;
+    const visible = category === 'all' || project.dataset.categories.split(/\s+/).includes(category);
+    project.classList.toggle('is-entering', visible && project.hidden);
+    project.hidden = !visible;
+    if (visible) count++;
   });
 
   status.textContent = count === 0 ? 'Nenhum projeto nesta categoria.'
