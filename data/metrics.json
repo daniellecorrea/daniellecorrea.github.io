@@ -1,0 +1,259 @@
+{
+  "measured": "2026-12-28",
+  "private": {
+    "vitrine-smart": {
+      "sha": "73c3832",
+      "tests": 549,
+      "test_files": 29,
+      "markdown": 70,
+      "markdown_docs": 53,
+      "workflows": 5,
+      "test_workflows": 2,
+      "commits": 380
+    },
+    "vitrine-smart-bridge": {
+      "sha": "bd4fac3",
+      "tests": 10,
+      "test_files": 2,
+      "markdown": 3,
+      "markdown_docs": 0,
+      "workflows": 3,
+      "test_workflows": 1,
+      "commits": 66
+    },
+    "movij-football-tracker": {
+      "sha": "cb63c1c",
+      "tests": 86,
+      "test_files": 5,
+      "markdown": 23,
+      "markdown_docs": 17,
+      "workflows": 4,
+      "test_workflows": 2,
+      "commits": 96
+    },
+    "avenca-gestaodecontrato": {
+      "sha": "60cc63f",
+      "tests": 128,
+      "test_files": 22,
+      "markdown": 32,
+      "markdown_docs": 15,
+      "workflows": 3,
+      "test_workflows": 1,
+      "commits": 49
+    },
+    "taskcon": {
+      "sha": "d754fbc",
+      "tests": 14,
+      "test_files": 2,
+      "markdown": 7,
+      "markdown_docs": 2,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 25
+    },
+    "aprendizado-continuo": {
+      "sha": "525d604",
+      "tests": 0,
+      "test_files": 0,
+      "markdown": 14,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 8
+    }
+  },
+  "public": {
+    "agendaApi": {
+      "sha": "6f8ae50",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 3
+    },
+    "api-assinaturas": {
+      "sha": "b20089c",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 3
+    },
+    "api-clientes": {
+      "sha": "b629150",
+      "tests": 0,
+      "test_files": 0,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 10
+    },
+    "apiClientes": {
+      "sha": "33b17e7",
+      "tests": 5,
+      "test_files": 4,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 3
+    },
+    "bd_sistemacontas": {
+      "sha": "e831955",
+      "tests": 6,
+      "test_files": 4,
+      "markdown": 2,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 1
+    },
+    "CypressExercicios": {
+      "sha": "6c3ce02",
+      "tests": 3,
+      "test_files": 1,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 2
+    },
+    "cypress-test": {
+      "sha": "b8e0b3a",
+      "tests": 3,
+      "test_files": 1,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 2
+    },
+    "faturamentos-api": {
+      "sha": "efa1910",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 1
+    },
+    "pedidos-api": {
+      "sha": "064eeb5",
+      "tests": 0,
+      "test_files": 0,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 5
+    },
+    "productsApi": {
+      "sha": "aa26f82",
+      "tests": 5,
+      "test_files": 1,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 4
+    },
+    "produtosApi": {
+      "sha": "1e8f2eb",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 2
+    },
+    "robot-framework": {
+      "sha": "a97a1bd",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 1
+    },
+    "usuarios-api": {
+      "sha": "15f6684",
+      "tests": 11,
+      "test_files": 3,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 1,
+      "test_workflows": 1,
+      "commits": 16
+    },
+    "usuariosApi_ij": {
+      "sha": "5afbf91",
+      "tests": 1,
+      "test_files": 1,
+      "markdown": 0,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 1
+    }
+  },
+  "forks": {
+    "capybara_for_beginners": {
+      "sha": "32c2228",
+      "tests": 4,
+      "test_files": 2,
+      "markdown": 1,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 18
+    },
+    "cypress-basico-v2": {
+      "sha": "e6f5a5b",
+      "tests": 0,
+      "test_files": 0,
+      "markdown": 19,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 21
+    },
+    "cypress-do-zero-a-nuvem": {
+      "sha": "d563574",
+      "tests": 0,
+      "test_files": 0,
+      "markdown": 20,
+      "markdown_docs": 0,
+      "workflows": 0,
+      "test_workflows": 0,
+      "commits": 1
+    }
+  },
+  "operation": {
+    "snapshots": 46,
+    "first": "2026-10-23",
+    "last": "2026-12-11",
+    "sent": 10907,
+    "failed": 254,
+    "channels": {
+      "telegram": 8426,
+      "whatsapp": 1490,
+      "instagram": 991
+    },
+    "items": 2378,
+    "without_id": 650
+  },
+  "swagger_classes": 12,
+  "mentoring": {
+    "Muxi": 1,
+    "Dock": 3,
+    "SouJunior": 2
+  }
+}

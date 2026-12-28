@@ -1,0 +1,46 @@
+import json
+import unittest
+
+import update_metrics as um
+
+
+class CountDefinitionsTest(unittest.TestCase):
+    def test_counts_each_framework_with_one_rule(self):
+        cases = {
+            "tests/test_a.py": ("def test_a(): pass\nasync def test_b(): pass\ndef helper(): pass", 2),
+            "tests/a.test.ts": ("it('a', f)\n  test.skip('b', f)\n// it('c')\nsubmit('d')", 2),
+            "src/test/java/A.java": ("  @Test\n  void a() {}\n  @TestMethodOrder\n", 1),
+            "e2e/a.feature": ("Cenário: a\n  Scenario Outline: b\n", 2),
+            "a.robot": ("*** Test Cases ***\nCaso um\n    Log  a\n*** Keywords ***\nX\n", 1),
+        }
+        for path, (text, expected) in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(um.count_definitions(path, text), expected)
+
+    def test_ignores_generated_android_examples_and_other_files(self):
+        self.assertIsNone(um.count_definitions("android/app/src/test/java/A.java", "@Test"))
+        self.assertIsNone(um.count_definitions("app/main.py", "def test_a(): pass"))
+
+
+class PublishedDataTest(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(um.DATA.read_text(encoding="utf-8"))
+
+    def test_covers_every_project(self):
+        self.assertEqual(set(self.data["private"]), {name for name, _, _ in um.PRIVATE})
+        self.assertEqual(set(self.data["public"]), set(um.PUBLIC))
+
+    def test_mentoring_is_the_confirmed_count(self):
+        self.assertEqual(self.data["mentoring"], {"Muxi": 1, "Dock": 3, "SouJunior": 2})
+
+    def test_channels_add_up_to_sent(self):
+        op = self.data["operation"]
+        self.assertEqual(sum(op["channels"].values()), op["sent"])
+
+    def test_page_matches_data(self):
+        text = (um.ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(um.render(text, um.SITE_BLOCKS, self.data), text)
+
+
+if __name__ == "__main__":
+    unittest.main()
