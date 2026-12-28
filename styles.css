@@ -78,6 +78,10 @@ nav a:hover { color: var(--accent); }
 .inventory-metrics dd strong { display: block; color: var(--ink); font: 750 clamp(1.8rem, 4vw, 2.8rem)/1.15 var(--mono); }
 .inventory-metrics dd span { display: block; margin-top: .3rem; }
 .project-metrics h2 { max-width: 26ch; }
+.metrics-mentoring { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .85rem; margin-top: 1rem; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); }
+.metrics-mentoring h3 { color: var(--accent); font-size: 1.05rem; }
+.metrics-mentoring p { color: var(--ink-muted); font-size: .9rem; }
+.metrics-mentoring strong { color: var(--ink); }
 .metrics-pillars dl { display: grid; gap: .65rem; margin-top: .65rem; }
 .metrics-pillars dt { color: var(--accent); font-size: .85rem; }
 .metrics-pillars dd { color: var(--ink-muted); font-size: .9rem; }
