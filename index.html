@@ -176,56 +176,103 @@
         <p class="spotlight-intro">Como aplico automação de testes, monitoramento e documentação para evoluir dois projetos.</p>
         <div class="metrics-mentoring">
           <h3>Mentoria</h3>
-          <p><strong>6 mentorados no total</strong> — 1 na Muxi, 3 na Dock e 2 na SouJunior.</p>
+          <p><strong><span data-metric="mentoring.total">6</span> mentorados no total</strong> — <span data-metric="mentoring.muxi">1</span> na Muxi, <span data-metric="mentoring.dock">3</span> na Dock e <span data-metric="mentoring.soujunior">2</span> na SouJunior.</p>
         </div>
         <div class="spotlight-panels metrics-pillars">
           <div>
             <h3>Testes automatizados</h3>
             <dl>
-              <div><dt>Vitrine Smart</dt><dd><strong>545 definições em 29 arquivos</strong>: 516 pytest (20 arquivos), 14 Node.js (3), 8 Playwright (3) e 7 Cypress (3).</dd></div>
-              <div><dt>MOVIJ Football Tracker</dt><dd><strong>86 definições pytest em 5 arquivos</strong> e 4 verificações Node.js em 2 arquivos, chamadas pelo pytest.</dd></div>
+              <div><dt>Vitrine Smart</dt><dd><strong data-metric="display.vitrineTests">545 definições em 29 arquivos</strong>: <span data-metric="vitrine.tests.pytest.definitions">516</span> pytest (<span data-metric="vitrine.tests.pytest.files">20</span> arquivos), <span data-metric="vitrine.tests.node.definitions">14</span> Node.js (<span data-metric="vitrine.tests.node.files">3</span>), <span data-metric="vitrine.tests.playwright.definitions">8</span> Playwright (<span data-metric="vitrine.tests.playwright.files">3</span>) e <span data-metric="vitrine.tests.cypress.definitions">7</span> Cypress (<span data-metric="vitrine.tests.cypress.files">3</span>).</dd></div>
+              <div><dt>MOVIJ Football Tracker</dt><dd><strong data-metric="display.movijPytest">86 definições pytest em 5 arquivos</strong> e <span data-metric="display.movijNode">4 verificações Node.js em 2 arquivos</span>, chamadas pelo pytest.</dd></div>
             </dl>
             <p>Contagem no código, não de execuções ou cenários únicos.</p>
           </div>
           <div>
             <h3>Operação e negócio</h3>
             <dl>
-              <div><dt>Vitrine Smart</dt><dd><strong>10.907 envios registrados e 254 falhas</strong> em 46 snapshots disponíveis de 23/10 a 11/12/2026 (BRT). Houve envios em 3 canais: Telegram (8.426), WhatsApp (1.490) e Instagram (991). Entre os envios, 2.378 produtos distintos foram identificados por <code>item_id</code>; 650 envios não tinham esse identificador.</dd></div>
-              <div><dt>MOVIJ Football Tracker</dt><dd><strong>15 partidas encerradas</strong> na amostra da FFERJ de 24 a 30/11/2026, coletada em 17/12/2026. É uma amostra dos dados de origem, sem telemetria de produção versionada.</dd></div>
+              <div><dt>Vitrine Smart</dt><dd><strong><span data-metric="vitrine.operation.sent">10.907</span> envios registrados e <span data-metric="vitrine.operation.failed">254</span> falhas</strong> <span data-metric="display.vitrineWindow">em 46 snapshots disponíveis de 23/10 a 11/12/2026 (BRT)</span>. <span data-metric="display.channels">Houve envios em 3 canais: Telegram (8.426), WhatsApp (1.490), Instagram (991).</span> Entre os envios, <span data-metric="vitrine.operation.unique_items">2.378</span> produtos distintos foram identificados por <code>item_id</code>; <span data-metric="vitrine.operation.without_id">650</span> envios não tinham esse identificador.</dd></div>
+              <div><dt>MOVIJ Football Tracker</dt><dd><strong><span data-metric="movij.operation.finished">15</span> partidas encerradas</strong> na amostra da FFERJ<span data-metric="display.movijWindow"> de 24 a 30/11/2026</span>, coletada em <time datetime="2026-12-17" data-metric="movij.operation.collected">17/12/2026</time>. É uma amostra dos dados de origem, sem telemetria de produção versionada no recorte.</dd></div>
             </dl>
             <p>O status <code>sent</code> registra o envio, não confirma a entrega.</p>
           </div>
           <div>
             <h3>Documentação técnica</h3>
             <dl>
-              <div><dt>Vitrine Smart</dt><dd><strong>52 documentos Markdown em <code>docs/</code></strong>, mais 4 Markdown na raiz e 1 especificação em PDF.</dd></div>
-              <div><dt>MOVIJ Football Tracker</dt><dd><strong>17 documentos Markdown em <code>docs/</code></strong> e 2 na raiz.</dd></div>
+              <div><dt>Vitrine Smart</dt><dd><strong><span data-metric="vitrine.documentation.markdown_docs">52</span> documentos Markdown em <code>docs/</code></strong>, mais <span data-metric="vitrine.documentation.markdown_root">4</span> Markdown na raiz e <span data-metric="vitrine.documentation.pdf_docs">1</span> PDF em <code>docs/</code>.</dd></div>
+              <div><dt>MOVIJ Football Tracker</dt><dd><strong><span data-metric="movij.documentation.markdown_docs">17</span> documentos Markdown em <code>docs/</code></strong> e <span data-metric="movij.documentation.markdown_root">2</span> na raiz.<span data-metric="display.movijPdf"></span></dd></div>
             </dl>
             <p>A contagem não inclui relatórios de monitoramento.</p>
           </div>
           <div>
             <h3>Evolução técnica e melhorias</h3>
             <dl>
-              <div><dt>Vitrine Smart</dt><dd><strong>378 commits, 5 workflows e 10 migrações Alembic.</strong> Failover para banco de reserva, backup semanal e auditoria diária configurados, limite de requisições de IA com disjuntor e monitoramento de confirmações de entrega.</dd></div>
-              <div><dt>MOVIJ Football Tracker</dt><dd><strong>94 commits, 4 workflows, 1 esquema e 1 migração SQL.</strong> Snapshots brutos antes da gravação, hash das partidas para evitar duplicatas, feed iCalendar assinável e rotinas diárias de backup e auditoria configuradas.</dd></div>
+              <div><dt>Vitrine Smart</dt><dd><strong data-metric="display.vitrineEvolution">378 commits, 5 workflows e 10 migrações Alembic.</strong> <span data-metric="display.vitrineControls">Controles versionados: failover para banco de reserva; backup semanal; auditoria diária; limite de requisições de IA com disjuntor; monitoramento de confirmações de entrega.</span></dd></div>
+              <div><dt>MOVIJ Football Tracker</dt><dd><strong data-metric="display.movijEvolution">94 commits, 4 workflows, 1 esquema e 1 migração SQL.</strong> <span data-metric="display.movijControls">Controles versionados: snapshots brutos antes da gravação; hash das partidas para evitar duplicatas; backup diário; auditoria diária; feed iCalendar assinável.</span></dd></div>
             </dl>
             <p>Commits no histórico dos recortes e workflows versionados, não execuções verificadas.</p>
           </div>
         </div>
-        <footer class="metrics-sources">
-          <h3>Fontes e recortes</h3>
-          <p>Medição em <time datetime="2026-12-28">28/12/2026</time>. Os repositórios de origem são privados.</p>
-          <p>Dados de mentoria informados pela autora em <time datetime="2026-12-28">28/12/2026</time>; sem divulgação de nomes.</p>
-          <dl>
+        <section class="metrics-risk" aria-labelledby="titulo-risco">
+          <h3 id="titulo-risco">Tabela de risco e assertividade de manutenção</h3>
+          <p>Evidências e lacunas para orientar a manutenção. Definições de teste não medem cobertura de código; controles versionados não comprovam execução ou eficácia.</p>
+          <div class="spotlight-panels metrics-pillars">
             <div>
-              <dt><code>daniellecorrea/vitrine-smart</code> · <code>deploy/render-wa-bundle</code> · <code>a1d727b</code></dt>
-              <dd>Testes: <code>tests/test_*.py</code>, <code>wa-gateway/*.test.js</code>, <code>qa/e2e/playwright/*.spec.js</code>, <code>qa/e2e/cypress/*.cy.js</code>. Operação: <code>monitoring/data/*.json</code> (status <code>sent</code> e <code>failed</code>; <code>item_id</code> deduplicado no período). Documentação: <code>docs/**/*.md</code>, <code>README.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>PROGRESS.md</code>, <code>docs/VITRINE_SMART_ESPECIFICACAO.pdf</code>.</dd>
-              <dd>Evolução: <code>git rev-list --count a1d727b</code>, <code>.github/workflows/*.yml</code>, <code>alembic/versions/*.py</code>. Melhorias: <code>app/db.py</code>, <code>app/services/standby_sync.py</code>, <code>app/services/llm_budget.py</code>, <code>app/services/wa_delivery.py</code>, <code>.github/workflows/backup.yml</code> e <code>.github/workflows/daily-audit.yml</code>.</dd>
+              <h4>Vitrine Smart</h4>
+              <dl>
+                <div><dt>Falhas registradas</dt><dd data-metric="display.vitrineFailure">2,28% (254 falhas entre 11.161 registros com status de envio ou falha).</dd></div>
+                <div><dt>Evidência de automação</dt><dd data-metric="display.vitrineTests">545 definições em 29 arquivos</dd></div>
+                <div><dt>Controles de resiliência</dt><dd data-metric="display.vitrineResilience">Failover para banco de reserva; backup semanal; auditoria diária; limite de requisições de IA com disjuntor; monitoramento de confirmações de entrega.</dd></div>
+                <div><dt>Lacunas de observação</dt><dd data-metric="display.vitrineGaps">650 envios sem identificador de produto e 4 datas sem snapshot no período (46 snapshots disponíveis).</dd></div>
+              </dl>
             </div>
             <div>
-              <dt><code>daniellecorrea/movij-football-tracker</code> · <code>main</code> · <code>6c26a42</code></dt>
+              <h4>MOVIJ Football Tracker</h4>
+              <dl>
+                <div><dt>Falhas registradas</dt><dd>Taxa não mensurável: não há telemetria de produção versionada no recorte.</dd></div>
+                <div><dt>Evidência de automação</dt><dd><span data-metric="display.movijPytest">86 definições pytest em 5 arquivos</span> e <span data-metric="display.movijNode">4 verificações Node.js em 2 arquivos</span>.</dd></div>
+                <div><dt>Controles de resiliência</dt><dd data-metric="display.movijResilience">Snapshots brutos antes da gravação; hash das partidas para evitar duplicatas; backup diário; auditoria diária.</dd></div>
+                <div><dt>Lacunas de observação</dt><dd>O snapshot da FFERJ tem <span data-metric="movij.operation.finished">15</span> partidas encerradas; não mede falhas ou uso em produção.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <section class="metrics-stack" aria-labelledby="titulo-stack-documentada">
+          <h3 id="titulo-stack-documentada">Por que esta stack</h3>
+          <p>Motivos registrados em documentação e decisões de arquitetura dos projetos.</p>
+          <div class="spotlight-panels">
+            <div>
+              <h4>Vitrine Smart · <code>a1d727b</code></h4>
+              <ul>
+                <li><strong>Playwright e Cypress:</strong> a suíte E2E aplica a mesma cobertura nos dois para exercitar a equivalência de padrões. O Playwright atende ao uso local diário; o Cypress executa no CI Linux. <cite><code>qa/README.md</code></cite></li>
+                <li><strong>Baileys:</strong> manteve a mesma API REST do gateway sem depender de Chrome, que não cabia no limite de memória da hospedagem avaliada. <cite><code>docs/RELEASE-NOTES.md</code>, Ciclo 3; <code>wa-gateway/DECISAO-RENDER.md</code>, decisão original.</cite></li>
+              </ul>
+            </div>
+            <div>
+              <h4>MOVIJ Football Tracker · <code>6c26a42</code></h4>
+              <ul>
+                <li><strong>Python/FastAPI:</strong> aproveita o ecossistema Python de coleta, mantém a mesma stack de backend e testes da Vitrine (pytest e Ruff no CI) e usa o runtime Python da Vercel sem segundo serviço. <cite><code>docs/DECISOES.md</code>, ADR-001.</cite></li>
+                <li><strong>httpx e BeautifulSoup:</strong> bastam para ler e interpretar o HTML servido pela FFERJ, sem navegador como primeira opção. <cite><code>docs/ESPECIFICACAO.md</code>, fontes de dados.</cite></li>
+                <li><strong>Check-in com Jinja/FastAPI (decisão de arquitetura):</strong> templates bastam para as telas iniciais e evitam um segundo runtime. Next.js ficou como opção futura se a interface exigir. <cite><code>docs/DECISOES.md</code>, ADR-002.</cite></li>
+                <li><strong>Feed iCalendar (.ics):</strong> usa um padrão aberto aceito por Google Agenda, iPhone e Outlook, sem exigir OAuth para assinar. <cite><code>docs/DECISOES.md</code>, ADR-003.</cite></li>
+                <li><strong>Supabase dedicado (opção documentada para persistência):</strong> combina Postgres, controle de acesso por linha e Auth; a separação evita que uma falha ou limite de um projeto afete o outro. <cite><code>docs/OPCOES-FUNCIONALIDADES-INICIAIS.md</code>, §3; <code>docs/DECISOES.md</code>, ADR-006.</cite></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <footer class="metrics-sources">
+          <h3>Fontes e recortes</h3>
+          <p>Medição em <time datetime="2026-12-28" data-metric="measured">28/12/2026</time>. Os repositórios de origem são privados.</p>
+          <p>Dados de mentoria informados pela autora em <time datetime="2026-12-28" data-metric="mentoring.date">28/12/2026</time>; sem divulgação de nomes.</p>
+          <dl>
+            <div>
+              <dt><code>daniellecorrea/vitrine-smart</code> · <code>deploy/render-wa-bundle</code> · <code data-metric="display.vitrineSha">a1d727b</code></dt>
+              <dd>Testes: <code>tests/test_*.py</code>, <code>wa-gateway/*.test.js</code>, <code>qa/e2e/playwright/*.spec.js</code>, <code>qa/e2e/cypress/*.cy.js</code>. Operação: <code>monitoring/data/*.json</code> (status <code>sent</code> e <code>failed</code>; <code>item_id</code> deduplicado no período). Documentação: <code>docs/**/*.md</code>, <code>README.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>PROGRESS.md</code>, <code>docs/VITRINE_SMART_ESPECIFICACAO.pdf</code>.</dd>
+              <dd>Evolução: <code>git rev-list --count <span data-metric="display.vitrineSha">a1d727b</span></code>, <code>.github/workflows/*.yml</code>, <code>alembic/versions/*.py</code>. Melhorias: <code>app/db.py</code>, <code>app/services/standby_sync.py</code>, <code>app/services/llm_budget.py</code>, <code>app/services/wa_delivery.py</code>, <code>.github/workflows/backup.yml</code> e <code>.github/workflows/daily-audit.yml</code>.</dd>
+            </div>
+            <div>
+              <dt><code>daniellecorrea/movij-football-tracker</code> · <code>main</code> · <code data-metric="display.movijSha">6c26a42</code></dt>
               <dd>Testes: <code>tests/test_*.py</code>, <code>tests/fixtures/*.cjs</code>. Amostra FFERJ: <code>app/data/fferj_real_snapshot.json</code>. Documentação: <code>docs/**/*.md</code>, <code>README.md</code>, <code>AGENTS.md</code>.</dd>
-              <dd>Evolução: <code>git rev-list --count 6c26a42</code>, <code>.github/workflows/*.yml</code>, <code>db/schema.sql</code>, <code>db/migrations/001_monitoramento_agendas.sql</code>. Melhorias: <code>scripts/run_ingest.py</code>, <code>app/models.py</code>, <code>app/ics.py</code>, <code>app/web.py</code>, <code>.github/workflows/backup.yml</code> e <code>.github/workflows/daily-audit.yml</code>.</dd>
+              <dd>Evolução: <code>git rev-list --count <span data-metric="display.movijSha">6c26a42</span></code>, <code>.github/workflows/*.yml</code>, <code>db/schema.sql</code>, <code>db/migrations/*.sql</code>. Melhorias: <code>scripts/run_ingest.py</code>, <code>app/models.py</code>, <code>app/ics.py</code>, <code>app/web.py</code>, <code>.github/workflows/backup.yml</code> e <code>.github/workflows/daily-audit.yml</code>.</dd>
             </div>
           </dl>
         </footer>

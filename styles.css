@@ -87,6 +87,15 @@ nav a:hover { color: var(--accent); }
 .metrics-pillars dd { color: var(--ink-muted); font-size: .9rem; }
 .metrics-pillars dd strong { color: var(--ink); }
 .metrics-pillars p { margin-top: .65rem; font-size: .83rem; }
+.metrics-risk, .metrics-stack { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.metrics-risk > h3, .metrics-stack > h3 { font-size: 1.3rem; }
+.metrics-risk > p, .metrics-stack > p { margin-top: .4rem; color: var(--ink-muted); font-size: .9rem; }
+.metrics-risk .spotlight-panels, .metrics-stack .spotlight-panels { margin-top: .75rem; }
+.metrics-risk h4, .metrics-stack h4 { margin: 0; font-size: 1rem; }
+.metrics-stack ul { margin: .65rem 0 0; padding-inline-start: 1.15rem; color: var(--ink-muted); font-size: .9rem; }
+.metrics-stack li + li { margin-top: .6rem; }
+.metrics-stack strong { color: var(--ink); }
+.metrics-stack cite { font-size: .8rem; overflow-wrap: anywhere; }
 .metrics-sources { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--border); color: var(--ink-muted); font-size: .83rem; overflow-wrap: anywhere; }
 .metrics-sources h3 { color: var(--ink); font-size: 1.05rem; }
 .metrics-sources p, .metrics-sources dl > div { margin-top: .45rem; }

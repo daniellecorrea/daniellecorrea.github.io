@@ -1,0 +1,109 @@
+{
+  "measured": "2026-12-28",
+  "mentoring": {
+    "date": "2026-12-28",
+    "dock": 3,
+    "muxi": 1,
+    "soujunior": 2,
+    "total": 6
+  },
+  "movij": {
+    "controls": {
+      "calendar_feed": true,
+      "daily_audit": true,
+      "daily_backup": true,
+      "natural_hash": true,
+      "raw_snapshots": true
+    },
+    "documentation": {
+      "markdown_docs": 17,
+      "markdown_root": 2,
+      "pdf_docs": 0
+    },
+    "evolution": {
+      "alembic": 0,
+      "commits": 94,
+      "sql_migrations": 1,
+      "sql_schema": 1,
+      "workflows": 4
+    },
+    "operation": {
+      "collected": "2026-12-17",
+      "finished": 15,
+      "range": [
+        "2026-11-24",
+        "2026-11-30"
+      ]
+    },
+    "sha": "6c26a42d5d6723d105f2cedb5d80ed56258229da",
+    "tests": {
+      "node": {
+        "definitions": 4,
+        "files": 2
+      },
+      "pytest": {
+        "definitions": 86,
+        "files": 5
+      }
+    }
+  },
+  "schema": 1,
+  "vitrine": {
+    "controls": {
+      "ai_rate_limit": true,
+      "daily_audit": true,
+      "database_failover": true,
+      "delivery_watchdog": true,
+      "weekly_backup": true
+    },
+    "documentation": {
+      "markdown_docs": 52,
+      "markdown_root": 4,
+      "pdf_docs": 1
+    },
+    "evolution": {
+      "alembic": 10,
+      "commits": 378,
+      "sql_migrations": 0,
+      "sql_schema": 0,
+      "workflows": 5
+    },
+    "operation": {
+      "channels": {
+        "instagram": 991,
+        "telegram": 8426,
+        "whatsapp": 1490
+      },
+      "failed": 254,
+      "failure_rate_bps": 228,
+      "missing_days": 4,
+      "range": [
+        "2026-10-23",
+        "2026-12-11"
+      ],
+      "sent": 10907,
+      "snapshots": 46,
+      "unique_items": 2378,
+      "without_id": 650
+    },
+    "sha": "a1d727b3a27ccb2521cadffcff59dfe117203ca7",
+    "tests": {
+      "cypress": {
+        "definitions": 7,
+        "files": 3
+      },
+      "node": {
+        "definitions": 14,
+        "files": 3
+      },
+      "playwright": {
+        "definitions": 8,
+        "files": 3
+      },
+      "pytest": {
+        "definitions": 516,
+        "files": 20
+      }
+    }
+  }
+}
