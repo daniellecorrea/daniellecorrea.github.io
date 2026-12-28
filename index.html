@@ -17,7 +17,7 @@
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
       <nav id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
-        <a href="#stack">Stack</a>
+        <a href="#stack">Domínios</a>
         <a href="#sobre">Trajetória</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -89,12 +89,14 @@
         </details>
       </article>
       <section class="spotlight inventory" aria-labelledby="titulo-inventario">
-        <p class="eyebrow"><span aria-hidden="true"></span> Evidências públicas</p>
-        <h2 id="titulo-inventario">O trabalho em números</h2>
-        <p class="spotlight-intro">Medição de código público, separada do trabalho na SouJunior. Os totais abaixo excluem forks e repositórios vazios.</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> O trabalho em números</p>
+        <h2 id="titulo-inventario">Evidências em quatro pilares</h2>
+        <p class="spotlight-intro">O inventário público e os recortes dos estudos de caso privados são apresentados separadamente. Nenhum deles inclui o trabalho na SouJunior.</p>
+        <h3 class="evolution">Inventário público</h3>
+        <p class="spotlight-intro">Os totais excluem forks, repositórios vazios e arquivos de terceiros ou gerados.</p>
         <dl class="spotlight-highlights inventory-metrics">
-          <div><dt>Definições de teste</dt><dd><strong>39</strong><span>Cenários e testes declarados no código</span></dd></div>
-          <div><dt>Documentação e specs</dt><dd><strong>11</strong><span>9 arquivos Markdown e 2 Gherkin</span></dd></div>
+          <div><dt>Testes</dt><dd><strong>39</strong><span>Definições em 20 arquivos: 32 métodos JUnit, 6 cenários Gherkin e 1 caso Robot</span></dd></div>
+          <div><dt>Documentação</dt><dd><strong>11</strong><span>9 arquivos Markdown próprios e 2 Gherkin</span></dd></div>
           <div><dt>Repositórios públicos</dt><dd><strong>16</strong><span>Não vazios, sem forks</span></dd></div>
           <div><dt>Configurações Swagger</dt><dd><strong>12</strong><span>Classes Java, não documentos OpenAPI</span></dd></div>
         </dl>
@@ -147,6 +149,26 @@
             <tfoot><tr><th scope="row">Total</th><td>4</td><td>42</td></tr></tfoot>
           </table>
         </details>
+        <div class="spotlight-panels">
+          <div><h3>Estruturação de negócios</h3><p>Nos cases privados: 15 regras de negócio documentadas no taskCon; 1 SIPOC e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 4 destinos modelados na Vitrine Smart (Telegram, WhatsApp, Instagram e Pinterest), sem indicar que todos estão ativos.</p></div>
+          <div><h3>Melhoria contínua</h3><p>Nos repositórios públicos, 6 workflows versionados, dos quais 5 incluem comando com fase de testes. Isso não comprova execução: pedidos-api não tem método JUnit no commit auditado e api-clientes tem workflow, mas não tem POM. Nos cases privados, há 3 workflows de backup (Avença, MOVIJ e Vitrine Smart) e 2 de auditoria diária (MOVIJ e Vitrine Smart).</p></div>
+        </div>
+        <details class="spotlight-details">
+          <summary>Ver métricas dos estudos de caso privados</summary>
+          <p>Recortes versionados em dezembro de 2026. Os testes são declarações no código, não execuções ou taxas de aprovação. A documentação conta Markdown próprio e exclui relatórios de monitoramento. Workflows são arquivos de configuração; commits são alcançáveis no recorte e PRs são totais do repositório no momento da auditoria.</p>
+          <table class="inventory-table">
+            <caption>Código privado — contagens por recorte</caption>
+            <thead><tr><th scope="col">Projeto / commit</th><th scope="col">Testes (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits / PRs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">taskCon · d754fbc</th><td>14 (2)</td><td>7 (2)</td><td>1 (1)</td><td>25 / 5</td></tr>
+              <tr><th scope="row">Avença · 60cc63f</th><td>128 (22)</td><td>32 (15)</td><td>3 (1)</td><td>49 / 21</td></tr>
+              <tr><th scope="row">MOVIJ · 0a7cc57</th><td>86 (5)</td><td>22 (16)</td><td>4 (2)</td><td>91 / 25</td></tr>
+              <tr><th scope="row">Vitrine Smart · 843e99f</th><td>538 (26)</td><td>69 (52)</td><td>5 (2)</td><td>373 / 74</td></tr>
+              <tr><th scope="row">Ponte da Vitrine Smart · 3a102f5</th><td>8 (2)</td><td>2 (0)</td><td>3 (1)</td><td>62 / 5</td></tr>
+            </tbody>
+          </table>
+          <p>Testes: taskCon, node:test (sem os 2 exemplos Android gerados); Avença, Vitest; MOVIJ e ponte da Vitrine, pytest; Vitrine Smart, 513 pytest, 12 Playwright e 13 node:test. Cada um dos quatro produtos tem um arquivo de notas de versão ou changelog. Vitrine Smart e MOVIJ têm, respectivamente, 48 e 2 arquivos Markdown de monitoramento, fora da contagem da documentação.</p>
+        </details>
       </section>
     </section>
 
@@ -175,8 +197,19 @@
             </header>
             <dl class="case-fields">
               <div><dt>Problema</dt><dd>Organizar a seleção de ofertas, a geração de links de afiliado e a publicação em um só fluxo.</dd></div>
-              <div><dt>Arquitetura</dt><dd>Uma API com painel web e tarefas agendadas reúne o processo. Serviços separados cuidam da classificação, dos links e da publicação.</dd></div>
-              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Alembic</span></dd></div>
+              <div><dt>Arquitetura</dt><dd>A API Python/FastAPI reúne coleta, classificação, links de afiliado e publicação agendada. Para grupos de WhatsApp, aciona um gateway Node.js/Baileys, que registra confirmações de entrega. A ponte vitrine-smart-bridge oferece contingência para o agendador, separada do gateway.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Alembic</span><span>Node.js</span><span>Baileys</span></dd></div>
+            </dl>
+          </article>
+          <article class="case" id="taskcon" data-categories="full-stack" aria-labelledby="titulo-taskcon">
+            <header class="case-head">
+              <p class="context-label">Full-stack · Código privado</p>
+              <h3 id="titulo-taskcon">taskCon</h3>
+              <p>Plataforma de estudos por edital.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>Extrai o conteúdo do PDF do edital no navegador para ajudar a montar um plano de estudos, com checklist, simulados por peso e caderno de erros.</dd></div>
+              <div><dt>Arquitetura</dt><dd>PWA offline-first em HTML, CSS e JavaScript, com PDF.js, sincronização opcional via Node.js e empacotamento Android via Capacitor.</dd></div>
             </dl>
           </article>
           <article class="case" id="cypress" data-categories="qa" aria-labelledby="titulo-cypress">
@@ -246,36 +279,42 @@
               <p>Agenda e resultados do futebol da FFERJ.</p>
             </header>
             <dl class="case-fields">
-              <div><dt>Arquitetura</dt><dd>A aplicação compara registros públicos para detectar mudanças, oferece um calendário em formato iCalendar e distingue partidas coletadas de partidas confirmadas por uma pessoa.</dd></div>
-              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>Beautiful Soup</span><span>SQLAlchemy</span><span>PostgreSQL</span></dd></div>
+              <div><dt>Arquitetura</dt><dd>O protótipo compara registros públicos, oferece feed iCalendar e distingue partidas coletadas de partidas confirmadas por uma pessoa. O estado fica em memória no protótipo; a integração com PostgreSQL/Supabase está prevista.</dd></div>
+              <div><dt>Stack do protótipo</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>Beautiful Soup</span><span>iCalendar</span></dd></div>
             </dl>
           </article>
           <article class="case" id="avenca" data-categories="full-stack" aria-labelledby="titulo-avenca">
             <header class="case-head">
               <p class="context-label">Full-stack · Código privado</p>
               <h3 id="titulo-avenca">Avença</h3>
-              <p>Gestão da execução de contratos.</p>
+              <p>Gestão do ciclo de vida de contratos (CLM), com foco na execução pós-assinatura.</p>
             </header>
             <dl class="case-fields">
-              <div><dt>Arquitetura</dt><dd>Uma aplicação web com interface e rotas de API no Next.js reúne o acompanhamento de obrigações e a conferência de faturas.</dd></div>
-              <div><dt>Stack</dt><dd class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SQLite</span><span>PostgreSQL</span><span>Vitest</span></dd></div>
+              <div><dt>Solução</dt><dd>A aplicação reúne acompanhamento de obrigações, gestão de riscos, indicadores (KPIs) e conferência de cobranças por three-way match.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SQLite local</span><span>PostgreSQL para produção</span><span>Vitest</span></dd></div>
             </dl>
           </article>
         </div>
+        <details class="spotlight-details">
+          <summary>Outros projetos e estudos públicos</summary>
+          <p><a href="https://github.com/daniellecorrea/agendaApi">agendaApi</a> (agenda e cadastro de pessoas); <a href="https://github.com/daniellecorrea/productsApi">productsApi</a> e <a href="https://github.com/daniellecorrea/produtosApi">produtosApi</a> (APIs de produtos e categorias); <a href="https://github.com/daniellecorrea/apiClientes">apiClientes</a> (coleção de exercícios Java); <a href="https://github.com/daniellecorrea/bd_sistemacontas">bd_sistemacontas</a> (contas a pagar e receber, projeto de curso); <a href="https://github.com/daniellecorrea/usuariosApi_ij">usuariosApi_ij</a> (modelagem e persistência de usuários e perfis); <a href="https://github.com/daniellecorrea/cypress-test">cypress-test</a> (exercício com os mesmos cenários de autenticação do CypressExercicios).</p>
+        </details>
       </div>
     </section>
 
     <section class="wrap split chapter" id="stack" aria-labelledby="titulo-stack">
       <div class="section-head">
         <p class="eyebrow"><span aria-hidden="true"></span> 02 / Ferramentas</p>
-        <h2 id="titulo-stack">Stack técnica</h2>
-        <p>Tecnologias usadas nos projetos, por área.</p>
+        <h2 id="titulo-stack">Domínios de atuação</h2>
+        <p>Áreas de conhecimento e como elas aparecem nos projetos.</p>
       </div>
       <dl class="domain-list">
-        <div><dt>Backend &amp; APIs</dt><dd>Java e Spring Boot em <a href="#apis-java">Pedidos e faturamento</a>; Python e FastAPI em <a href="#vitrine-smart">Vitrine Smart</a>.</dd></div>
-        <div><dt>Automação &amp; QA</dt><dd>Cypress, Cucumber e GitHub Actions em <a href="#cypress">CypressExercicios</a>; SeleniumLibrary em <a href="#robot-framework">robot-framework</a>. Também uso Playwright em projetos próprios.</dd></div>
-        <div><dt>Dados &amp; mensageria</dt><dd>PostgreSQL, MongoDB e RabbitMQ em <a href="#apis-java">Pedidos e faturamento</a>.</dd></div>
-        <div><dt>Frontend</dt><dd>TypeScript, Next.js e React em <a href="#avenca">Avença</a>.</dd></div>
+        <div><dt>QA e automação</dt><dd>BDD com Cypress, Cucumber e GitHub Actions em <a href="#cypress">CypressExercicios</a>; Robot Framework e SeleniumLibrary em <a href="#robot-framework">robot-framework</a>; pytest, Vitest e Playwright nos estudos de caso privados.</dd></div>
+        <div><dt>APIs, dados e integrações</dt><dd>Java, Spring Boot, PostgreSQL, MongoDB e RabbitMQ em <a href="#apis-java">Pedidos e faturamento</a>; Python/FastAPI e Node.js na <a href="#vitrine-smart">Vitrine Smart</a>.</dd></div>
+        <div><dt>Estruturação de negócios</dt><dd>Mapeamento de processos com SIPOC, obrigações, riscos e conferência de cobranças no <a href="#avenca">Avença</a>, com TypeScript, Next.js e React.</dd></div>
+        <div><dt>Marketing de afiliados</dt><dd>Classificação de ofertas, links de afiliado, filas de publicação e monitoramento na <a href="#vitrine-smart">Vitrine Smart</a>.</dd></div>
+        <div><dt>Produtos offline-first</dt><dd>PWA, leitura de PDF no navegador e empacotamento Android com Capacitor no <a href="#taskcon">taskCon</a>.</dd></div>
+        <div><dt>Dados esportivos e agenda</dt><dd>Coleta da FFERJ, confirmação humana de partidas e feed iCalendar no <a href="#movij">MOVIJ</a>.</dd></div>
       </dl>
     </section>
 
@@ -286,7 +325,16 @@
           <p class="eyebrow"><span aria-hidden="true"></span> 03 / Experiência</p>
           <h2 id="titulo-sobre">Trajetória profissional</h2>
           <p>Da implantação de sistemas hospitalares à estruturação de QA em bilhetagem, varejo e governança de software. Minha atuação inclui testes funcionais, de integração e de APIs REST, validação de dados com SQL e acompanhamento de defeitos até a homologação.</p>
-          <dl class="evolution" aria-label="Evolução técnica de 2021 a 2026">
+          <h3 class="evolution" id="titulo-evolucao">Evolução profissional de conhecimento</h3>
+          <p>Marcos de aprendizagem documentados nos repositórios. As datas referem-se aos projetos, não a vínculos profissionais.</p>
+          <dl class="evolution" aria-labelledby="titulo-evolucao">
+            <div><dt>2018–2019 · Fundamentos de testes e automação</dt><dd>Registros de estudo em testes e automação (os repositórios de 2018 estão vazios hoje) e fork de estudo com Ruby, Capybara e Cucumber em 2019.</dd></div>
+            <div><dt>2021–2023 · Programação, dados e sistemas de negócio</dt><dd>Exercício inicial de Kotlin em 2021, registros de projetos Java/PostgreSQL em 2022 e <a href="https://github.com/daniellecorrea/bd_sistemacontas">sistema de contas</a> com Spring MVC, JDBC, PostgreSQL e relatórios em 2023.</dd></div>
+            <div><dt>2024–2025 · APIs, integração e QA automatizado</dt><dd>APIs Java/Spring para produtos e agenda, <a href="#apis-java">integração de pedidos e faturamento</a> com RabbitMQ, autenticação JWT e testes com Robot Framework e Cypress/Cucumber.</dd></div>
+            <div><dt>2026 · Produto, arquitetura e operação</dt><dd>API de assinaturas e estudos de caso em automação de afiliados, estudos por edital, gestão de contratos e agenda esportiva: Vitrine Smart, taskCon, Avença e MOVIJ.</dd></div>
+          </dl>
+          <h3 class="evolution" id="titulo-marcos">Marcos de atuação profissional</h3>
+          <dl class="evolution" aria-labelledby="titulo-marcos">
             <div><dt>2021–2022</dt><dd>QA em soluções de pagamento na Dock e gestão de uma loja virtual, incluindo integração de pagamentos.</dd></div>
             <div><dt>2023–2024</dt><dd>Estruturação de QA para varejo e soluções financeiras.</dd></div>
             <div><dt>2024–2025</dt><dd>Governança de qualidade, playbooks e apoio a auditorias no TJ-RJ.</dd></div>
