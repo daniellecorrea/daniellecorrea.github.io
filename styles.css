@@ -77,6 +77,17 @@ nav a:hover { color: var(--accent); }
 .spotlight-panels h3 { font-size: 1.15rem; }
 .inventory-metrics dd strong { display: block; color: var(--ink); font: 750 clamp(1.8rem, 4vw, 2.8rem)/1.15 var(--mono); }
 .inventory-metrics dd span { display: block; margin-top: .3rem; }
+.project-metrics h2 { max-width: 26ch; }
+.metrics-pillars dl { display: grid; gap: .65rem; margin-top: .65rem; }
+.metrics-pillars dt { color: var(--accent); font-size: .85rem; }
+.metrics-pillars dd { color: var(--ink-muted); font-size: .9rem; }
+.metrics-pillars dd strong { color: var(--ink); }
+.metrics-pillars p { margin-top: .65rem; font-size: .83rem; }
+.metrics-sources { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--border); color: var(--ink-muted); font-size: .83rem; overflow-wrap: anywhere; }
+.metrics-sources h3 { color: var(--ink); font-size: 1.05rem; }
+.metrics-sources p, .metrics-sources dl > div { margin-top: .45rem; }
+.metrics-sources dt { color: var(--ink); }
+.metrics-sources dd + dd { margin-top: .35rem; }
 .breakdown { display: grid; gap: .75rem; margin: .8rem 0 0; padding: 0; list-style: none; }
 .breakdown li { display: grid; grid-template-columns: 1fr auto; gap: .25rem .5rem; color: var(--ink-muted); font-size: .88rem; }
 .breakdown strong { color: #e0a458; font-family: var(--mono); }
