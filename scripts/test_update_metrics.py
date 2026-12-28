@@ -24,6 +24,18 @@ class CountDefinitionsTest(unittest.TestCase):
         self.assertIsNone(um.count_definitions("app/main.py", "def test_a(): pass"))
 
 
+class RunsTestsTest(unittest.TestCase):
+    def test_maven_build_that_skips_tests_does_not_count(self):
+        for command in ("mvn clean package -DskipTests", "mvn package -DskipTests=true",
+                        "mvn install -Dmaven.test.skip=true", "mvn package \\\n  -DskipTests"):
+            with self.subTest(command=command):
+                self.assertFalse(um.runs_tests(f"run: {command}"))
+
+    def test_real_test_step_still_counts(self):
+        self.assertTrue(um.runs_tests("run: mvn package -DskipTests\nrun: mvn test"))
+        self.assertTrue(um.runs_tests("run: mvn install -DskipTests=false"))
+
+
 class PublishedDataTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(um.DATA.read_text(encoding="utf-8"))

@@ -46,6 +46,14 @@ RUNS_TESTS = re.compile(
     r"\bcypress run\b|\bplaywright test\b|\bmvnw?\b[^\n]*\b(?:test|package|verify|install)\b")
 
 
+SKIPS_TESTS = re.compile(r"-D(?:skipTests|maven\.test\.skip)(?!=false)\b")
+
+
+def runs_tests(workflow):
+    commands = re.sub(r"\\\r?\n", " ", workflow).splitlines()
+    return any(RUNS_TESTS.search(line) and not SKIPS_TESTS.search(line) for line in commands)
+
+
 def robot_cases(text):
     inside, total = False, 0
     for line in text.splitlines():
@@ -109,7 +117,7 @@ def measure(revision):
         "markdown": len(markdown),
         "markdown_docs": sum(p.startswith("docs/") for p in markdown),
         "workflows": len(workflows),
-        "test_workflows": sum(bool(RUNS_TESTS.search(revision.read(p))) for p in workflows),
+        "test_workflows": sum(runs_tests(revision.read(p)) for p in workflows),
         "commits": int(revision.git("rev-list", "--count", revision.sha)),
     }
 
