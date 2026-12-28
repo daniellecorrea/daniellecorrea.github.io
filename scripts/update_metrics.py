@@ -46,6 +46,14 @@ RUNS_TESTS = re.compile(
     r"\bcypress run\b|\bplaywright test\b|\bmvnw?\b[^\n]*\b(?:test|package|verify|install)\b")
 
 
+SKIPS_TESTS = re.compile(r"-D(?:skipTests|maven\.test\.skip)(?!=false)\b")
+
+
+def runs_tests(workflow):
+    commands = re.sub(r"\\\r?\n", " ", workflow).splitlines()
+    return any(RUNS_TESTS.search(line) and not SKIPS_TESTS.search(line) for line in commands)
+
+
 def robot_cases(text):
     inside, total = False, 0
     for line in text.splitlines():
@@ -109,7 +117,7 @@ def measure(revision):
         "markdown": len(markdown),
         "markdown_docs": sum(p.startswith("docs/") for p in markdown),
         "workflows": len(workflows),
-        "test_workflows": sum(bool(RUNS_TESTS.search(revision.read(p))) for p in workflows),
+        "test_workflows": sum(runs_tests(revision.read(p)) for p in workflows),
         "commits": int(revision.git("rev-list", "--count", revision.sha)),
     }
 
@@ -153,6 +161,7 @@ def collect(repos):
             bool(re.search(r"(?i)(swagger|openapi)[a-z]*\.java$", p))
             for name in PUBLIC for p in revision(name).files),
         "mentoring": MENTORING,
+        "portfolio_repos": PORTFOLIO_REPOS,
     }
 
 
@@ -190,7 +199,7 @@ def html_table(data):
     head = "".join(f'<th scope="col">{c}</th>' for c in COLUMNS)
     lines = [
         '<table class="metrics-table">',
-        f"<caption>Todos os projetos, mesmo método, medidos em {br_date(data['measured'])}</caption>",
+        f"<caption>Mesmo método de medição · {br_date(data['measured'])}</caption>",
         f'<thead><tr><th scope="col">Projeto / commit</th>{head}</tr></thead>',
     ]
     groups = [
@@ -201,7 +210,7 @@ def html_table(data):
           for name in PUBLIC]),
     ]
     for title, key, entries in groups:
-        lines.append("<tbody>")
+        lines.append(f'<tbody data-scope="{key}">')
         lines.append(f'<tr class="group"><th scope="colgroup" colspan="5">{title}</th></tr>')
         lines += [row(label, cells(data[key][name])) for name, label in entries]
         lines.append(row(f"Subtotal: {title.lower()}", total_row(data[key])))
@@ -210,19 +219,42 @@ def html_table(data):
     return "\n".join(lines)
 
 
+def combined(data, key):
+    return sum(total(data[scope], key) for scope in ("private", "public"))
+
+
+def scope_split(data, key, detail):
+    private, public = (number(total(data[scope], key)) for scope in ("private", "public"))
+    return f"{private} privados · {public} públicos · {detail}"
+
+
 def html_summary(data):
-    public = data["public"]
+    op = data["operation"]
+    attempts = op["sent"] + op["failed"]
+    rate = f"{100 * op['sent'] / attempts:.2f}".replace(".", ",") + "%" if attempts else "—"
+    orgs = " · ".join(f"{count} {org}" for org, count in
+                      sorted(data["mentoring"].items(), key=lambda item: -item[1]))
     items = [
-        ("Testes públicos", total(public, "tests"),
-         f"Definições no código, em {total(public, 'test_files')} arquivos"),
-        ("Markdown público", total(public, "markdown"), "Arquivos próprios nos repositórios da tabela"),
-        ("Repositórios públicos", len(public) + PORTFOLIO_REPOS,
-         "Não vazios, sem forks, contando este site e o README de perfil"),
-        ("Configurações Swagger", data["swagger_classes"], "Classes Java, não documentos OpenAPI"),
+        ("Testes definidos", combined(data, "tests"),
+         scope_split(data, "tests", f"{combined(data, 'test_files')} arquivos")),
+        ("Documentação Markdown", combined(data, "markdown"),
+         scope_split(data, "markdown", f"{combined(data, 'markdown_docs')} em <code>docs/</code>")),
+        ("Commits auditados", combined(data, "commits"),
+         scope_split(data, "commits", f"{len(data['private']) + len(data['public'])} repositórios")),
+        ("Operação Vitrine Smart", op["sent"], f"Envios · {rate} sucesso · {op['snapshots']} snapshots"),
+        ("Mentoria", sum(data["mentoring"].values()), f"Pessoas · {orgs}"),
     ]
-    body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{v}</strong><span>{d}</span></dd></div>"
+    body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{number(v)}</strong><span>{d}</span></dd></div>"
                      for t, v, d in items)
-    return f'<dl class="spotlight-highlights inventory-metrics">\n{body}\n</dl>'
+    return f'<dl class="metrics-kpis">\n{body}\n</dl>'
+
+
+def html_teaser(data):
+    items = [("testes definidos", combined(data, "tests")),
+             ("arquivos Markdown", combined(data, "markdown")),
+             ("commits auditados", combined(data, "commits"))]
+    body = "\n".join(f"<div><dt>{label}</dt><dd>{number(value)}</dd></div>" for label, value in items)
+    return f'<dl class="teaser-totals">\n{body}\n</dl>'
 
 
 def channel_text(op):
@@ -276,8 +308,9 @@ def markdown_table(data):
     return "\n".join(lines)
 
 
-SITE_BLOCKS = {"summary": html_summary, "table": html_table, "operation": html_operation,
-               "mentoring": html_mentoring, "forks": html_forks}
+HOME_BLOCKS = {"mentoring": html_mentoring, "teaser": html_teaser}
+METRICS_BLOCKS = {"summary": html_summary, "table": html_table, "operation": html_operation,
+                  "forks": html_forks}
 PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentoring": mentoring_text}
 
 
@@ -291,9 +324,24 @@ def render(text, blocks, data):
 
 
 def targets(profile):
-    yield ROOT / "index.html", SITE_BLOCKS
+    yield ROOT / "index.html", HOME_BLOCKS
+    yield ROOT / "metricas.html", METRICS_BLOCKS
     if profile:
         yield profile / "README.md", PROFILE_BLOCKS
+
+
+def outdated(data, files):
+    """Renderiza todos os arquivos antes de qualquer escrita; devolve os que mudam."""
+    changed = {}
+    for path, blocks in files:
+        text = path.read_text(encoding="utf-8")
+        try:
+            updated = render(text, blocks, data)
+        except ValueError as error:
+            raise ValueError(f"{path}: {error}") from error
+        if updated != text:
+            changed[path] = updated
+    return changed
 
 
 def main():
@@ -304,23 +352,21 @@ def main():
     parser.add_argument("--check", action="store_true",
                         help="confere se as tabelas batem com data/metrics.json, sem acessar os clones")
     args = parser.parse_args()
-    if not args.check:
-        DATA.parent.mkdir(exist_ok=True)
-        DATA.write_text(json.dumps(collect(args.repos), indent=2, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    stale = []
-    for path, blocks in targets(args.profile):
-        text = path.read_text(encoding="utf-8")
-        updated = render(text, blocks, data)
-        if updated != text:
-            if args.check:
-                stale.append(str(path))
-            else:
-                path.write_text(updated, encoding="utf-8")
-    if stale:
-        parser.exit(1, f"Métricas divergentes em: {', '.join(stale)}\n")
-    print("Métricas conferidas." if args.check else "Métricas atualizadas.")
+    data = json.loads(DATA.read_text(encoding="utf-8")) if args.check else collect(args.repos)
+    try:
+        changed = outdated(data, targets(args.profile))
+    except ValueError as error:
+        parser.exit(1, f"{error}. Nenhum arquivo foi alterado.\n")
+    if args.check:
+        if changed:
+            parser.exit(1, f"Métricas divergentes em: {', '.join(map(str, changed))}\n")
+        print("Métricas conferidas.")
+        return
+    DATA.parent.mkdir(exist_ok=True)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for path, text in changed.items():
+        path.write_text(text, encoding="utf-8")
+    print("Métricas atualizadas.")
 
 
 if __name__ == "__main__":
