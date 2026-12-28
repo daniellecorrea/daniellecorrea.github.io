@@ -24,4 +24,6 @@ python3 scripts/update_metrics.py --check
 python3 -B -m unittest discover -s scripts
 ```
 
+O `--profile` exige que o README de perfil tenha os marcadores `<!-- metrics:NOME -->` e `<!-- /metrics:NOME -->` para `mentoring`, `table` e `operation`; se faltar algum, nada é gravado.
+
 O script mede os commits dos refs remotos, grava `data/metrics.json` e reescreve os blocos marcados em `index.html` e no README de perfil. A CI confere se a página bate com o JSON; ela não acessa os repositórios privados.

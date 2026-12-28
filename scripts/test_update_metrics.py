@@ -1,5 +1,7 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import update_metrics as um
 
@@ -36,6 +38,13 @@ class PublishedDataTest(unittest.TestCase):
     def test_channels_add_up_to_sent(self):
         op = self.data["operation"]
         self.assertEqual(sum(op["channels"].values()), op["sent"])
+
+    def test_missing_marker_names_the_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            profile = Path(directory) / "README.md"
+            profile.write_text("# Perfil\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "README.md: marcador metrics:table"):
+                um.outdated(self.data, [(profile, um.PROFILE_BLOCKS)])
 
     def test_page_matches_data(self):
         text = (um.ROOT / "index.html").read_text(encoding="utf-8")

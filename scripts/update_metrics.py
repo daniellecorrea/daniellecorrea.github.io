@@ -296,6 +296,20 @@ def targets(profile):
         yield profile / "README.md", PROFILE_BLOCKS
 
 
+def outdated(data, files):
+    """Renderiza todos os arquivos antes de qualquer escrita; devolve os que mudam."""
+    changed = {}
+    for path, blocks in files:
+        text = path.read_text(encoding="utf-8")
+        try:
+            updated = render(text, blocks, data)
+        except ValueError as error:
+            raise ValueError(f"{path}: {error}") from error
+        if updated != text:
+            changed[path] = updated
+    return changed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repos", type=Path, default=ROOT.parent,
@@ -304,23 +318,21 @@ def main():
     parser.add_argument("--check", action="store_true",
                         help="confere se as tabelas batem com data/metrics.json, sem acessar os clones")
     args = parser.parse_args()
-    if not args.check:
-        DATA.parent.mkdir(exist_ok=True)
-        DATA.write_text(json.dumps(collect(args.repos), indent=2, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    stale = []
-    for path, blocks in targets(args.profile):
-        text = path.read_text(encoding="utf-8")
-        updated = render(text, blocks, data)
-        if updated != text:
-            if args.check:
-                stale.append(str(path))
-            else:
-                path.write_text(updated, encoding="utf-8")
-    if stale:
-        parser.exit(1, f"Métricas divergentes em: {', '.join(stale)}\n")
-    print("Métricas conferidas." if args.check else "Métricas atualizadas.")
+    data = json.loads(DATA.read_text(encoding="utf-8")) if args.check else collect(args.repos)
+    try:
+        changed = outdated(data, targets(args.profile))
+    except ValueError as error:
+        parser.exit(1, f"{error}. Nenhum arquivo foi alterado.\n")
+    if args.check:
+        if changed:
+            parser.exit(1, f"Métricas divergentes em: {', '.join(map(str, changed))}\n")
+        print("Métricas conferidas.")
+        return
+    DATA.parent.mkdir(exist_ok=True)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for path, text in changed.items():
+        path.write_text(text, encoding="utf-8")
+    print("Métricas atualizadas.")
 
 
 if __name__ == "__main__":
