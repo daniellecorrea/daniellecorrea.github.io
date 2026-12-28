@@ -13,3 +13,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Abra <http://127.0.0.1:8000/>. O site usa apenas HTML, CSS e JavaScript, sem instalação ou compilação. O GitHub Pages publica a raiz da branch `main`.
+
+## Atualizar as métricas
+
+Com os repositórios clonados lado a lado (histórico completo e `git fetch` feito), execute:
+
+```sh
+python3 scripts/update_metrics.py --repos .. --profile ../daniellecorrea
+python3 scripts/update_metrics.py --check
+python3 -B -m unittest discover -s scripts
+```
+
+O script mede os commits dos refs remotos, grava `data/metrics.json` e reescreve os blocos marcados em `index.html` e no README de perfil. A CI confere se a página bate com o JSON; ela não acessa os repositórios privados.

@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Mede todos os projetos pelo mesmo método, a partir dos objetos Git, e atualiza as tabelas."""
+
+import argparse
+import ast
+import json
+import re
+import subprocess
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "metrics.json"
+OWNER = "https://github.com/daniellecorrea"
+
+# (repositório, nome exibido, ref)
+PRIVATE = [
+    ("vitrine-smart", "Vitrine Smart", "origin/deploy/render-wa-bundle"),
+    ("vitrine-smart-bridge", "Ponte da Vitrine Smart", "origin/HEAD"),
+    ("movij-football-tracker", "MOVIJ Football Tracker", "origin/HEAD"),
+    ("avenca-gestaodecontrato", "Avença", "origin/HEAD"),
+    ("taskcon", "taskCon", "origin/HEAD"),
+    ("aprendizado-continuo", "Aprendizado contínuo", "origin/HEAD"),
+]
+# Públicos não vazios, sem forks. O site e o README de perfil ficam fora para não medirem a si mesmos.
+PUBLIC = [
+    "agendaApi", "api-assinaturas", "api-clientes", "apiClientes", "bd_sistemacontas",
+    "CypressExercicios", "cypress-test", "faturamentos-api", "pedidos-api", "productsApi",
+    "produtosApi", "robot-framework", "usuarios-api", "usuariosApi_ij",
+]
+FORKS = ["capybara_for_beginners", "cypress-basico-v2", "cypress-do-zero-a-nuvem"]
+PORTFOLIO_REPOS = 2
+# Informado pela autora; sem nomes.
+MENTORING = {"Muxi": 1, "Dock": 3, "SouJunior": 2}
+CHANNELS = {"telegram": "Telegram", "whatsapp": "WhatsApp", "instagram": "Instagram",
+            "facebook": "Facebook", "pinterest": "Pinterest"}
+
+# dependências e ferramentas de terceiros versionadas junto do código
+SKIP = re.compile(r"(^|/)(node_modules|vendor|target|build|dist|\.metadata|apache-tomcat-[^/]+)/")
+GHERKIN = re.compile(r"^\s*(Scenario|Scenario Outline|Cenário|Cenario|Esquema do Cenário)\s*:", re.M)
+JS_TEST = re.compile(r"^[ \t]*(?:test|it)(?:\.(?:only|skip|concurrent))?[ \t]*\(", re.M)
+JAVA_TEST = re.compile(r"^\s*@(?:Test|ParameterizedTest)\b", re.M)
+RUNS_TESTS = re.compile(
+    r"\bpytest\b|\bnpm (?:run )?test\b|\bvitest\b|\bnode --test\b|cypress-io/github-action|"
+    r"\bcypress run\b|\bplaywright test\b|\bmvnw?\b[^\n]*\b(?:test|package|verify|install)\b")
+
+
+def robot_cases(text):
+    inside, total = False, 0
+    for line in text.splitlines():
+        if line.startswith("***"):
+            inside = bool(re.match(r"\*+\s*(Test Cases|Casos de Teste)", line, re.I))
+        elif inside and line.strip() and not line[0].isspace() and not line.startswith("#"):
+            total += 1
+    return total
+
+
+def count_definitions(path, text):
+    """Retorna o total de definições de teste, ou None se o arquivo não é de teste."""
+    name = path.rsplit("/", 1)[-1]
+    if re.fullmatch(r"test_.*\.py|.*_test\.py", name):
+        return sum(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and node.name.startswith("test_") for node in ast.walk(ast.parse(text)))
+    if re.search(r"\.(test|spec|cy)\.[cm]?[jt]sx?$", name):
+        return len(JS_TEST.findall(text))
+    # android/ guarda os exemplos gerados pelo Capacitor
+    if path.endswith(".java") and "src/test/" in path and not path.startswith("android/"):
+        return len(JAVA_TEST.findall(text))
+    if path.endswith(".feature"):
+        return len(GHERKIN.findall(text))
+    if path.endswith(".robot"):
+        return robot_cases(text)
+    return None
+
+
+class Revision:
+    def __init__(self, path, ref):
+        self.path = path
+        if self.git("rev-parse", "--is-shallow-repository").strip() != "false":
+            raise ValueError(f"{path.name}: o clone precisa ter o histórico completo")
+        self.sha = self.git("rev-parse", "--verify", f"{ref}^{{commit}}").strip()
+        self.files = [p for p in self.git("ls-tree", "-r", "-z", "--name-only", self.sha).split("\0")
+                      if p and not SKIP.search(p)]
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", str(self.path), *args], check=True,
+                              capture_output=True).stdout.decode("utf-8", errors="replace")
+
+    def read(self, path):
+        return self.git("show", f"{self.sha}:{path}")
+
+
+def measure(revision):
+    tests = files = 0
+    for path in revision.files:
+        if re.search(r"\.(py|[cm]?[jt]sx?|java|feature|robot)$", path):
+            found = count_definitions(path, revision.read(path))
+            if found:
+                tests += found
+                files += 1
+    markdown = [p for p in revision.files
+                if p.lower().endswith(".md") and not p.startswith("monitoring/")]
+    workflows = [p for p in revision.files if re.fullmatch(r"\.github/workflows/[^/]+\.ya?ml", p)]
+    return {
+        "sha": revision.sha[:7],
+        "tests": tests,
+        "test_files": files,
+        "markdown": len(markdown),
+        "markdown_docs": sum(p.startswith("docs/") for p in markdown),
+        "workflows": len(workflows),
+        "test_workflows": sum(bool(RUNS_TESTS.search(revision.read(p))) for p in workflows),
+        "commits": int(revision.git("rev-list", "--count", revision.sha)),
+    }
+
+
+def operation(revision):
+    """Agrega os registros dos snapshots diários da Vitrine Smart."""
+    days, items, channels, status = [], set(), Counter(), Counter()
+    without_id = 0
+    for path in revision.files:
+        if not re.fullmatch(r"monitoring/data/[^/]+\.json", path):
+            continue
+        snapshot = json.loads(revision.read(path))
+        days.append(date.fromisoformat(snapshot["date"]))
+        for post in snapshot["posts"]:
+            status[post["status"]] += 1
+            if post["status"] == "sent":
+                channels[post["channel"]] += 1
+                if post["item_id"]:
+                    items.add(post["item_id"])
+                else:
+                    without_id += 1
+    return {
+        "snapshots": len(days), "first": min(days).isoformat(), "last": max(days).isoformat(),
+        "sent": status["sent"], "failed": status["failed"], "channels": dict(channels.most_common()),
+        "items": len(items), "without_id": without_id,
+    }
+
+
+def collect(repos):
+    def revision(name, ref="origin/HEAD"):
+        return Revision(repos / name, ref)
+
+    vitrine = revision(PRIVATE[0][0], PRIVATE[0][2])
+    return {
+        "measured": date.today().isoformat(),
+        "private": {name: measure(revision(name, ref)) for name, _, ref in PRIVATE},
+        "public": {name: measure(revision(name)) for name in PUBLIC},
+        "forks": {name: measure(revision(name)) for name in FORKS},
+        "operation": operation(vitrine),
+        "swagger_classes": sum(
+            bool(re.search(r"(?i)(swagger|openapi)[a-z]*\.java$", p))
+            for name in PUBLIC for p in revision(name).files),
+        "mentoring": MENTORING,
+    }
+
+
+def number(value):
+    return f"{value:,}".replace(",", ".")
+
+
+def br_date(value):
+    return date.fromisoformat(value).strftime("%d/%m/%Y")
+
+
+def total(rows, key):
+    return sum(row[key] for row in rows.values())
+
+
+def cells(row):
+    return [f"{row['tests']} ({row['test_files']})", f"{row['markdown']} ({row['markdown_docs']})",
+            f"{row['workflows']} ({row['test_workflows']})", number(row["commits"])]
+
+
+COLUMNS = ["Testes definidos (arquivos)", "Markdown (em docs/)", "Workflows (com teste)", "Commits"]
+
+
+def total_row(rows):
+    return cells({key: total(rows, key) for key in
+                  ("tests", "test_files", "markdown", "markdown_docs", "workflows",
+                   "test_workflows", "commits")})
+
+
+def html_table(data):
+    def row(label, values):
+        data_cells = "".join(f'<td data-label="{c}">{v}</td>' for c, v in zip(COLUMNS, values))
+        return f'<tr><th scope="row">{label}</th>{data_cells}</tr>'
+
+    head = "".join(f'<th scope="col">{c}</th>' for c in COLUMNS)
+    lines = [
+        '<table class="metrics-table">',
+        f"<caption>Todos os projetos, mesmo método, medidos em {br_date(data['measured'])}</caption>",
+        f'<thead><tr><th scope="col">Projeto / commit</th>{head}</tr></thead>',
+    ]
+    groups = [
+        ("Código privado", "private",
+         [(name, f"{title} · {data['private'][name]['sha']}") for name, title, _ in PRIVATE]),
+        ("Repositórios públicos", "public",
+         [(name, f'<a href="{OWNER}/{name}/tree/{data["public"][name]["sha"]}">{name}</a>')
+          for name in PUBLIC]),
+    ]
+    for title, key, entries in groups:
+        lines.append("<tbody>")
+        lines.append(f'<tr class="group"><th scope="colgroup" colspan="5">{title}</th></tr>')
+        lines += [row(label, cells(data[key][name])) for name, label in entries]
+        lines.append(row(f"Subtotal: {title.lower()}", total_row(data[key])))
+        lines.append("</tbody>")
+    lines.append("</table>")
+    return "\n".join(lines)
+
+
+def html_summary(data):
+    public = data["public"]
+    items = [
+        ("Testes públicos", total(public, "tests"),
+         f"Definições no código, em {total(public, 'test_files')} arquivos"),
+        ("Markdown público", total(public, "markdown"), "Arquivos próprios nos repositórios da tabela"),
+        ("Repositórios públicos", len(public) + PORTFOLIO_REPOS,
+         "Não vazios, sem forks, contando este site e o README de perfil"),
+        ("Configurações Swagger", data["swagger_classes"], "Classes Java, não documentos OpenAPI"),
+    ]
+    body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{v}</strong><span>{d}</span></dd></div>"
+                     for t, v, d in items)
+    return f'<dl class="spotlight-highlights inventory-metrics">\n{body}\n</dl>'
+
+
+def channel_text(op):
+    return ", ".join(f"{CHANNELS[c]} ({number(n)})" for c, n in op["channels"].items())
+
+
+def operation_text(data):
+    op = data["operation"]
+    share = f"{100 * op['failed'] / (op['sent'] + op['failed']):.2f}".replace(".", ",")
+    return (f"{number(op['sent'])} envios e {number(op['failed'])} falhas registrados "
+            f"({share}% de falha) em {op['snapshots']} snapshots diários, de {br_date(op['first'])} "
+            f"a {br_date(op['last'])}. Canais: {channel_text(op)}. "
+            f"{number(op['items'])} produtos distintos identificados; "
+            f"{number(op['without_id'])} envios sem identificador.")
+
+
+def html_operation(data):
+    return (f"<p>{operation_text(data)} Recorte: branch deploy/render-wa-bundle, "
+            f"commit {data['private']['vitrine-smart']['sha']}.</p>")
+
+
+def mentoring_text(data):
+    groups = data["mentoring"]
+    return (f"{sum(groups.values())} pessoas mentoradas: " +
+            ", ".join(f"{n} na {org}" for org, n in groups.items()) + ".")
+
+
+def html_mentoring(data):
+    return f"<p><strong>{mentoring_text(data)}</strong></p>"
+
+
+def html_forks(data):
+    rows = "\n".join(
+        f'<tr><th scope="row"><a href="{OWNER}/{name}/tree/{row["sha"]}">{name}</a></th>'
+        f'<td>{row["tests"]}</td><td>{row["markdown"]}</td></tr>'
+        for name, row in data["forks"].items())
+    return ('<table class="inventory-table">\n<caption>Forks de estudo (não somados)</caption>\n'
+            '<thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th>'
+            f'<th scope="col">Markdown</th></tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table>')
+
+
+def markdown_table(data):
+    lines = ["| Projeto / commit | " + " | ".join(COLUMNS).replace("docs/", "`docs/`") + " |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    for name, title, _ in PRIVATE:
+        row = data["private"][name]
+        lines.append(f"| {title} · `{row['sha']}` | " + " | ".join(cells(row)) + " |")
+    for name in PUBLIC:
+        row = data["public"][name]
+        lines.append(f"| [{name}]({OWNER}/{name}/tree/{row['sha']}) | " + " | ".join(cells(row)) + " |")
+    return "\n".join(lines)
+
+
+SITE_BLOCKS = {"summary": html_summary, "table": html_table, "operation": html_operation,
+               "mentoring": html_mentoring, "forks": html_forks}
+PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentoring": mentoring_text}
+
+
+def render(text, blocks, data):
+    for name, build in blocks.items():
+        pattern = re.compile(rf"(<!-- metrics:{name} -->\n)(?:.*?\n)??([ \t]*<!-- /metrics:{name} -->)", re.S)
+        text, found = pattern.subn(lambda m: m[1] + build(data) + "\n" + m[2], text)
+        if found != 1:
+            raise ValueError(f"marcador metrics:{name} ausente ou repetido")
+    return text
+
+
+def targets(profile):
+    yield ROOT / "index.html", SITE_BLOCKS
+    if profile:
+        yield profile / "README.md", PROFILE_BLOCKS
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repos", type=Path, default=ROOT.parent,
+                        help="diretório com os clones, um por nome de repositório")
+    parser.add_argument("--profile", type=Path, help="clone do README de perfil a sincronizar")
+    parser.add_argument("--check", action="store_true",
+                        help="confere se as tabelas batem com data/metrics.json, sem acessar os clones")
+    args = parser.parse_args()
+    if not args.check:
+        DATA.parent.mkdir(exist_ok=True)
+        DATA.write_text(json.dumps(collect(args.repos), indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    stale = []
+    for path, blocks in targets(args.profile):
+        text = path.read_text(encoding="utf-8")
+        updated = render(text, blocks, data)
+        if updated != text:
+            if args.check:
+                stale.append(str(path))
+            else:
+                path.write_text(updated, encoding="utf-8")
+    if stale:
+        parser.exit(1, f"Métricas divergentes em: {', '.join(stale)}\n")
+    print("Métricas conferidas." if args.check else "Métricas atualizadas.")
+
+
+if __name__ == "__main__":
+    main()

@@ -17,6 +17,7 @@
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
       <nav id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
+        <a href="#metricas">Métricas</a>
         <a href="#stack">Domínios</a>
         <a href="#sobre">Trajetória</a>
         <a href="#contato">Contato</a>
@@ -83,91 +84,102 @@
           <div><h3>Qualidade do projeto</h3><p>Reviso e aprovo cenários de teste e entregas. Com a equipe, organizo cenários e bugs no GitHub por versão.</p></div>
           <div><h3>Desenvolvimento da equipe</h3><p>Conduzo 1:1 e PDIs e acompanho a evolução da equipe de QA.</p></div>
         </div>
+        <div class="mentoring">
+          <h3>Mentoria</h3>
+          <!-- metrics:mentoring -->
+<p><strong>6 pessoas mentoradas: 1 na Muxi, 3 na Dock, 2 na SouJunior.</strong></p>
+          <!-- /metrics:mentoring -->
+        </div>
         <details class="spotlight-details">
           <summary>Ver mais sobre a atuação</summary>
           <p>Também mantenho alinhamentos com outros times e reporto a evolução da equipe.</p>
         </details>
       </article>
-      <section class="spotlight inventory" aria-labelledby="titulo-inventario">
+      <section class="spotlight inventory" id="metricas" aria-labelledby="titulo-inventario">
         <p class="eyebrow"><span aria-hidden="true"></span> O trabalho em números</p>
-        <h2 id="titulo-inventario">Evidências em quatro pilares</h2>
-        <p class="spotlight-intro">O inventário público e os recortes dos estudos de caso privados são apresentados separadamente. Nenhum deles inclui o trabalho na SouJunior.</p>
-        <h3 class="evolution">Inventário público</h3>
-        <p class="spotlight-intro">Os totais excluem forks, repositórios vazios e arquivos de terceiros ou gerados.</p>
-        <dl class="spotlight-highlights inventory-metrics">
-          <div><dt>Testes</dt><dd><strong>39</strong><span>Definições em 20 arquivos: 32 métodos JUnit, 6 cenários Gherkin e 1 caso Robot</span></dd></div>
-          <div><dt>Documentação</dt><dd><strong>11</strong><span>9 arquivos Markdown próprios e 2 Gherkin</span></dd></div>
-          <div><dt>Repositórios públicos</dt><dd><strong>16</strong><span>Não vazios, sem forks</span></dd></div>
-          <div><dt>Configurações Swagger</dt><dd><strong>12</strong><span>Classes Java, não documentos OpenAPI</span></dd></div>
-        </dl>
-        <div class="spotlight-panels">
-          <div><h3>Testes por área</h3><ul class="breakdown">
-              <li><span>APIs e backend</span><strong>32</strong><meter min="0" max="39" value="32" aria-label="APIs e backend: 32 de 39"></meter></li>
-              <li><span>Automação de QA</span><strong>7</strong><meter min="0" max="39" value="7" aria-label="Automação de QA: 7 de 39"></meter></li>
-          </ul></div>
-          <div><h3>Repositórios por área</h3><ul class="breakdown">
-              <li><span>APIs e backend</span><strong>10</strong><meter min="0" max="16" value="10" aria-label="APIs e backend: 10 de 16"></meter></li>
-              <li><span>Automação de QA</span><strong>3</strong><meter min="0" max="16" value="3" aria-label="Automação de QA: 3 de 16"></meter></li>
-              <li><span>Frontend</span><strong>1</strong><meter min="0" max="16" value="1" aria-label="Frontend: 1 de 16"></meter></li>
-              <li><span>Perfil e configuração de CI</span><strong>2</strong><meter min="0" max="16" value="2" aria-label="Perfil e configuração de CI: 2 de 16"></meter></li>
-          </ul></div>
-        </div>
+        <h2 id="titulo-inventario">Métricas de todos os projetos</h2>
+        <p class="spotlight-intro">Contagens feitas direto nos repositórios, com o mesmo método para projetos privados e públicos. Nenhuma inclui o trabalho na SouJunior.</p>
+        <p class="criterion"><strong>Critério de contagem de testes:</strong> definições escritas no código (contagem estática), o mesmo em todos os projetos. Não são casos executados: a parametrização faz o <code>pytest</code> reportar um número maior.</p>
+        <!-- metrics:summary -->
+<dl class="spotlight-highlights inventory-metrics">
+<div><dt>Testes públicos</dt><dd><strong>39</strong><span>Definições no código, em 20 arquivos</span></dd></div>
+<div><dt>Markdown público</dt><dd><strong>7</strong><span>Arquivos próprios nos repositórios da tabela</span></dd></div>
+<div><dt>Repositórios públicos</dt><dd><strong>16</strong><span>Não vazios, sem forks, contando este site e o README de perfil</span></dd></div>
+<div><dt>Configurações Swagger</dt><dd><strong>12</strong><span>Classes Java, não documentos OpenAPI</span></dd></div>
+</dl>
+        <!-- /metrics:summary -->
+        <!-- metrics:table -->
+<table class="metrics-table">
+<caption>Todos os projetos, mesmo método, medidos em 28/12/2026</caption>
+<thead><tr><th scope="col">Projeto / commit</th><th scope="col">Testes definidos (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5">Código privado</th></tr>
+<tr><th scope="row">Vitrine Smart · 73c3832</th><td data-label="Testes definidos (arquivos)">549 (29)</td><td data-label="Markdown (em docs/)">70 (53)</td><td data-label="Workflows (com teste)">5 (2)</td><td data-label="Commits">380</td></tr>
+<tr><th scope="row">Ponte da Vitrine Smart · bd4fac3</th><td data-label="Testes definidos (arquivos)">10 (2)</td><td data-label="Markdown (em docs/)">3 (0)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">66</td></tr>
+<tr><th scope="row">MOVIJ Football Tracker · cb63c1c</th><td data-label="Testes definidos (arquivos)">86 (5)</td><td data-label="Markdown (em docs/)">23 (17)</td><td data-label="Workflows (com teste)">4 (2)</td><td data-label="Commits">96</td></tr>
+<tr><th scope="row">Avença · 60cc63f</th><td data-label="Testes definidos (arquivos)">128 (22)</td><td data-label="Markdown (em docs/)">32 (15)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">49</td></tr>
+<tr><th scope="row">taskCon · d754fbc</th><td data-label="Testes definidos (arquivos)">14 (2)</td><td data-label="Markdown (em docs/)">7 (2)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">25</td></tr>
+<tr><th scope="row">Aprendizado contínuo · 525d604</th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">14 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">8</td></tr>
+<tr><th scope="row">Subtotal: código privado</th><td data-label="Testes definidos (arquivos)">787 (60)</td><td data-label="Markdown (em docs/)">149 (87)</td><td data-label="Workflows (com teste)">16 (7)</td><td data-label="Commits">624</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th scope="colgroup" colspan="5">Repositórios públicos</th></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/api-clientes/tree/b629150">api-clientes</a></th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">10</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7">apiClientes</a></th><td data-label="Testes definidos (arquivos)">5 (4)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955">bd_sistemacontas</a></th><td data-label="Testes definidos (arquivos)">6 (4)</td><td data-label="Markdown (em docs/)">2 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce02">CypressExercicios</a></th><td data-label="Testes definidos (arquivos)">3 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a">cypress-test</a></th><td data-label="Testes definidos (arquivos)">3 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910">faturamentos-api</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb5">pedidos-api</a></th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">5</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f82">productsApi</a></th><td data-label="Testes definidos (arquivos)">5 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">4</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb">produtosApi</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd">robot-framework</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f6684">usuarios-api</a></th><td data-label="Testes definidos (arquivos)">11 (3)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">16</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf91">usuariosApi_ij</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row">Subtotal: repositórios públicos</th><td data-label="Testes definidos (arquivos)">39 (20)</td><td data-label="Markdown (em docs/)">7 (0)</td><td data-label="Workflows (com teste)">6 (6)</td><td data-label="Commits">54</td></tr>
+</tbody>
+</table>
+        <!-- /metrics:table -->
         <details class="spotlight-details">
-          <summary>Ver contagem por repositório e metodologia</summary>
-          <p>Conteúdo versionado nos commits indicados. Cada método de teste JUnit, cenário Gherkin e caso Robot conta como uma definição. Não são execuções, taxas de aprovação ou cenários únicos entre repositórios. A documentação inclui Markdown e arquivos Gherkin, sem dependências, relatórios gerados ou arquivos de build. Não encontrei arquivos OpenAPI estáticos nem planos de teste identificados separadamente nesse recorte.</p>
-          <table class="inventory-table">
-            <caption>Repositórios públicos, sem forks</caption>
-            <thead><tr><th scope="col">Repositório / commit</th><th scope="col">Testes</th><th scope="col">Docs</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce024">CypressExercicios</a></th><td>3</td><td>2</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a5">cypress-test</a></th><td>3</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd5">robot-framework</a></th><td>1</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50c">agendaApi</a></th><td>1</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089cc">api-assinaturas</a></th><td>1</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7c">apiClientes</a></th><td>5</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955a">bd_sistemacontas</a></th><td>6</td><td>2</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910f">faturamentos-api</a></th><td>1</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb50">pedidos-api</a></th><td>0</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f823">productsApi</a></th><td>5</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb9">produtosApi</a></th><td>1</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f66841">usuarios-api</a></th><td>11</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf917">usuariosApi_ij</a></th><td>1</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/daniellecorrea.github.io/tree/8da6a7f1">daniellecorrea.github.io</a></th><td>0</td><td>1</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/api-clientes/tree/b6291501">api-clientes</a></th><td>0</td><td>0</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/daniellecorrea/tree/a527654f">daniellecorrea</a></th><td>0</td><td>1</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td>39</td><td>11</td></tr></tfoot>
-          </table>
-          <table class="inventory-table">
-            <caption>Forks de estudo (não somados ao total)</caption>
-            <thead><tr><th scope="col">Repositório / commit</th><th scope="col">Testes</th><th scope="col">Docs</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228a">capybara_for_beginners</a></th><td>4</td><td>3</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-basico-v2/tree/e6f5a5b2">cypress-basico-v2</a></th><td>0</td><td>19</td></tr>
-              <tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-do-zero-a-nuvem/tree/d5635743">cypress-do-zero-a-nuvem</a></th><td>0</td><td>20</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td>4</td><td>42</td></tr></tfoot>
-          </table>
+          <summary>Como os números são medidos</summary>
+          <p>Cada teste declarado no código (função pytest, <code>it</code> ou <code>test</code> em JavaScript e TypeScript, método JUnit, cenário Gherkin ou caso Robot) conta uma vez: não são execuções, cobertura, taxas de aprovação ou cenários únicos entre repositórios. Os 2 exemplos Android gerados no taskCon ficam de fora. Markdown exclui relatórios automáticos de monitoramento e dependências. Workflow “com teste” é o que tem comando ou ação de teste configurada, o que não comprova execução. Commits são os alcançáveis no commit indicado. Script e dados: <a href="https://github.com/daniellecorrea/daniellecorrea.github.io/tree/main/scripts">scripts/update_metrics.py</a>.</p>
+          <!-- metrics:forks -->
+<table class="inventory-table">
+<caption>Forks de estudo (não somados)</caption>
+<thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th><th scope="col">Markdown</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228">capybara_for_beginners</a></th><td>4</td><td>1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-basico-v2/tree/e6f5a5b">cypress-basico-v2</a></th><td>0</td><td>19</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-do-zero-a-nuvem/tree/d563574">cypress-do-zero-a-nuvem</a></th><td>0</td><td>20</td></tr>
+</tbody>
+</table>
+          <!-- /metrics:forks -->
         </details>
+        <h3 class="evolution">Operação da Vitrine Smart</h3>
+        <div class="metrics-note">
+          <!-- metrics:operation -->
+<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 snapshots diários, de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador. Recorte: branch deploy/render-wa-bundle, commit 73c3832.</p>
+          <!-- /metrics:operation -->
+          <p>São registros versionados do período, não a situação atual. Os demais projetos não têm telemetria de produção versionada.</p>
+        </div>
         <div class="spotlight-panels">
-          <div><h3>Estruturação de negócios</h3><p>Nos cases privados: 15 regras de negócio documentadas no taskCon; 1 SIPOC e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 4 destinos modelados na Vitrine Smart (Telegram, WhatsApp, Instagram e Pinterest), sem indicar que todos estão ativos.</p></div>
-          <div><h3>Melhoria contínua</h3><p>Nos repositórios públicos, 6 workflows versionados, dos quais 5 incluem comando com fase de testes. Isso não comprova execução: pedidos-api não tem método JUnit no commit auditado e api-clientes tem workflow, mas não tem POM. Nos cases privados, há 3 workflows de backup (Avença, MOVIJ e Vitrine Smart) e 2 de auditoria diária (MOVIJ e Vitrine Smart).</p></div>
+          <div><h3>Estruturação de negócios</h3><p>15 regras de negócio documentadas no taskCon; 1 SIPOC e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 5 destinos de publicação previstos na configuração da Vitrine Smart (Telegram, WhatsApp, Instagram, Facebook e Pinterest), sem indicar que todos estão ativos.</p></div>
+          <div><h3>Melhoria contínua</h3><p>Há workflows de backup no Avença, no MOVIJ e na Vitrine Smart, e de auditoria diária no MOVIJ e na Vitrine Smart. Vitrine Smart também versiona failover de banco, limite de requisições de IA com disjuntor e monitoramento de confirmações de entrega. Configuração não comprova execução.</p></div>
         </div>
         <details class="spotlight-details">
-          <summary>Ver métricas dos estudos de caso privados</summary>
-          <p>Recortes versionados em dezembro de 2026. Os testes são declarações no código, não execuções ou taxas de aprovação. A documentação conta Markdown próprio e exclui relatórios de monitoramento. Workflows são arquivos de configuração; commits são alcançáveis no recorte e PRs são totais do repositório no momento da auditoria.</p>
-          <table class="inventory-table">
-            <caption>Código privado — contagens por recorte</caption>
-            <thead><tr><th scope="col">Projeto / commit</th><th scope="col">Testes (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits / PRs</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">taskCon · d754fbc</th><td>14 (2)</td><td>7 (2)</td><td>1 (1)</td><td>25 / 5</td></tr>
-              <tr><th scope="row">Avença · 60cc63f</th><td>128 (22)</td><td>32 (15)</td><td>3 (1)</td><td>49 / 21</td></tr>
-              <tr><th scope="row">MOVIJ · 0a7cc57</th><td>86 (5)</td><td>22 (16)</td><td>4 (2)</td><td>91 / 25</td></tr>
-              <tr><th scope="row">Vitrine Smart · 843e99f</th><td>538 (26)</td><td>69 (52)</td><td>5 (2)</td><td>373 / 74</td></tr>
-              <tr><th scope="row">Ponte da Vitrine Smart · 3a102f5</th><td>8 (2)</td><td>2 (0)</td><td>3 (1)</td><td>62 / 5</td></tr>
-            </tbody>
-          </table>
-          <p>Testes: taskCon, node:test (sem os 2 exemplos Android gerados); Avença, Vitest; MOVIJ e ponte da Vitrine, pytest; Vitrine Smart, 513 pytest, 12 Playwright e 13 node:test. Cada um dos quatro produtos tem um arquivo de notas de versão ou changelog. Vitrine Smart e MOVIJ têm, respectivamente, 48 e 2 arquivos Markdown de monitoramento, fora da contagem da documentação.</p>
+          <summary>Por que cada stack: motivos registrados na documentação</summary>
+          <ul class="reasons">
+            <li><strong>Vitrine Smart, Playwright e Cypress:</strong> a mesma cobertura nos dois, para treinar equivalência de padrões. <cite>qa/README.md</cite></li>
+            <li><strong>Vitrine Smart, Baileys:</strong> dispensa o Chrome, que não cabia nos 512 MB da hospedagem avaliada. <cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></li>
+            <li><strong>MOVIJ, Python/FastAPI:</strong> ecossistema de coleta em Python, mesma stack da Vitrine Smart e runtime Python na Vercel. <cite>docs/DECISOES.md, ADR-001</cite></li>
+            <li><strong>MOVIJ, sem Next.js por ora:</strong> evita um segundo runtime no app; fica como opção se a interface exigir. <cite>ADR-002</cite></li>
+            <li><strong>MOVIJ, feed .ics:</strong> padrão aberto, sem OAuth para assinar. <cite>ADR-003</cite></li>
+            <li><strong>Avença, Next.js em monólito:</strong> equipe pequena, uma linguagem e um deploy. <cite>docs/ARQUITETURA.md, ADR-001</cite></li>
+            <li><strong>Avença, PostgreSQL sem recursos proprietários:</strong> portabilidade entre fornecedores. <cite>ADR-002</cite></li>
+            <li><strong>Avença, autenticação própria:</strong> sem cota de fornecedor e com encerramento imediato de sessões. <cite>ADR-003</cite></li>
+          </ul>
         </details>
       </section>
     </section>
@@ -186,6 +198,7 @@
           <button type="button" data-filter="java" aria-pressed="false">Java &amp; Spring</button>
           <button type="button" data-filter="qa" aria-pressed="false">QA &amp; Automação</button>
           <button type="button" data-filter="full-stack" aria-pressed="false">Full-stack</button>
+          <button type="button" data-filter="estudos" aria-pressed="false">Estudos</button>
         </div>
         <p id="project-status" class="project-status" role="status" hidden></p>
         <div class="project-grid">
@@ -197,7 +210,7 @@
             </header>
             <dl class="case-fields">
               <div><dt>Problema</dt><dd>Organizar a seleção de ofertas, a geração de links de afiliado e a publicação em um só fluxo.</dd></div>
-              <div><dt>Arquitetura</dt><dd>A API Python/FastAPI reúne coleta, classificação, links de afiliado e publicação agendada. Para grupos de WhatsApp, aciona um gateway Node.js/Baileys, que registra confirmações de entrega. A ponte vitrine-smart-bridge oferece contingência para o agendador, separada do gateway.</dd></div>
+              <div><dt>Arquitetura</dt><dd>A API Python/FastAPI reúne coleta, classificação, links de afiliado e publicação agendada. Para grupos de WhatsApp, aciona um gateway Node.js/Baileys, que registra confirmações de entrega. A ponte vitrine-smart-bridge é a contingência do agendador, separada do gateway.</dd></div>
               <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Alembic</span><span>Node.js</span><span>Baileys</span></dd></div>
             </dl>
           </article>
@@ -210,6 +223,17 @@
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>Extrai o conteúdo do PDF do edital no navegador para ajudar a montar um plano de estudos, com checklist, simulados por peso e caderno de erros.</dd></div>
               <div><dt>Arquitetura</dt><dd>PWA offline-first em HTML, CSS e JavaScript, com PDF.js, sincronização opcional via Node.js e empacotamento Android via Capacitor.</dd></div>
+            </dl>
+          </article>
+          <article class="case" id="ponte" data-categories="python" aria-labelledby="titulo-ponte">
+            <header class="case-head">
+              <p class="context-label">Infraestrutura · Código privado</p>
+              <h3 id="titulo-ponte">vitrine-smart-bridge</h3>
+              <p>Contingência do agendador da Vitrine Smart.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Solução</dt><dd>Workflow do GitHub Actions que roda o app de publicação quando o agendador principal não responde. O README registra que, desde 24/12/2026, os runs agendados não executam.</dd></div>
+              <div><dt>Stack</dt><dd class="tags"><span>Python</span><span>GitHub Actions</span><span>pytest</span><span>Ruff</span><span>Gitleaks</span></dd></div>
             </dl>
           </article>
           <article class="case" id="cypress" data-categories="qa" aria-labelledby="titulo-cypress">
@@ -294,11 +318,30 @@
               <div><dt>Stack</dt><dd class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SQLite local</span><span>PostgreSQL para produção</span><span>Vitest</span></dd></div>
             </dl>
           </article>
+          <article class="case" id="aprendizado" data-categories="estudos" aria-labelledby="titulo-aprendizado">
+            <header class="case-head">
+              <p class="context-label">Estudos · Repositório privado</p>
+              <h3 id="titulo-aprendizado">Aprendizado contínuo</h3>
+              <p>Plano de desenvolvimento para 2027.</p>
+            </header>
+            <dl class="case-fields">
+              <div><dt>Conteúdo</dt><dd>Guias e planejamento trimestral de QA Engineering e arquitetura de qualidade, AI Quality Engineering, liderança e mentoria.</dd></div>
+            </dl>
+          </article>
         </div>
-        <details class="spotlight-details">
-          <summary>Outros projetos e estudos públicos</summary>
-          <p><a href="https://github.com/daniellecorrea/agendaApi">agendaApi</a> (agenda e cadastro de pessoas); <a href="https://github.com/daniellecorrea/productsApi">productsApi</a> e <a href="https://github.com/daniellecorrea/produtosApi">produtosApi</a> (APIs de produtos e categorias); <a href="https://github.com/daniellecorrea/apiClientes">apiClientes</a> (coleção de exercícios Java); <a href="https://github.com/daniellecorrea/bd_sistemacontas">bd_sistemacontas</a> (contas a pagar e receber, projeto de curso); <a href="https://github.com/daniellecorrea/usuariosApi_ij">usuariosApi_ij</a> (modelagem e persistência de usuários e perfis); <a href="https://github.com/daniellecorrea/cypress-test">cypress-test</a> (exercício com os mesmos cenários de autenticação do CypressExercicios).</p>
-        </details>
+        <div class="other-projects">
+          <h3>Outros projetos e estudos públicos</h3>
+          <ul>
+            <li><a href="https://github.com/daniellecorrea/agendaApi">agendaApi</a><span>Agenda e cadastro de pessoas</span></li>
+            <li><a href="https://github.com/daniellecorrea/productsApi">productsApi</a><span>API de produtos e categorias</span></li>
+            <li><a href="https://github.com/daniellecorrea/produtosApi">produtosApi</a><span>API de produtos e categorias</span></li>
+            <li><a href="https://github.com/daniellecorrea/api-clientes">api-clientes</a><span>Teste em Java com pipeline de CI</span></li>
+            <li><a href="https://github.com/daniellecorrea/apiClientes">apiClientes</a><span>Coleção de exercícios Java</span></li>
+            <li><a href="https://github.com/daniellecorrea/bd_sistemacontas">bd_sistemacontas</a><span>Contas a pagar e receber, projeto de curso</span></li>
+            <li><a href="https://github.com/daniellecorrea/usuariosApi_ij">usuariosApi_ij</a><span>Modelagem e persistência de usuários e perfis</span></li>
+            <li><a href="https://github.com/daniellecorrea/cypress-test">cypress-test</a><span>Os mesmos cenários de autenticação do CypressExercicios</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -329,7 +372,7 @@
           <p>Marcos de aprendizagem documentados nos repositórios. As datas referem-se aos projetos, não a vínculos profissionais.</p>
           <dl class="evolution" aria-labelledby="titulo-evolucao">
             <div><dt>2018–2019 · Fundamentos de testes e automação</dt><dd>Registros de estudo em testes e automação (os repositórios de 2018 estão vazios hoje) e fork de estudo com Ruby, Capybara e Cucumber em 2019.</dd></div>
-            <div><dt>2021–2023 · Programação, dados e sistemas de negócio</dt><dd>Exercício inicial de Kotlin em 2021, registros de projetos Java/PostgreSQL em 2022 e <a href="https://github.com/daniellecorrea/bd_sistemacontas">sistema de contas</a> com Spring MVC, JDBC, PostgreSQL e relatórios em 2023.</dd></div>
+            <div><dt>2021–2023 · Programação, dados e sistemas de negócio</dt><dd>Exercício inicial de Kotlin em 2021, repositórios Java/PostgreSQL criados em 2022 (hoje vazios) e <a href="https://github.com/daniellecorrea/bd_sistemacontas">sistema de contas</a> com Spring MVC, JDBC, PostgreSQL e relatórios em 2023.</dd></div>
             <div><dt>2024–2025 · APIs, integração e QA automatizado</dt><dd>APIs Java/Spring para produtos e agenda, <a href="#apis-java">integração de pedidos e faturamento</a> com RabbitMQ, autenticação JWT e testes com Robot Framework e Cypress/Cucumber.</dd></div>
             <div><dt>2026 · Produto, arquitetura e operação</dt><dd>API de assinaturas e estudos de caso em automação de afiliados, estudos por edital, gestão de contratos e agenda esportiva: Vitrine Smart, taskCon, Avença e MOVIJ.</dd></div>
           </dl>

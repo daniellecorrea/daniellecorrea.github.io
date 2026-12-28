@@ -1,0 +1,22 @@
+name: Validar métricas do portfólio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Recalcule com scripts/update_metrics.py onde os clones privados já existem.
+      # O GITHUB_TOKEN deste repositório público não acessa os outros repositórios.
+      - run: python3 scripts/update_metrics.py --check
+      - run: python3 -B -m unittest discover -s scripts
