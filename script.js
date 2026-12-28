@@ -46,7 +46,8 @@ document.querySelector('.site-header').addEventListener('keydown', event => {
 
 const filters = document.querySelector('.filters');
 const buttons = [...filters.querySelectorAll('button[data-filter]')];
-const cases = [...document.querySelectorAll('.case[data-categories]')];
+const cases = [...document.querySelectorAll('.case[data-categories], .other-projects li[data-categories]')];
+const otherProjects = document.querySelector('.other-projects');
 const status = document.querySelector('#project-status');
 
 function filterCases(selected) {
@@ -59,6 +60,7 @@ function filterCases(selected) {
     project.hidden = !visible;
     if (visible) count++;
   });
+  otherProjects.hidden = !otherProjects.querySelector('li:not([hidden])');
 
   status.textContent = count === 0 ? 'Nenhum projeto nesta categoria.'
     : count === 1 ? '1 projeto exibido.' : `${count} projetos exibidos.`;

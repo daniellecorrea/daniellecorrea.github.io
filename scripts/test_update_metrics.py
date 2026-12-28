@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +58,16 @@ class PublishedDataTest(unittest.TestCase):
             profile.write_text("# Perfil\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "README.md: marcador metrics:table"):
                 um.outdated(self.data, [(profile, um.PROFILE_BLOCKS)])
+
+    def test_every_listed_project_can_be_filtered(self):
+        text = (um.ROOT / "index.html").read_text(encoding="utf-8")
+        filters = set(re.findall(r'data-filter="([^"]+)"', text)) - {"all"}
+        listed = text.split('<div class="other-projects">')[1].split("</ul>")[0]
+        items = re.findall(r"<li[^>]*>", listed)
+        self.assertTrue(items)
+        for item in items:
+            categories = re.search(r'data-categories="([^"]+)"', item)
+            self.assertTrue(categories and set(categories[1].split()) <= filters, item)
 
     def test_page_matches_data(self):
         text = (um.ROOT / "index.html").read_text(encoding="utf-8")
