@@ -4,7 +4,7 @@
   const percent = (value, digits) => new Intl.NumberFormat('pt-BR', {
     style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits,
   }).format(value);
-  const scopeNames = { private: 'Privado', public: 'Público' };
+  const scopes = ['private', 'public'];
   const channelNames = { telegram: 'Telegram', whatsapp: 'WhatsApp', instagram: 'Instagram',
     facebook: 'Facebook', pinterest: 'Pinterest' };
   const metrics = { tests: 'Testes definidos', markdown: 'Markdown', commits: 'Commits',
@@ -63,12 +63,20 @@
         .sort((a, b) => b[metric] - a[metric] || a.name.localeCompare(b.name, 'pt-BR'));
       const max = ranked[0]?.[metric] || 1;
       const visible = expanded ? ranked : ranked.slice(0, previewSize);
-      list.replaceChildren(...visible.map(project => {
+      list.replaceChildren(...visible.map((project, index) => {
         const row = element('li', 'rank-row');
         const meta = element('div', 'rank-meta');
         meta.append(element('span', 'rank-name', project.name));
-        if (project.scope === 'public') meta.append(element('code', 'sha', project.sha));
-        meta.append(element('span', `scope-badge ${project.scope}`, scopeNames[project.scope]));
+        if (project.scope === 'public') {
+          meta.append(element('code', 'sha', project.sha), element('span', 'scope-badge public', 'Público'));
+        }
+        if (index < 3 && project[metric] > 0) {
+          row.classList.add('rank-top');
+          if (index === 0) {
+            row.classList.add('rank-leader');
+            meta.append(element('span', 'leader-badge', 'Maior volume'));
+          }
+        }
         row.append(meta, element('strong', 'rank-value', format(project[metric])),
           track(bar(project[metric] / max, project.scope)));
         return row;
@@ -114,8 +122,10 @@
     const channels = Object.entries(op.channels).sort((a, b) => b[1] - a[1]);
     document.querySelector('#channel-bars').replaceChildren(...channels.map(([key, value], index) => {
       const share = value / (op.sent || 1);
-      return metricRow(channelNames[key] ?? key, element('strong', 'bar-value',
+      const row = metricRow(channelNames[key] ?? key, element('strong', 'bar-value',
         `${format(value)} · ${percent(share, 1)}`), bar(share, channelColors[index % channelColors.length]));
+      if (value > 0 && value === channels[0][1]) row.classList.add('channel-leader');
+      return row;
     }));
     const date = iso => iso.split('-').reverse().join('/');
     document.querySelector('#operation-stats').append(
@@ -160,10 +170,10 @@
       const response = await fetch('data/metrics.json');
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      const projects = Object.keys(scopeNames).flatMap(scope =>
-        Object.entries(data[scope]).map(([repo, row], index) => ({
+      const projects = scopes.flatMap(scope =>
+        Object.entries(data[scope]).map(([repo, row]) => ({
           ...row, scope,
-          name: scope === 'public' ? repo : `Projeto privado ${String(index + 1).padStart(2, '0')}`,
+          name: scope === 'public' ? repo : 'Código privado',
         })));
       showOperation(data.operation);
       showComparison(data, projects);

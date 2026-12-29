@@ -183,6 +183,7 @@ def cells(row):
 
 
 COLUMNS = ["Testes definidos (arquivos)", "Markdown (em docs/)", "Workflows (com teste)", "Commits"]
+COLUMN_METRICS = ("tests", "markdown", "workflows", "commits")
 
 
 def total_row(rows):
@@ -192,9 +193,12 @@ def total_row(rows):
 
 
 def html_project_table(data):
-    def row(label, values):
-        data_cells = "".join(f'<td data-label="{c}">{v}</td>' for c, v in zip(COLUMNS, values))
-        return f'<tr><th scope="row">{label}</th>{data_cells}</tr>'
+    def row(label, values, highlights=()):
+        data_cells = []
+        for i, (column, value) in enumerate(zip(COLUMNS, values)):
+            attrs = ' class="metric-max"' if i in highlights else ''
+            data_cells.append(f'<td{attrs} data-label="{column}">{value}</td>')
+        return f'<tr><th scope="row">{label}</th>{"".join(data_cells)}</tr>'
 
     head = "".join(f'<th scope="col">{c}</th>' for c in COLUMNS)
     lines = [
@@ -203,17 +207,23 @@ def html_project_table(data):
         f'<thead><tr><th scope="col">Projeto / revisão pública</th>{head}</tr></thead>',
     ]
     groups = [
-        ("Código privado", "private",
-         [(name, f"Projeto privado {i:02d}") for i, name in enumerate(data["private"], 1)]),
+        ("Código privado", "private", [(name, "Código privado") for name in data["private"]]),
         ("Repositórios públicos", "public",
-         [(name, f'<a href="{OWNER}/{name}/tree/{data["public"][name]["sha"]}">{name}</a>')
-          for name in PUBLIC]),
+         [(name, f'<a href="{OWNER}/{name}/tree/{record["sha"]}">{name}</a>')
+          for name, record in data["public"].items()]),
     ]
     for title, key, entries in groups:
         lines.append(f'<tbody data-scope="{key}">')
         lines.append(f'<tr class="group"><th scope="colgroup" colspan="5">{title}</th></tr>')
-        lines += [row(label, cells(data[key][name])) for name, label in entries]
-        lines.append(row(f"Subtotal: {title.lower()}", total_row(data[key])))
+        records = data[key]
+        maxima = [max((record[metric] for record in records.values()), default=0)
+                  for metric in COLUMN_METRICS]
+        for name, label in entries:
+            record = records[name]
+            highlights = {i for i, (metric, maximum) in enumerate(zip(COLUMN_METRICS, maxima))
+                          if maximum > 0 and record[metric] == maximum}
+            lines.append(row(label, cells(record), highlights))
+        lines.append(row(f"Subtotal: {title.lower()}", total_row(records)))
         lines.append("</tbody>")
     lines.append("</table>")
     return "\n".join(lines)
