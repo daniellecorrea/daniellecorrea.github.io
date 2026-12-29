@@ -233,37 +233,10 @@ def combined(data, key):
     return sum(total(data[scope], key) for scope in ("private", "public"))
 
 
-def scope_split(data, key, detail):
-    private, public = (number(total(data[scope], key)) for scope in ("private", "public"))
-    return f"{private} privados · {public} públicos · {detail}"
-
-
-def html_kpis(data):
-    op = data["operation"]
-    attempts = op["sent"] + op["failed"]
-    rate = f"{100 * op['sent'] / attempts:.2f}".replace(".", ",") + "%" if attempts else "—"
-    orgs = " · ".join(f"{count} {org}" for org, count in
-                      sorted(data["mentoring"].items(), key=lambda item: -item[1]))
-    items = [
-        ("Testes definidos", combined(data, "tests"),
-         scope_split(data, "tests", f"{combined(data, 'test_files')} arquivos")),
-        ("Documentação Markdown", combined(data, "markdown"),
-         scope_split(data, "markdown", f"{combined(data, 'markdown_docs')} em <code>docs/</code>")),
-        ("Commits auditados", combined(data, "commits"),
-         scope_split(data, "commits", f"{len(data['private']) + len(data['public'])} repositórios")),
-        ("Operação Vitrine Smart", op["sent"],
-         f"Envios · {rate} de sucesso · {op['snapshots']} dias de histórico (snapshots)"),
-        ("Mentoria", sum(data["mentoring"].values()), f"Pessoas · {orgs}"),
-    ]
-    body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{number(v)}</strong><span>{d}</span></dd></div>"
-                     for t, v, d in items)
-    return f'<dl class="metrics-kpis">\n{body}\n</dl>'
-
-
 def html_teaser(data):
-    items = [("testes definidos", combined(data, "tests")),
+    items = [("testes automatizados", combined(data, "tests")),
              ("arquivos Markdown", combined(data, "markdown")),
-             ("commits auditados", combined(data, "commits"))]
+             ("commits", combined(data, "commits"))]
     body = "\n".join(f"<div><dt>{label}</dt><dd>{number(value)}</dd></div>" for label, value in items)
     return f'<dl class="teaser-totals">\n{body}\n</dl>'
 
@@ -273,11 +246,11 @@ def html_table(data):
     rows = [
         ("Arquivos de teste", "test_files"),
         ("Arquivos Markdown em docs/", "markdown_docs"),
-        ("Workflows com teste configurado", "test_workflows"),
+        ("Pipelines com testes configurados", "test_workflows"),
     ]
     lines = [
         '<table class="inventory-table">',
-        '<caption>Detalhamento das contagens</caption>',
+        '<caption>Contagens complementares por tipo de repositório</caption>',
         '<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th>'
         '<th scope="col">Privado</th><th scope="col">Total</th></tr></thead>',
         '<tbody>',
@@ -289,7 +262,7 @@ def html_table(data):
     lines += ['</tbody>', '</table>']
     if public:
         lines += ['<details class="spotlight-details metrics-sources">',
-                  '<summary>Commits de referência dos repositórios públicos</summary>',
+                  '<summary>Revisões dos repositórios públicos</summary>',
                   '<ul>']
         lines += [f'<li><a href="{OWNER}/{name}/tree/{row["sha"]}">{name}</a></li>'
                   for name, row in public.items()]
@@ -299,28 +272,33 @@ def html_table(data):
 
 def html_summary(data):
     public, private = data["public"], data["private"]
+    portfolio_repos = data.get("portfolio_repos", PORTFOLIO_REPOS)
     items = [
-        ("Repositórios", len(public) + PORTFOLIO_REPOS, len(private)),
-        ("Testes definidos", total(public, "tests"), total(private, "tests")),
-        ("Arquivos Markdown", total(public, "markdown"), total(private, "markdown")),
-        ("Workflows de CI/CD", total(public, "workflows"), total(private, "workflows")),
-        ("Commits", total(public, "commits"), total(private, "commits")),
+        ("Repositórios", len(public) + portfolio_repos, len(private), "Sem forks de estudo"),
+        ("Testes automatizados", total(public, "tests"), total(private, "tests"),
+         f"{number(combined(data, 'test_files'))} arquivos de teste"),
+        ("Documentação técnica", total(public, "markdown"), total(private, "markdown"),
+         f"Arquivos Markdown · {number(combined(data, 'markdown_docs'))} em <code>docs/</code>"),
+        ("Pipelines de CI/CD", total(public, "workflows"), total(private, "workflows"),
+         f"{number(combined(data, 'test_workflows'))} com testes configurados"),
+        ("Commits", total(public, "commits"), total(private, "commits"),
+         f"Em {number(len(public) + len(private))} repositórios"),
     ]
     measured = data["measured"]
     lines = [
-        '<p class="metrics-date">Medição dos repositórios · '
+        '<div class="metrics-meta">',
+        '<p class="metrics-date">Dados de '
         f'<time datetime="{measured}">{br_date(measured)}</time></p>',
+        '<p class="metrics-legend"><span class="legend-public">Público</span>'
+        '<span class="legend-private">Privado</span></p>',
+        '</div>',
         '<dl class="inventory-metrics">',
     ]
-    for i, (label, a, b) in enumerate(items):
-        classes = ["metric"]
-        if i < 2:
-            classes.append("metric-lead")
-        if i == 1:
-            classes.append("metric-tests")
+    for label, a, b, detail in items:
         lines += [
-            f'<div class="{" ".join(classes)}"><dt>{label}</dt>',
+            f'<div class="metric"><dt>{label}</dt>',
             f'<dd><strong class="metric-total">{number(a + b)}</strong>',
+            f'<span class="metric-note">{detail}</span>',
             f'<span class="metric-bar" aria-hidden="true"><span style="flex-grow: {a}"></span>'
             f'<span style="flex-grow: {b}"></span></span>',
             f'<span class="metric-split"><span>Público <b>{number(a)}</b></span>'
@@ -330,7 +308,7 @@ def html_summary(data):
     lines += [
         '<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>',
         f'<dd><strong class="metric-total">{people}</strong>'
-        '<span class="metric-standalone">Fora do recorte de código</span></dd></div>',
+        '<span class="metric-note">Acompanhamento profissional</span></dd></div>',
         '</dl>',
     ]
     return "\n".join(lines)
@@ -351,12 +329,22 @@ def operation_text(data):
 
 
 def html_operation(data):
-    return f"<p>{operation_text(data)}</p>"
+    op = data["operation"]
+    attempts = op["sent"] + op["failed"]
+    share = (f"{100 * op['failed'] / attempts:.2f}".replace(".", ",") + "% das tentativas"
+             if attempts else "nenhuma tentativa de envio")
+    return (f"<p>De {br_date(op['first'])} a {br_date(op['last'])}, consultei {op['snapshots']} registros "
+            f"diários. Nesse período, houve {number(op['sent'])} envios bem-sucedidos e "
+            f"{number(op['failed'])} falhas ({share}).</p>\n"
+            f"<p>Envios por canal: {channel_text(op) or 'nenhum envio'}. "
+            f"Identifiquei {number(op['items'])} produtos distintos; "
+            f"{number(op['without_id'])} envios não tinham identificador de produto.</p>")
 
 
 def html_swagger(data):
     count = number(data["swagger_classes"])
-    return f"<p><strong>{count}</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>"
+    return (f"<p>Nos repositórios públicos, encontrei <strong>{count}</strong> classes Java que "
+            "configuram o Swagger. Esse total não inclui documentos OpenAPI.</p>")
 
 
 def mentoring_text(data):
@@ -374,7 +362,7 @@ def html_forks(data):
         f'<tr><th scope="row"><a href="{OWNER}/{name}/tree/{row["sha"]}">{name}</a></th>'
         f'<td>{row["tests"]}</td><td>{row["markdown"]}</td></tr>'
         for name, row in data["forks"].items())
-    return ('<table class="inventory-table">\n<caption>Forks de estudo (não somados)</caption>\n'
+    return ('<table class="inventory-table">\n<caption>Forks de estudo fora dos totais</caption>\n'
             '<thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th>'
             f'<th scope="col">Markdown</th></tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table>')
 
@@ -392,8 +380,8 @@ def markdown_table(data):
 
 
 HOME_BLOCKS = {"mentoring": html_mentoring, "teaser": html_teaser}
-METRICS_BLOCKS = {"summary": html_kpis, "table": html_project_table, "operation": html_operation,
-                  "forks": html_forks, "overview": html_summary, "breakdown": html_table,
+METRICS_BLOCKS = {"summary": html_summary, "table": html_project_table, "operation": html_operation,
+                  "forks": html_forks, "breakdown": html_table,
                   "swagger": html_swagger}
 PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentoring": mentoring_text}
 

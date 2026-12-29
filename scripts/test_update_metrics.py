@@ -106,16 +106,18 @@ class PublishedDataTest(unittest.TestCase):
     def test_summary_shows_totals_and_visibility(self):
         data = {
             "measured": "2026-12-28",
-            "public": {"alpha": {"tests": 5, "markdown": 3, "workflows": 2, "commits": 35}},
-            "private": {"beta": {"tests": 18, "markdown": 14, "workflows": 3, "commits": 51}},
+            "public": {"alpha": {"tests": 5, "markdown": 3, "workflows": 2, "commits": 35,
+                                 "test_files": 2, "markdown_docs": 1, "test_workflows": 1}},
+            "private": {"beta": {"tests": 18, "markdown": 14, "workflows": 3, "commits": 51,
+                                 "test_files": 6, "markdown_docs": 9, "test_workflows": 2}},
             "mentoring": {"example": 4},
         }
         summary = um.html_summary(data)
         for label, public, private, combined in [
             ("Repositórios", 3, 1, 4),
-            ("Testes definidos", 5, 18, 23),
-            ("Arquivos Markdown", 3, 14, 17),
-            ("Workflows de CI/CD", 2, 3, 5),
+            ("Testes automatizados", 5, 18, 23),
+            ("Documentação técnica", 3, 14, 17),
+            ("Pipelines de CI/CD", 2, 3, 5),
             ("Commits", 35, 51, 86),
         ]:
             with self.subTest(label=label):
@@ -127,6 +129,15 @@ class PublishedDataTest(unittest.TestCase):
                 self.assertIn(f"Privado <b>{private}</b>", card)
         self.assertIn('<dt>Pessoas mentoradas</dt>\n<dd><strong class="metric-total">4</strong>', summary)
         self.assertNotIn("example", summary)
+        self.assertIn('<time datetime="2026-12-28">28/12/2026</time>', summary)
+        for label, detail in [
+            ("Testes automatizados", "8 arquivos de teste"),
+            ("Documentação técnica", "Arquivos Markdown · 10 em <code>docs/</code>"),
+            ("Pipelines de CI/CD", "3 com testes configurados"),
+        ]:
+            with self.subTest(label=label):
+                card = summary.split(f"<dt>{label}</dt>", 1)[1].split("</dd>", 1)[0]
+                self.assertIn(f'<span class="metric-note">{detail}</span>', card)
 
     def test_breakdown_only_identifies_public_repositories(self):
         table = um.html_table(self.data)
@@ -142,7 +153,9 @@ class PublishedDataTest(unittest.TestCase):
 
     def test_empty_project_groups_keep_zero_counts(self):
         data = {**self.data, "public": {}, "private": {}, "mentoring": {}}
-        self.assertIn("Privado <b>0</b>", um.html_summary(data))
+        summary = um.html_summary(data)
+        self.assertIn("Privado <b>0</b>", summary)
+        self.assertIn("0 arquivos de teste", summary)
         self.assertIn("<td>0</td><td>0</td><td>0</td>", um.html_table(data))
         self.assertNotIn('class="spotlight-details metrics-sources"', um.html_table(data))
 
@@ -153,6 +166,20 @@ class PublishedDataTest(unittest.TestCase):
         for name, title, _ in um.PRIVATE:
             self.assertNotIn(title, table)
             self.assertNotIn(self.data["private"][name]["sha"], table)
+
+    def test_operation_explains_period_and_denominator(self):
+        text = um.html_operation(self.data)
+        op = self.data["operation"]
+        self.assertIn(f"De {um.br_date(op['first'])} a {um.br_date(op['last'])}", text)
+        self.assertIn(f"{um.number(op['sent'])} envios bem-sucedidos", text)
+        self.assertIn("% das tentativas", text)
+        self.assertIn(um.channel_text(op), text)
+
+    def test_operation_without_attempts(self):
+        op = {**self.data["operation"], "sent": 0, "failed": 0, "channels": {}}
+        text = um.html_operation({**self.data, "operation": op})
+        self.assertIn("nenhuma tentativa de envio", text)
+        self.assertIn("Envios por canal: nenhum envio.", text)
 
     def test_project_table_highlights_positive_group_maxima_without_subtotals(self):
         def record(tests, test_files, markdown, sha):
@@ -169,7 +196,6 @@ class PublishedDataTest(unittest.TestCase):
     def test_project_table_no_highlights_when_groups_are_empty(self):
         data = {**self.data, "private": {}, "public": {}}
         self.assertNotIn("metric-max", um.html_project_table(data))
-
     def test_missing_generated_section_raises(self):
         with self.assertRaisesRegex(ValueError, "marcador metrics:summary ausente"):
             um.render("<main></main>", {"summary": um.html_summary}, self.data)

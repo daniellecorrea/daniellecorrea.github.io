@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Métricas auditadas dos projetos de Danielle Corrêa: testes, documentação, commits, operação e mentoria.">
+  <meta name="description" content="Os projetos de Danielle Corrêa em números: automação de testes, documentação técnica, CI/CD, operação e mentoria.">
   <title>Métricas do portfólio — Danielle Corrêa</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
@@ -44,9 +44,8 @@
       </svg>
       <div class="metrics-hero-heading">
         <div>
-          <p class="eyebrow"><span aria-hidden="true"></span> Portfólio / Dados auditados</p>
-          <h1 id="titulo">Métricas do <em>portfólio</em></h1>
-          <p class="metrics-lead">Testes, documentação e evolução do código, medidos nos repositórios. Com um olhar separado para a operação da Vitrine Smart e a mentoria.</p>
+          <h1 id="titulo">O trabalho em números</h1>
+          <p class="metrics-lead">Reuni dados de repositórios públicos e privados para mostrar minha atuação em automação de testes, documentação técnica e CI/CD.</p>
         </div>
         <svg class="hero-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
           <circle cx="120" cy="120" r="112" fill="#1b1316" stroke="#714534"/>
@@ -58,12 +57,38 @@
         </svg>
       </div>
       <!-- metrics:summary -->
-<dl class="metrics-kpis">
-<div><dt>Testes definidos</dt><dd><strong>843</strong><span>804 privados · 39 públicos · 83 arquivos</span></dd></div>
-<div><dt>Documentação Markdown</dt><dd><strong>156</strong><span>149 privados · 7 públicos · 87 em <code>docs/</code></span></dd></div>
-<div><dt>Commits auditados</dt><dd><strong>697</strong><span>643 privados · 54 públicos · 20 repositórios</span></dd></div>
-<div><dt>Operação Vitrine Smart</dt><dd><strong>10.907</strong><span>Envios · 97,72% de sucesso · 46 dias de histórico (snapshots)</span></dd></div>
-<div><dt>Mentoria</dt><dd><strong>6</strong><span>Pessoas · 3 Dock · 2 SouJunior · 1 Muxi</span></dd></div>
+<div class="metrics-meta">
+<p class="metrics-date">Dados de <time datetime="2026-12-29">29/12/2026</time></p>
+<p class="metrics-legend"><span class="legend-public">Público</span><span class="legend-private">Privado</span></p>
+</div>
+<dl class="inventory-metrics">
+<div class="metric"><dt>Repositórios</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-note">Sem forks de estudo</span>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 16"></span><span style="flex-grow: 6"></span></span>
+<span class="metric-split"><span>Público <b>16</b></span><span>Privado <b>6</b></span></span></dd></div>
+<div class="metric"><dt>Testes automatizados</dt>
+<dd><strong class="metric-total">843</strong>
+<span class="metric-note">83 arquivos de teste</span>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 39"></span><span style="flex-grow: 804"></span></span>
+<span class="metric-split"><span>Público <b>39</b></span><span>Privado <b>804</b></span></span></dd></div>
+<div class="metric"><dt>Documentação técnica</dt>
+<dd><strong class="metric-total">156</strong>
+<span class="metric-note">Arquivos Markdown · 87 em <code>docs/</code></span>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 7"></span><span style="flex-grow: 149"></span></span>
+<span class="metric-split"><span>Público <b>7</b></span><span>Privado <b>149</b></span></span></dd></div>
+<div class="metric"><dt>Pipelines de CI/CD</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-note">12 com testes configurados</span>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 6"></span><span style="flex-grow: 16"></span></span>
+<span class="metric-split"><span>Público <b>6</b></span><span>Privado <b>16</b></span></span></dd></div>
+<div class="metric"><dt>Commits</dt>
+<dd><strong class="metric-total">697</strong>
+<span class="metric-note">Em 20 repositórios</span>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 54"></span><span style="flex-grow: 643"></span></span>
+<span class="metric-split"><span>Público <b>54</b></span><span>Privado <b>643</b></span></span></dd></div>
+<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>
+<dd><strong class="metric-total">6</strong><span class="metric-note">Acompanhamento profissional</span></dd></div>
 </dl>
       <!-- /metrics:summary -->
     </section>
@@ -71,17 +96,16 @@
     <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="data-panel" aria-labelledby="titulo-ranking">
       <div class="metrics-heading">
-        <p class="eyebrow"><span aria-hidden="true"></span> Repositórios / Comparação</p>
-        <h2 id="titulo-ranking">Ranking por projeto</h2>
-        <p>Compare os projetos pela mesma métrica. Apenas os repositórios públicos exibem nome e commit.</p>
+        <h2 id="titulo-ranking">Comparar projetos</h2>
+        <p>Escolha um indicador para ver os projetos lado a lado. Só os repositórios públicos aparecem com nome e commit.</p>
       </div>
-      <p class="metrics-status" id="rank-status" role="status">O ranking interativo requer JavaScript. Consulte a <a href="#tabela">tabela auditada</a>.</p>
+      <p class="metrics-status" id="rank-status" role="status">Sem JavaScript, consulte a <a href="#tabela">tabela por repositório</a>.</p>
       <div id="ranking" hidden>
         <div class="metric-controls" aria-label="Métrica do ranking" role="group">
-          <button type="button" data-metric="tests" aria-pressed="true">Testes definidos</button>
-          <button type="button" data-metric="markdown" aria-pressed="false">Markdown</button>
+          <button type="button" data-metric="tests" aria-pressed="true">Testes automatizados</button>
+          <button type="button" data-metric="markdown" aria-pressed="false">Arquivos Markdown</button>
           <button type="button" data-metric="commits" aria-pressed="false">Commits</button>
-          <button type="button" data-metric="workflows" aria-pressed="false">Workflows CI</button>
+          <button type="button" data-metric="workflows" aria-pressed="false">Pipelines de CI/CD</button>
         </div>
         <div class="metric-controls scope-controls" aria-label="Escopo do ranking" role="group">
           <button type="button" data-rank-scope="all" aria-pressed="true">Todos</button>
@@ -95,9 +119,8 @@
 
     <section class="data-panel" aria-labelledby="titulo-operacao">
       <div class="metrics-heading">
-        <p class="eyebrow"><span aria-hidden="true"></span> Operação / Registros versionados</p>
-        <h2 id="titulo-operacao">Operação Vitrine Smart</h2>
-        <p>Os números vêm de registros diários arquivados (snapshots). O painel não é atualizado em tempo real.</p>
+        <h2 id="titulo-operacao">Publicações por canal</h2>
+        <p>Os números vêm de registros diários arquivados da Vitrine Smart. Eles mostram o que ocorreu no período analisado, não a situação atual.</p>
       </div>
       <div id="operation-visuals" class="operation-visuals" hidden>
         <figure class="success-ring">
@@ -117,26 +140,25 @@
         </div>
       </div>
       <details class="metrics-details" id="operation-details" open>
-        <summary>Dados e recorte da operação</summary>
+        <summary>Ver período e contagens de envio</summary>
         <!-- metrics:operation -->
-<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 dias de histórico (snapshots diários), de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador.</p>
+<p>De 23/10/2026 a 11/12/2026, consultei 46 registros diários. Nesse período, houve 10.907 envios bem-sucedidos e 254 falhas (2,28% das tentativas).</p>
+<p>Envios por canal: Telegram (8.426), WhatsApp (1.490), Instagram (991). Identifiquei 2.378 produtos distintos; 650 envios não tinham identificador de produto.</p>
         <!-- /metrics:operation -->
-        <p>Os demais projetos não têm telemetria de produção versionada.</p>
+        <p>Nos demais projetos, não há registros de produção versionados para esta análise.</p>
       </details>
     </section>
 
     <div class="metrics-pair" id="metrics-pair" hidden>
       <section class="data-panel" aria-labelledby="titulo-escopo">
         <div class="metrics-heading">
-          <p class="eyebrow"><span aria-hidden="true"></span> Escopo / Comparação</p>
-          <h2 id="titulo-escopo">Privado × público</h2>
+          <h2 id="titulo-escopo">De onde vêm os números</h2>
           <p id="scope-repos"></p>
         </div>
         <ul class="metric-bars comparison" id="scope-bars"></ul>
       </section>
       <section class="data-panel mentoring-panel" aria-labelledby="titulo-mentoria">
         <div class="metrics-heading">
-          <p class="eyebrow"><span aria-hidden="true"></span> Pessoas / Mentoria</p>
           <h2 id="titulo-mentoria">Mentoria</h2>
           <p id="mentoring-total"></p>
         </div>
@@ -147,9 +169,8 @@
     <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="data-panel" id="tabela" aria-labelledby="titulo-tabela">
       <div class="metrics-heading">
-        <p class="eyebrow"><span aria-hidden="true"></span> Evidências / Revisões Git</p>
-        <h2 id="titulo-tabela">Tabela auditada</h2>
-        <p>Contagens por projeto, sem identificar os repositórios privados. Os links públicos abrem a revisão medida. Em dourado, as maiores contagens por coluna e por grupo.</p>
+        <h2 id="titulo-tabela">Contagens por repositório</h2>
+        <p>Os links levam às revisões públicas usadas na contagem. Os repositórios privados não são identificados. Em dourado, estão as maiores contagens de cada coluna em cada grupo.</p>
       </div>
       <div class="metric-controls" id="table-filters" aria-label="Filtrar a tabela por escopo" role="group" hidden>
         <button type="button" data-table-scope="all" aria-pressed="true">Todos</button>
@@ -195,51 +216,24 @@
     <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="data-panel" aria-labelledby="titulo-metodo">
       <div class="metrics-heading">
-        <p class="eyebrow"><span aria-hidden="true"></span> Fontes / Critérios</p>
         <h2 id="titulo-metodo">Como medi os números</h2>
-        <p>Testes são definições no código (contagem estática), não execuções, cobertura, aprovações ou cenários únicos entre repositórios. O trabalho na SouJunior não entra nessas contagens de código.</p>
+        <p>Contei os testes escritos no código, não quantas vezes rodaram ou passaram. Os números não indicam cobertura nem eliminam cenários repetidos entre repositórios. O código da SouJunior não entra nessa contagem.</p>
       </div>
       <details class="metrics-details">
-        <summary>Totais, detalhamento e fontes</summary>
-        <!-- metrics:overview -->
-<p class="metrics-date">Medição dos repositórios · <time datetime="2026-12-29">29/12/2026</time></p>
-<dl class="inventory-metrics">
-<div class="metric metric-lead"><dt>Repositórios</dt>
-<dd><strong class="metric-total">22</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 16"></span><span style="flex-grow: 6"></span></span>
-<span class="metric-split"><span>Público <b>16</b></span><span>Privado <b>6</b></span></span></dd></div>
-<div class="metric metric-lead metric-tests"><dt>Testes definidos</dt>
-<dd><strong class="metric-total">843</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 39"></span><span style="flex-grow: 804"></span></span>
-<span class="metric-split"><span>Público <b>39</b></span><span>Privado <b>804</b></span></span></dd></div>
-<div class="metric"><dt>Arquivos Markdown</dt>
-<dd><strong class="metric-total">156</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 7"></span><span style="flex-grow: 149"></span></span>
-<span class="metric-split"><span>Público <b>7</b></span><span>Privado <b>149</b></span></span></dd></div>
-<div class="metric"><dt>Workflows de CI/CD</dt>
-<dd><strong class="metric-total">22</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 6"></span><span style="flex-grow: 16"></span></span>
-<span class="metric-split"><span>Público <b>6</b></span><span>Privado <b>16</b></span></span></dd></div>
-<div class="metric"><dt>Commits</dt>
-<dd><strong class="metric-total">697</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 54"></span><span style="flex-grow: 643"></span></span>
-<span class="metric-split"><span>Público <b>54</b></span><span>Privado <b>643</b></span></span></dd></div>
-<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>
-<dd><strong class="metric-total">6</strong><span class="metric-standalone">Fora do recorte de código</span></dd></div>
-</dl>
-        <!-- /metrics:overview -->
+        <summary>Ver contagens complementares</summary>
+        <p>O total de repositórios inclui este site e o README de perfil. A contagem de testes, arquivos, pipelines e commits não inclui esses dois repositórios.</p>
         <!-- metrics:breakdown -->
 <table class="inventory-table">
-<caption>Detalhamento das contagens</caption>
+<caption>Contagens complementares por tipo de repositório</caption>
 <thead><tr><th scope="col">Indicador</th><th scope="col">Público</th><th scope="col">Privado</th><th scope="col">Total</th></tr></thead>
 <tbody>
 <tr><th scope="row">Arquivos de teste</th><td>20</td><td>63</td><td>83</td></tr>
 <tr><th scope="row">Arquivos Markdown em docs/</th><td>0</td><td>87</td><td>87</td></tr>
-<tr><th scope="row">Workflows com teste configurado</th><td>5</td><td>7</td><td>12</td></tr>
+<tr><th scope="row">Pipelines com testes configurados</th><td>5</td><td>7</td><td>12</td></tr>
 </tbody>
 </table>
 <details class="spotlight-details metrics-sources">
-<summary>Commits de referência dos repositórios públicos</summary>
+<summary>Revisões dos repositórios públicos</summary>
 <ul>
 <li><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></li>
 <li><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></li>
@@ -259,16 +253,17 @@
 </details>
         <!-- /metrics:breakdown -->
         <!-- metrics:swagger -->
-<p><strong>12</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>
+<p>Nos repositórios públicos, encontrei <strong>12</strong> classes Java que configuram o Swagger. Esse total não inclui documentos OpenAPI.</p>
         <!-- /metrics:swagger -->
       </details>
       <details class="metrics-details">
-        <summary>Método de contagem e forks de estudo</summary>
-        <p>Cada definição pytest, <code>it</code> ou <code>test</code> em JavaScript e TypeScript, método JUnit, cenário Gherkin ou caso Robot conta uma vez. A parametrização pode aumentar o número de casos executados. Os 2 exemplos Android gerados no taskCon ficam de fora. Markdown exclui relatórios automáticos de monitoramento e dependências. Workflow “com teste” tem comando ou ação de teste configurada, o que não comprova execução. Commits são os alcançáveis no commit indicado.</p>
-        <p>Fontes: <a href="data/metrics.json">dados auditados</a> e <a href="https://github.com/daniellecorrea/daniellecorrea.github.io/blob/main/scripts/update_metrics.py">script de medição</a>.</p>
+        <summary>Ver critérios e fontes</summary>
+        <p>Contei uma vez cada teste declarado em pytest, JavaScript ou TypeScript (<code>it</code> ou <code>test</code>), JUnit, Gherkin ou Robot Framework. Um teste com vários conjuntos de dados pode rodar mais de uma vez. Deixei de fora os 2 exemplos gerados automaticamente no Android.</p>
+        <p>Na documentação, excluí relatórios automáticos de monitoramento e arquivos de dependências. Considerei que um pipeline tem testes quando há um comando ou uma ação de teste na configuração, sem verificar se ela foi executada. Para os commits, contei o histórico acessível a partir da revisão analisada.</p>
+        <p>Consulte os <a href="data/metrics.json">dados da contagem</a> e o <a href="https://github.com/daniellecorrea/daniellecorrea.github.io/blob/main/scripts/update_metrics.py">script usado para medir</a>.</p>
         <!-- metrics:forks -->
 <table class="inventory-table">
-<caption>Forks de estudo (não somados)</caption>
+<caption>Forks de estudo fora dos totais</caption>
 <thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th><th scope="col">Markdown</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228">capybara_for_beginners</a></th><td>4</td><td>1</td></tr>
@@ -279,16 +274,13 @@
         <!-- /metrics:forks -->
       </details>
       <details class="metrics-details">
-        <summary>Por que cada stack: motivos registrados na documentação</summary>
+        <summary>Entender as decisões técnicas</summary>
         <ul class="reasons">
-          <li><strong>Vitrine Smart, Playwright e Cypress:</strong> a mesma cobertura nos dois, para treinar equivalência de padrões. <cite>qa/README.md</cite></li>
-          <li><strong>Vitrine Smart, Baileys:</strong> dispensa o Chrome, que não cabia nos 512 MB da hospedagem avaliada. <cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></li>
-          <li><strong>MOVIJ, Python/FastAPI:</strong> ecossistema de coleta em Python, mesma stack da Vitrine Smart e runtime Python na Vercel. <cite>docs/DECISOES.md, ADR-001</cite></li>
-          <li><strong>MOVIJ, sem Next.js por ora:</strong> evita um segundo runtime no app; fica como opção se a interface exigir. <cite>ADR-002</cite></li>
-          <li><strong>MOVIJ, feed .ics:</strong> padrão aberto, sem OAuth para assinar. <cite>ADR-003</cite></li>
-          <li><strong>Avença, Next.js em monólito:</strong> equipe pequena, uma linguagem e um deploy. <cite>docs/ARQUITETURA.md, ADR-001</cite></li>
-          <li><strong>Avença, PostgreSQL sem recursos proprietários:</strong> portabilidade entre fornecedores. <cite>ADR-002</cite></li>
-          <li><strong>Avença, autenticação própria:</strong> sem cota de fornecedor e com encerramento imediato de sessões. <cite>ADR-003</cite></li>
+          <li><strong>Automação de testes.</strong> Usei os mesmos cenários em Playwright e Cypress para comparar como cada ferramenta resolve o mesmo problema. <cite>Documentação de QA</cite></li>
+          <li><strong>Limite de memória.</strong> Na hospedagem de 512 MB avaliada, optei por uma integração que não precisasse abrir o Chrome. <cite>Registro da decisão de hospedagem</cite></li>
+          <li><strong>Coleta de dados e interface.</strong> Escolhi Python pelo ecossistema de coleta, pelo reaproveitamento de conhecimentos e pelo suporte da plataforma de hospedagem. Mantive um único ambiente de execução; outra tecnologia de interface só entraria se houvesse necessidade. <cite>Registros de arquitetura da agenda esportiva</cite></li>
+          <li><strong>Calendário interoperável.</strong> Adotei o formato aberto iCalendar para permitir a inscrição na agenda sem autorização via OAuth. <cite>Registro de arquitetura da agenda esportiva</cite></li>
+          <li><strong>Simplicidade para uma equipe pequena.</strong> Mantive a aplicação em uma única linguagem e com uma única implantação. No banco de dados, evitei recursos proprietários para facilitar a troca de fornecedor. A autenticação própria permite encerrar sessões imediatamente, sem depender da cota de um serviço externo. <cite>Registros de arquitetura do sistema de contratos</cite></li>
         </ul>
       </details>
     </section>
