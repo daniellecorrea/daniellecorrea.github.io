@@ -7,8 +7,8 @@
   const scopeNames = { private: 'Privado', public: 'Público' };
   const channelNames = { telegram: 'Telegram', whatsapp: 'WhatsApp', instagram: 'Instagram',
     facebook: 'Facebook', pinterest: 'Pinterest' };
-  const metrics = { tests: 'Testes definidos', markdown: 'Markdown', commits: 'Commits',
-    workflows: 'Workflows CI' };
+  const metrics = { tests: 'Testes automatizados', markdown: 'Arquivos Markdown', commits: 'Commits',
+    workflows: 'Pipelines de CI/CD' };
   const previewSize = 6;
 
   function element(tag, className, label) {
@@ -75,7 +75,7 @@
       }));
       status.textContent = ranked.length
         ? `${metrics[metric]} · ${visible.length} de ${ranked.length} projetos`
-        : 'Nenhum projeto auditado neste escopo.';
+        : 'Nenhum projeto neste grupo.';
       more.hidden = ranked.length <= previewSize;
       more.textContent = expanded ? 'Mostrar menos' : `Ver todos os ${ranked.length} projetos`;
       more.setAttribute('aria-expanded', String(expanded));
@@ -121,17 +121,17 @@
     document.querySelector('#operation-stats').append(
       fact('Produtos distintos identificados', format(op.items)),
       fact('Envios sem identificador', format(op.without_id)),
-      fact('Período dos snapshots', `${date(op.first)} a ${date(op.last)}`));
+      fact('Período dos registros', `${date(op.first)} a ${date(op.last)}`));
     document.querySelector('#operation-visuals').hidden = false;
     document.querySelector('#operation-details').open = false;
   }
 
   function showComparison(data, projects) {
-    document.querySelector('#scope-repos').textContent = [
-      `${format(Object.keys(data.private).length)} repositórios privados`,
-      `${format(Object.keys(data.public).length)} públicos medidos + ${format(data.portfolio_repos)} de portfólio`,
-      `${format(data.swagger_classes)} classes Java de configuração Swagger`,
-    ].join(' · ') + '.';
+    const privateCount = format(Object.keys(data.private).length);
+    const publicCount = format(Object.keys(data.public).length);
+    document.querySelector('#scope-repos').textContent =
+      `Os gráficos comparam ${privateCount} repositórios privados e ${publicCount} públicos. ` +
+      `Os ${format(data.portfolio_repos)} repositórios de portfólio entram só no total de repositórios.`;
     document.querySelector('#scope-bars').append(...Object.entries(metrics).map(([key, label]) => {
       const totals = { private: 0, public: 0 };
       projects.forEach(project => { totals[project.scope] += project[key]; });
@@ -146,7 +146,7 @@
     const groups = Object.entries(data.mentoring).sort((a, b) => b[1] - a[1]);
     const total = groups.reduce((sum, [, count]) => sum + count, 0);
     document.querySelector('#mentoring-total').textContent = total
-      ? `${format(total)} pessoas mentoradas, por organização.` : 'Nenhum registro de mentoria.';
+      ? `Acompanhei ${format(total)} pessoas nas organizações abaixo.` : 'Nenhum registro de mentoria.';
     document.querySelector('#mentoring-bars').append(...groups.map(([name, count]) =>
       metricRow(name, element('strong', 'bar-value', format(count)), bar(count / (total || 1), 'violet'))));
     document.querySelector('#metrics-pair').hidden = false;
@@ -155,7 +155,7 @@
   async function load() {
     setupTable();
     const status = document.querySelector('#rank-status');
-    status.textContent = 'Carregando dados auditados…';
+    status.textContent = 'Carregando os dados…';
     try {
       const response = await fetch('data/metrics.json');
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -171,7 +171,7 @@
     } catch {
       status.replaceChildren(
         'Não foi possível carregar os gráficos. Consulte a ',
-        element('a', '', 'tabela auditada'), '.');
+        element('a', '', 'tabela por repositório'), '.');
       status.querySelector('a').href = '#tabela';
     }
   }
