@@ -18,6 +18,7 @@
       <nav id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
         <a href="metricas.html">Métricas</a>
+        <a href="#decisoes">Decisões</a>
         <a href="#stack">Domínios</a>
         <a href="#sobre">Trajetória</a>
         <a href="#contato">Contato</a>
@@ -118,7 +119,7 @@
         <div class="section-head">
           <p class="eyebrow"><span aria-hidden="true"></span> 01 / Portfólio</p>
           <h2 id="titulo-projetos">Projetos e estudos de caso</h2>
-          <p>Explore repositórios públicos e resumos técnicos de projetos com código privado.</p>
+          <p>Cada cartão conta qual problema o projeto resolve e como foi montado. O porquê de cada tecnologia está em <a href="#decisoes">decisões de arquitetura</a>.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar projetos por área" hidden>
           <button type="button" data-filter="all" aria-pressed="true">Todos</button>
@@ -135,6 +136,7 @@
               <p class="context-label">Automação · Código privado</p>
               <h3 id="titulo-vitrine-smart">Vitrine Smart</h3>
               <p>Da coleta de ofertas à publicação.</p>
+              <p><a href="#decisao-vitrine-smart">Por que essa stack</a></p>
             </header>
             <dl class="case-fields">
               <div><dt>Problema</dt><dd>Organizar a seleção de ofertas, a geração de links de afiliado e a publicação em um só fluxo.</dd></div>
@@ -147,10 +149,11 @@
               <p class="context-label">Full-stack · Código privado</p>
               <h3 id="titulo-taskcon">taskCon</h3>
               <p>Plataforma de estudos por edital.</p>
+              <p><a href="#decisao-taskcon">Por que essa stack</a></p>
             </header>
             <dl class="case-fields">
               <div><dt>Solução</dt><dd>Extrai o conteúdo do PDF do edital no navegador para ajudar a montar um plano de estudos, com checklist, simulados por peso e caderno de erros.</dd></div>
-              <div><dt>Arquitetura</dt><dd>PWA offline-first em HTML, CSS e JavaScript, com PDF.js, sincronização opcional via Node.js e empacotamento Android via Capacitor.</dd></div>
+              <div><dt>Arquitetura</dt><dd>Aplicativo web que pode ser instalado e funciona sem internet (PWA offline-first), feito em HTML, CSS e JavaScript. O PDF é lido no aparelho com PDF.js; a sincronização via Node.js é opcional, e o Capacitor gera a versão Android.</dd></div>
             </dl>
           </article>
           <article class="case" id="ponte" data-categories="python" aria-labelledby="titulo-ponte">
@@ -229,9 +232,10 @@
               <p class="context-label">Python · Código privado</p>
               <h3 id="titulo-movij">MOVIJ Football Tracker</h3>
               <p>Agenda e resultados do futebol da FFERJ.</p>
+              <p><a href="#decisao-movij">Por que essa stack</a></p>
             </header>
             <dl class="case-fields">
-              <div><dt>Arquitetura</dt><dd>O protótipo compara registros públicos, oferece feed iCalendar e distingue partidas coletadas de partidas confirmadas por uma pessoa. O estado fica em memória no protótipo; a integração com PostgreSQL/Supabase está prevista.</dd></div>
+              <div><dt>Arquitetura</dt><dd>O protótipo compara registros públicos, oferece uma agenda assinável no celular (feed iCalendar) e distingue partidas coletadas de partidas confirmadas por uma pessoa. O estado fica em memória no protótipo; a integração com PostgreSQL/Supabase está prevista.</dd></div>
               <div><dt>Stack do protótipo</dt><dd class="tags"><span>Python</span><span>FastAPI</span><span>Beautiful Soup</span><span>iCalendar</span></dd></div>
             </dl>
           </article>
@@ -240,9 +244,10 @@
               <p class="context-label">Full-stack · Código privado</p>
               <h3 id="titulo-avenca">Avença</h3>
               <p>Gestão do ciclo de vida de contratos (CLM), com foco na execução pós-assinatura.</p>
+              <p><a href="#decisao-avenca">Por que essa stack</a></p>
             </header>
             <dl class="case-fields">
-              <div><dt>Solução</dt><dd>A aplicação reúne acompanhamento de obrigações, gestão de riscos, indicadores (KPIs) e conferência de cobranças por three-way match.</dd></div>
+              <div><dt>Solução</dt><dd>A aplicação reúne acompanhamento de obrigações, gestão de riscos, indicadores (KPIs) e conferência de cobranças antes do pagamento (three-way match).</dd></div>
               <div><dt>Stack</dt><dd class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SQLite local</span><span>PostgreSQL para produção</span><span>Vitest</span></dd></div>
             </dl>
           </article>
@@ -273,16 +278,111 @@
         <details class="spotlight-details">
           <summary>Estruturação de negócios e melhoria contínua</summary>
           <div class="spotlight-panels">
-            <div><h3>Estruturação de negócios</h3><p>15 regras de negócio documentadas no taskCon; 1 SIPOC e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 5 destinos de publicação previstos na configuração da Vitrine Smart (Telegram, WhatsApp, Instagram, Facebook e Pinterest), sem indicar que todos estão ativos.</p></div>
+            <div><h3>Estruturação de negócios</h3><p>15 regras de negócio documentadas no taskCon; 1 SIPOC (mapa de fornecedores, entradas, processo, saídas e clientes) e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 5 destinos de publicação previstos na configuração da Vitrine Smart (Telegram, WhatsApp, Instagram, Facebook e Pinterest), sem indicar que todos estão ativos.</p></div>
             <div><h3>Melhoria contínua</h3><p>Há workflows de backup no Avença, no MOVIJ e na Vitrine Smart, e de auditoria diária no MOVIJ e na Vitrine Smart. Vitrine Smart também versiona failover de banco, limite de requisições de IA com disjuntor e monitoramento de confirmações de entrega. Configuração não comprova execução.</p></div>
           </div>
         </details>
       </div>
     </section>
 
+    <section class="wrap chapter" id="decisoes" aria-labelledby="titulo-decisoes">
+      <div class="section-head">
+        <p class="eyebrow"><span aria-hidden="true"></span> 02 / Arquitetura</p>
+        <h2 id="titulo-decisoes">Como decidi cada tecnologia</h2>
+        <p>O problema e as restrições vêm primeiro; a tecnologia responde a eles. O trecho “Com agentes” é minha leitura de como cada escolha ajuda no desenvolvimento com agentes de código, em que o agente precisa de contexto escrito, mudanças pequenas e um jeito de conferir o resultado.</p>
+      </div>
+      <nav class="decision-nav" aria-label="Decisões por projeto">
+        <a href="#decisao-vitrine-smart">Vitrine Smart</a>
+        <a href="#decisao-taskcon">taskCon</a>
+        <a href="#decisao-movij">MOVIJ</a>
+        <a href="#decisao-avenca">Avença</a>
+        <a href="#decisao-publicos">Estudos públicos</a>
+      </nav>
+      <div class="decision-list">
+          <article class="decision" id="decisao-vitrine-smart" aria-labelledby="titulo-decisao-vitrine-smart">
+            <h3 id="titulo-decisao-vitrine-smart">Vitrine Smart</h3>
+            <p>Um fluxo automático de ofertas, da coleta à publicação, que precisa funcionar dentro de planos gratuitos. A vitrine-smart-bridge faz parte dele.</p>
+            <dl>
+              <div><dt>Python e FastAPI</dt><dd><p>Um único processo atende painel, API e tarefas agendadas. Há menos serviços para hospedar e acompanhar.</p>
+                <p class="agentic"><strong>Com agentes:</strong> com uma linguagem e um ponto de entrada, o agente acompanha o fluxo inteiro e o confere com pytest e Ruff.</p><cite>docs/ESPECIFICACAO.md</cite></dd></div>
+              <div><dt>PostgreSQL, SQLAlchemy e Alembic</dt><dd><p>PostgreSQL em produção e SQLite nos testes locais. O Alembic versiona cada mudança de estrutura, e há um banco reserva em outro fornecedor porque um bloqueio por cota já derrubou o acesso ao principal.</p>
+                <p class="agentic"><strong>Com agentes:</strong> a mudança de banco vira um arquivo revisável no PR, e os testes rodam sem tocar nos dados de produção.</p><cite>AGENTS.md, docs/ARQUITETURA.md</cite></dd></div>
+              <div><dt>Node.js e Baileys</dt><dd><p>O WhatsApp é acessado direto pelo protocolo, sem abrir um navegador: o Chrome não cabia nos 512 MB da hospedagem avaliada.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o gateway fica isolado atrás de uma API HTTP, então uma tarefa em Python não precisa mexer no código de conexão.</p><cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></dd></div>
+              <div><dt>GitHub Actions e a ponte</dt><dd><p>Trabalhos pesados, como gerar vídeo, rodam fora do servidor de 512 MB. A vitrine-smart-bridge, em repositório separado, é a contingência do agendador: roda o app em um runner próprio quando o servidor principal não responde. O README registra que, desde 24/12/2026, os runs agendados não executam.</p>
+                <p class="agentic"><strong>Com agentes:</strong> os passos ficam versionados em arquivos que o agente pode ler e propor em PR, com o mesmo controle do código.</p><cite>AGENTS.md; README da vitrine-smart-bridge</cite></dd></div>
+              <div><dt>Playwright e Cypress</dt><dd><p>A mesma cobertura escrita nos dois, para treinar a equivalência de padrões de teste.</p>
+                <p class="agentic"><strong>Com agentes:</strong> cenários e Page Objects dão ao agente um modelo do comportamento esperado para conferir o que alterou.</p><cite>qa/README.md</cite></dd></div>
+            </dl>
+          </article>
+          <article class="decision" id="decisao-taskcon" aria-labelledby="titulo-decisao-taskcon">
+            <h3 id="titulo-decisao-taskcon">taskCon</h3>
+            <p>Uma plataforma de estudos que precisa funcionar sem internet, preservar o PDF do usuário e ter custo zero.</p>
+            <dl>
+              <div><dt>HTML, CSS e JavaScript, sem framework</dt><dd><p>O app é entregue como arquivos estáticos, sem etapa de compilação, e os mesmos arquivos servem à web e ao Android.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o agente edita o que de fato roda no navegador, e o AGENTS.md registra os cuidados, como atualizar a versão do cache.</p><cite>AGENTS.md</cite></dd></div>
+              <div><dt>PWA offline-first</dt><dd><p>Um service worker guarda o app no aparelho, e o progresso fica no armazenamento local. Dá para instalar pelo navegador e estudar sem rede; conta e sincronização são opcionais.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o estudo não depende de um backend, então grande parte das mudanças pode ser testada sem banco nem credenciais.</p><cite>docs/ESPECIFICACAO.md</cite></dd></div>
+              <div><dt>PDF.js no navegador</dt><dd><p>O texto do edital é lido no próprio aparelho: o arquivo PDF não é enviado ao servidor.</p>
+                <p class="agentic"><strong>Com agentes:</strong> a extração e a interpretação ficam em JavaScript local, e a pessoa confirma o resultado antes de aplicar o plano.</p><cite>docs/ESPECIFICACAO.md, fluxo de upload</cite></dd></div>
+              <div><dt>SQLite WASM (sql.js)</dt><dd><p>Os exercícios práticos de SQL rodam em um banco real dentro do navegador, sem servidor, com um interpretador próprio de reserva.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o banco é local e descartável, então consultas podem ser testadas sem risco para dados de produção.</p><cite>docs/ESPECIFICACAO.md</cite></dd></div>
+              <div><dt>Node.js sem dependências de runtime</dt><dd><p>O servidor opcional cuida de contas e sincronização usando só módulos do próprio Node.</p>
+                <p class="agentic"><strong>Com agentes:</strong> há menos bibliotecas para o agente adivinhar ou atualizar, e os testes rodam com <code>npm test</code> na CI.</p><cite>AGENTS.md</cite></dd></div>
+              <div><dt>Capacitor para Android</dt><dd><p>Empacota o app web em um APK sem reescrever a interface. Dentro do APK não há API, e o app funciona no modo offline.</p>
+                <p class="agentic"><strong>Com agentes:</strong> uma única base de código para alterar e revisar, em vez de uma versão web e outra nativa.</p><cite>README.md</cite></dd></div>
+            </dl>
+          </article>
+          <article class="decision" id="decisao-movij" aria-labelledby="titulo-decisao-movij">
+            <h3 id="titulo-decisao-movij">MOVIJ Football Tracker</h3>
+            <p>É um único projeto: acompanha partidas da FFERJ e leva a agenda ao celular. Cada item abaixo é uma decisão dentro dele.</p>
+            <dl>
+              <div><dt>Python e FastAPI</dt><dd><p>As bibliotecas de coleta são maduras em Python, é a mesma stack da Vitrine Smart e a Vercel roda Python nativamente.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o que o agente aprende em um projeto vale no outro, e a CI exige pytest e Ruff.</p><cite>docs/DECISOES.md, ADR-001</cite></dd></div>
+              <div><dt>httpx e Beautiful Soup</dt><dd><p>A FFERJ entrega as páginas já prontas em HTML, que são baixadas e interpretadas sem navegador.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o modo de demonstração compara partidas sem rede nem banco, um retorno rápido para validar mudanças.</p><cite>requirements.txt, AGENTS.md</cite></dd></div>
+              <div><dt>Sem Next.js por ora</dt><dd><p>A interface é pequena; evitar um segundo runtime reduz build e manutenção. Next.js segue como opção se a interface exigir.</p>
+                <p class="agentic"><strong>Com agentes:</strong> menos camadas para o agente alterar em cada entrega.</p><cite>docs/DECISOES.md, ADR-002</cite></dd></div>
+              <div><dt>Feed iCalendar (.ics)</dt><dd><p>Padrão aberto, aceito por agendas como Google, iPhone e Outlook, sem pedir login OAuth para assinar.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o arquivo pode ser gerado e inspecionado localmente, sem credenciais de terceiros.</p><cite>docs/DECISOES.md, ADR-003</cite></dd></div>
+              <div><dt>Supabase PostgreSQL e GitHub Actions</dt><dd><p>Banco próprio, isolado de outros projetos, e tarefas agendadas no Actions. O protótipo ainda guarda o estado em memória; a ativação do banco está pendente.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o isolamento limita o alcance de um erro, e partida só é confirmada por uma pessoa, nunca por uma tarefa automática.</p><cite>ADR-006; AGENTS.md</cite></dd></div>
+            </dl>
+          </article>
+          <article class="decision" id="decisao-avenca" aria-labelledby="titulo-decisao-avenca">
+            <h3 id="titulo-decisao-avenca">Avença</h3>
+            <p>Gestão de contratos depois da assinatura, com orçamento zero nesta fase e dados de cada organização isolados.</p>
+            <dl>
+              <div><dt>TypeScript, Next.js e React em monólito</dt><dd><p>Equipe pequena, uma linguagem e um deploy, com menos superfície de ataque do que front e API separados.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o TypeScript em modo estrito aponta chamadas incompatíveis antes de rodar, e interface e API mudam no mesmo PR.</p><cite>docs/ARQUITETURA.md, ADR-001</cite></dd></div>
+              <div><dt>PostgreSQL sem recursos proprietários</dt><dd><p>Permite trocar de fornecedor mudando a conexão e restaurando o backup. No computador, usa SQLite.</p>
+                <p class="agentic"><strong>Com agentes:</strong> dá para desenvolver sem conta externa, e a CI roda testes também contra PostgreSQL para pegar diferenças.</p><cite>ADR-002</cite></dd></div>
+              <div><dt>Autenticação própria</dt><dd><p>Sem depender da cota de um fornecedor e com encerramento imediato de sessões. O custo é assumir a segurança do login.</p>
+                <p class="agentic"><strong>Com agentes:</strong> a decisão e o que foi descartado estão escritos, o que evita que um agente troque o mecanismo por conta própria.</p><cite>ADR-003</cite></dd></div>
+              <div><dt>Render e Supabase gratuitos</dt><dd><p>Custo zero no beta, aceitando hibernação e limites do plano. A Vercel Hobby foi descartada por proibir uso comercial.</p>
+                <p class="agentic"><strong>Com agentes:</strong> a configuração fica em <code>render.yaml</code>, revisável como código; publicar segue sendo passo humano.</p><cite>ADR-009</cite></dd></div>
+              <div><dt>Vitest, CI e ADRs</dt><dd><p>As decisões ficam registradas em ADRs; lint, testes e build rodam antes do merge.</p>
+                <p class="agentic"><strong>Com agentes:</strong> os portões automáticos dão retorno ao agente, e o merge continua sendo humano.</p><cite>ADR-012</cite></dd></div>
+            </dl>
+          </article>
+          <article class="decision" id="decisao-publicos" aria-labelledby="titulo-decisao-publicos">
+            <h3 id="titulo-decisao-publicos">Estudos públicos</h3>
+            <p>Projetos de aprendizado, sem registro de decisão. Aqui está o papel de cada tecnologia no código.</p>
+            <dl>
+              <div><dt>Java e Spring Boot</dt><dd><p>Base das APIs de pedidos, faturamento, usuários e assinaturas, com camadas e padrões conhecidos.</p>
+                <p class="agentic"><strong>Com agentes:</strong> tipos e estrutura convencional ajudam a localizar onde cada regra deve mudar.</p></dd></div>
+              <div><dt>RabbitMQ, PostgreSQL e MongoDB</dt><dd><p>Em pedidos e faturamento, o pedido fica no PostgreSQL, o evento passa pela fila e o faturamento é gravado no MongoDB. A fila separa as duas APIs.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o evento é um contrato explícito entre as partes, que podem ser alteradas em tarefas separadas.</p></dd></div>
+              <div><dt>Cypress, Cucumber e Robot Framework</dt><dd><p>Automatizam login e carrinho de compras em cenários legíveis.</p>
+                <p class="agentic"><strong>Com agentes:</strong> o cenário descreve o resultado esperado em linguagem próxima do negócio, fácil de revisar.</p></dd></div>
+            </dl>
+          </article>
+      </div>
+    </section>
+
     <section class="wrap split chapter" id="stack" aria-labelledby="titulo-stack">
       <div class="section-head">
-        <p class="eyebrow"><span aria-hidden="true"></span> 02 / Ferramentas</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> 03 / Ferramentas</p>
         <h2 id="titulo-stack">Domínios de atuação</h2>
         <p>Áreas de conhecimento e como elas aparecem nos projetos.</p>
       </div>
@@ -300,7 +400,7 @@
     <section class="about-section" id="sobre" aria-labelledby="titulo-sobre">
       <div class="wrap split chapter">
         <div class="section-head">
-          <p class="eyebrow"><span aria-hidden="true"></span> 03 / Experiência</p>
+          <p class="eyebrow"><span aria-hidden="true"></span> 04 / Experiência</p>
           <h2 id="titulo-sobre">Trajetória profissional</h2>
           <p>Da implantação de sistemas hospitalares à estruturação de QA em bilhetagem, varejo e governança de software. Minha atuação inclui testes funcionais, de integração e de APIs REST, validação de dados com SQL e acompanhamento de defeitos até a homologação.</p>
           <h3 class="evolution" id="titulo-evolucao">Evolução profissional de conhecimento</h3>
@@ -364,7 +464,7 @@
     <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="contact-section" id="contato" aria-labelledby="titulo-contato">
       <div class="wrap chapter section-head">
-        <p class="eyebrow"><span aria-hidden="true"></span> 04 / Contato</p>
+        <p class="eyebrow"><span aria-hidden="true"></span> 05 / Contato</p>
         <h2 id="titulo-contato">Onde me encontrar</h2>
         <p>Explore meus repositórios públicos no GitHub ou encontre meu perfil no LinkedIn.</p>
         <div class="actions contact-actions">
