@@ -58,9 +58,16 @@
 .rank-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; min-width: 0; }
 .rank-name, .bar-label { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
 .sha, .scope-badge { border-radius: .36rem; padding: 0 .4rem; background: #2e2530; color: #dbd0d8; font-size: .875rem; }
-.scope-badge.private, .private-value { color: var(--gold); }
-.scope-badge.public, .public-value { color: var(--teal); }
+.private-value { color: var(--gold); }
+.scope-badge, .public-value { color: var(--teal); }
 .rank-value, .bar-value, .comparison-values, .operation-stats dd { font-variant-numeric: tabular-nums; }
+.rank-row { padding: .45rem .65rem; border: 1px solid transparent; border-radius: .6rem; }
+.rank-top { border-color: #a96b50; background: #281d1c; }
+.rank-top .rank-value { color: var(--gold); font-size: 1.25rem; line-height: 1.2; }
+.rank-leader { border-color: var(--gold); background: #34251d; }
+.rank-leader .rank-value { font-size: 1.45rem; }
+.leader-badge { padding-inline: .45rem; border-radius: 100vw; background: var(--gold); color: #221508; font-size: .875rem; font-weight: 750; }
+.channel-leader .bar-value { padding-inline: .55rem; border-radius: 100vw; background: #38291d; color: var(--gold); }
 .rank-more { margin-top: 1rem; font-size: .95rem; }
 .bar-track { display: flex; grid-column: 1 / -1; height: .65rem; overflow: hidden; border-radius: 100vw; background: #30262e; }
 .bar-fill {
@@ -103,6 +110,7 @@
 .metrics-table tbody[data-scope="public"] .group th { color: var(--teal); }
 .metrics-table tbody tr:last-child { font-weight: 750; background: #211a22; }
 .metrics-table td { font-variant-numeric: tabular-nums; }
+.metrics-table .metric-max { background: #38291d; color: var(--gold); font-weight: 750; }
 .metrics-details { margin-top: .95rem; border-top: 1px solid var(--border); color: var(--ink-muted); }
 .metrics-details + .metrics-details { margin-top: .3rem; }
 .metrics-details summary { min-height: 44px; padding: .6rem .4rem; border-radius: .3rem; color: var(--accent); cursor: pointer; font-weight: 750; }
@@ -171,6 +179,7 @@
   .metrics-table th:first-child { grid-column: 1 / -1; }
   .metrics-table .group th { padding: .55rem 0; }
   .metrics-table td::before { content: attr(data-label); display: block; color: var(--ink-muted); font-size: .925rem; line-height: 1.25; }
+  .metrics-table .metric-max { padding: .2rem .35rem; border-radius: .3rem; }
 }
 
 @media (max-width: 23rem) {

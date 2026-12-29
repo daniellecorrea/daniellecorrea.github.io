@@ -161,7 +161,8 @@ class PublishedDataTest(unittest.TestCase):
 
     def test_project_table_keeps_private_rows_anonymous(self):
         table = um.html_project_table(self.data)
-        self.assertIn("Projeto privado 01", table)
+        self.assertEqual(table.count('<th scope="row">Código privado</th>'), len(self.data["private"]))
+        self.assertNotIn("Projeto privado", table)
         for name, title, _ in um.PRIVATE:
             self.assertNotIn(title, table)
             self.assertNotIn(self.data["private"][name]["sha"], table)
@@ -180,6 +181,21 @@ class PublishedDataTest(unittest.TestCase):
         self.assertIn("nenhuma tentativa de envio", text)
         self.assertIn("Envios por canal: nenhum envio.", text)
 
+    def test_project_table_highlights_positive_group_maxima_without_subtotals(self):
+        def record(tests, test_files, markdown, sha):
+            return dict(tests=tests, test_files=test_files, markdown=markdown, markdown_docs=0,
+                        workflows=0, test_workflows=0, commits=0, sha=sha)
+
+        data = {**self.data,
+                "private": {"one": record(9, 1, 3, "abc"), "two": record(2, 8, 3, "def")},
+                "public": {"three": record(4, 1, 0, "123")}}
+        table = um.html_project_table(data)
+        self.assertEqual(re.findall(r'<td class="metric-max"[^>]*>([^<]+)', table),
+                         ["9 (1)", "3 (0)", "3 (0)", "4 (1)"])
+
+    def test_project_table_no_highlights_when_groups_are_empty(self):
+        data = {**self.data, "private": {}, "public": {}}
+        self.assertNotIn("metric-max", um.html_project_table(data))
     def test_missing_generated_section_raises(self):
         with self.assertRaisesRegex(ValueError, "marcador metrics:summary ausente"):
             um.render("<main></main>", {"summary": um.html_summary}, self.data)
