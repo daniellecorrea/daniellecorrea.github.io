@@ -73,7 +73,7 @@
       <div class="metrics-heading">
         <p class="eyebrow"><span aria-hidden="true"></span> Repositórios / Comparação</p>
         <h2 id="titulo-ranking">Ranking por projeto</h2>
-        <p>Compare os projetos pela mesma métrica e pelo tipo de acesso ao código.</p>
+        <p>Compare os projetos pela mesma métrica. Apenas os repositórios públicos exibem nome e commit.</p>
       </div>
       <p class="metrics-status" id="rank-status" role="status">O ranking interativo requer JavaScript. Consulte a <a href="#tabela">tabela auditada</a>.</p>
       <div id="ranking" hidden>
@@ -119,7 +119,7 @@
       <details class="metrics-details" id="operation-details" open>
         <summary>Dados e recorte da operação</summary>
         <!-- metrics:operation -->
-<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 snapshots diários, de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador. Recorte: branch deploy/render-wa-bundle, commit 129f4d5.</p>
+<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 snapshots diários, de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador.</p>
         <!-- /metrics:operation -->
         <p>Os demais projetos não têm telemetria de produção versionada.</p>
       </details>
@@ -149,7 +149,7 @@
       <div class="metrics-heading">
         <p class="eyebrow"><span aria-hidden="true"></span> Evidências / Revisões Git</p>
         <h2 id="titulo-tabela">Tabela auditada</h2>
-        <p>Contagens por projeto no commit indicado. Os links públicos abrem a revisão medida.</p>
+        <p>Contagens por projeto. Os links públicos abrem a revisão medida; os repositórios privados são numerados.</p>
       </div>
       <div class="metric-controls" id="table-filters" aria-label="Filtrar a tabela por escopo" role="group" hidden>
         <button type="button" data-table-scope="all" aria-pressed="true">Todos</button>
@@ -159,15 +159,15 @@
       <!-- metrics:table -->
 <table class="metrics-table">
 <caption>Mesmo método de medição · 29/12/2026</caption>
-<thead><tr><th scope="col">Projeto / commit</th><th scope="col">Testes definidos (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits</th></tr></thead>
+<thead><tr><th scope="col">Projeto / revisão pública</th><th scope="col">Testes definidos (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits</th></tr></thead>
 <tbody data-scope="private">
 <tr class="group"><th scope="colgroup" colspan="5">Código privado</th></tr>
-<tr><th scope="row">Vitrine Smart · 129f4d5</th><td data-label="Testes definidos (arquivos)">564 (32)</td><td data-label="Markdown (em docs/)">70 (53)</td><td data-label="Workflows (com teste)">5 (2)</td><td data-label="Commits">390</td></tr>
-<tr><th scope="row">Ponte da Vitrine Smart · b4cae5d</th><td data-label="Testes definidos (arquivos)">12 (2)</td><td data-label="Markdown (em docs/)">3 (0)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">68</td></tr>
-<tr><th scope="row">MOVIJ Football Tracker · 040b037</th><td data-label="Testes definidos (arquivos)">86 (5)</td><td data-label="Markdown (em docs/)">23 (17)</td><td data-label="Workflows (com teste)">4 (2)</td><td data-label="Commits">103</td></tr>
-<tr><th scope="row">Avença · 60cc63f</th><td data-label="Testes definidos (arquivos)">128 (22)</td><td data-label="Markdown (em docs/)">32 (15)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">49</td></tr>
-<tr><th scope="row">taskCon · d754fbc</th><td data-label="Testes definidos (arquivos)">14 (2)</td><td data-label="Markdown (em docs/)">7 (2)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">25</td></tr>
-<tr><th scope="row">Aprendizado contínuo · 525d604</th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">14 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">8</td></tr>
+<tr><th scope="row">Projeto privado 01</th><td data-label="Testes definidos (arquivos)">564 (32)</td><td data-label="Markdown (em docs/)">70 (53)</td><td data-label="Workflows (com teste)">5 (2)</td><td data-label="Commits">390</td></tr>
+<tr><th scope="row">Projeto privado 02</th><td data-label="Testes definidos (arquivos)">12 (2)</td><td data-label="Markdown (em docs/)">3 (0)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">68</td></tr>
+<tr><th scope="row">Projeto privado 03</th><td data-label="Testes definidos (arquivos)">86 (5)</td><td data-label="Markdown (em docs/)">23 (17)</td><td data-label="Workflows (com teste)">4 (2)</td><td data-label="Commits">103</td></tr>
+<tr><th scope="row">Projeto privado 04</th><td data-label="Testes definidos (arquivos)">128 (22)</td><td data-label="Markdown (em docs/)">32 (15)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">49</td></tr>
+<tr><th scope="row">Projeto privado 05</th><td data-label="Testes definidos (arquivos)">14 (2)</td><td data-label="Markdown (em docs/)">7 (2)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">25</td></tr>
+<tr><th scope="row">Projeto privado 06</th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">14 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">8</td></tr>
 <tr><th scope="row">Subtotal: código privado</th><td data-label="Testes definidos (arquivos)">804 (63)</td><td data-label="Markdown (em docs/)">149 (87)</td><td data-label="Workflows (com teste)">16 (7)</td><td data-label="Commits">643</td></tr>
 </tbody>
 <tbody data-scope="public">
@@ -199,6 +199,69 @@
         <h2 id="titulo-metodo">Como medi os números</h2>
         <p>Testes são definições no código (contagem estática), não execuções, cobertura, aprovações ou cenários únicos entre repositórios. O trabalho na SouJunior não entra nessas contagens de código.</p>
       </div>
+      <details class="metrics-details">
+        <summary>Totais, detalhamento e fontes</summary>
+        <!-- metrics:overview -->
+<p class="metrics-date">Medição dos repositórios · <time datetime="2026-12-29">29/12/2026</time></p>
+<dl class="inventory-metrics">
+<div class="metric metric-lead"><dt>Repositórios</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 16"></span><span style="flex-grow: 6"></span></span>
+<span class="metric-split"><span>Público <b>16</b></span><span>Privado <b>6</b></span></span></dd></div>
+<div class="metric metric-lead metric-tests"><dt>Testes definidos</dt>
+<dd><strong class="metric-total">843</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 39"></span><span style="flex-grow: 804"></span></span>
+<span class="metric-split"><span>Público <b>39</b></span><span>Privado <b>804</b></span></span></dd></div>
+<div class="metric"><dt>Arquivos Markdown</dt>
+<dd><strong class="metric-total">156</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 7"></span><span style="flex-grow: 149"></span></span>
+<span class="metric-split"><span>Público <b>7</b></span><span>Privado <b>149</b></span></span></dd></div>
+<div class="metric"><dt>Workflows de CI/CD</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 6"></span><span style="flex-grow: 16"></span></span>
+<span class="metric-split"><span>Público <b>6</b></span><span>Privado <b>16</b></span></span></dd></div>
+<div class="metric"><dt>Commits</dt>
+<dd><strong class="metric-total">697</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 54"></span><span style="flex-grow: 643"></span></span>
+<span class="metric-split"><span>Público <b>54</b></span><span>Privado <b>643</b></span></span></dd></div>
+<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>
+<dd><strong class="metric-total">6</strong><span class="metric-standalone">Fora do recorte de código</span></dd></div>
+</dl>
+        <!-- /metrics:overview -->
+        <!-- metrics:breakdown -->
+<table class="inventory-table">
+<caption>Detalhamento das contagens</caption>
+<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th><th scope="col">Privado</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arquivos de teste</th><td>20</td><td>63</td><td>83</td></tr>
+<tr><th scope="row">Arquivos Markdown em docs/</th><td>0</td><td>87</td><td>87</td></tr>
+<tr><th scope="row">Workflows com teste configurado</th><td>5</td><td>7</td><td>12</td></tr>
+</tbody>
+</table>
+<details class="spotlight-details metrics-sources">
+<summary>Commits de referência dos repositórios públicos</summary>
+<ul>
+<li><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></li>
+<li><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></li>
+<li><a href="https://github.com/daniellecorrea/api-clientes/tree/b629150">api-clientes</a></li>
+<li><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7">apiClientes</a></li>
+<li><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955">bd_sistemacontas</a></li>
+<li><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce02">CypressExercicios</a></li>
+<li><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a">cypress-test</a></li>
+<li><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910">faturamentos-api</a></li>
+<li><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb5">pedidos-api</a></li>
+<li><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f82">productsApi</a></li>
+<li><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb">produtosApi</a></li>
+<li><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd">robot-framework</a></li>
+<li><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f6684">usuarios-api</a></li>
+<li><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf91">usuariosApi_ij</a></li>
+</ul>
+</details>
+        <!-- /metrics:breakdown -->
+        <!-- metrics:swagger -->
+<p><strong>12</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>
+        <!-- /metrics:swagger -->
+      </details>
       <details class="metrics-details">
         <summary>Método de contagem e forks de estudo</summary>
         <p>Cada definição pytest, <code>it</code> ou <code>test</code> em JavaScript e TypeScript, método JUnit, cenário Gherkin ou caso Robot conta uma vez. A parametrização pode aumentar o número de casos executados. Os 2 exemplos Android gerados no taskCon ficam de fora. Markdown exclui relatórios automáticos de monitoramento e dependências. Workflow “com teste” tem comando ou ação de teste configurada, o que não comprova execução. Commits são os alcançáveis no commit indicado.</p>

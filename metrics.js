@@ -66,9 +66,9 @@
       list.replaceChildren(...visible.map(project => {
         const row = element('li', 'rank-row');
         const meta = element('div', 'rank-meta');
-        meta.append(element('span', 'rank-name', project.name),
-          element('code', 'sha', project.sha),
-          element('span', `scope-badge ${project.scope}`, scopeNames[project.scope]));
+        meta.append(element('span', 'rank-name', project.name));
+        if (project.scope === 'public') meta.append(element('code', 'sha', project.sha));
+        meta.append(element('span', `scope-badge ${project.scope}`, scopeNames[project.scope]));
         row.append(meta, element('strong', 'rank-value', format(project[metric])),
           track(bar(project[metric] / max, project.scope)));
         return row;
@@ -161,7 +161,10 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       const projects = Object.keys(scopeNames).flatMap(scope =>
-        Object.entries(data[scope]).map(([name, row]) => ({ ...row, name, scope })));
+        Object.entries(data[scope]).map(([repo, row], index) => ({
+          ...row, scope,
+          name: scope === 'public' ? repo : `Projeto privado ${String(index + 1).padStart(2, '0')}`,
+        })));
       showOperation(data.operation);
       showComparison(data, projects);
       setupRanking(projects);

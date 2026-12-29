@@ -191,7 +191,7 @@ def total_row(rows):
                    "test_workflows", "commits")})
 
 
-def html_table(data):
+def html_project_table(data):
     def row(label, values):
         data_cells = "".join(f'<td data-label="{c}">{v}</td>' for c, v in zip(COLUMNS, values))
         return f'<tr><th scope="row">{label}</th>{data_cells}</tr>'
@@ -200,11 +200,11 @@ def html_table(data):
     lines = [
         '<table class="metrics-table">',
         f"<caption>Mesmo método de medição · {br_date(data['measured'])}</caption>",
-        f'<thead><tr><th scope="col">Projeto / commit</th>{head}</tr></thead>',
+        f'<thead><tr><th scope="col">Projeto / revisão pública</th>{head}</tr></thead>',
     ]
     groups = [
         ("Código privado", "private",
-         [(name, f"{title} · {data['private'][name]['sha']}") for name, title, _ in PRIVATE]),
+         [(name, f"Projeto privado {i:02d}") for i, name in enumerate(data["private"], 1)]),
         ("Repositórios públicos", "public",
          [(name, f'<a href="{OWNER}/{name}/tree/{data["public"][name]["sha"]}">{name}</a>')
           for name in PUBLIC]),
@@ -228,7 +228,7 @@ def scope_split(data, key, detail):
     return f"{private} privados · {public} públicos · {detail}"
 
 
-def html_summary(data):
+def html_kpis(data):
     op = data["operation"]
     attempts = op["sent"] + op["failed"]
     rate = f"{100 * op['sent'] / attempts:.2f}".replace(".", ",") + "%" if attempts else "—"
@@ -257,6 +257,74 @@ def html_teaser(data):
     return f'<dl class="teaser-totals">\n{body}\n</dl>'
 
 
+def html_table(data):
+    public, private = data["public"], data["private"]
+    rows = [
+        ("Arquivos de teste", "test_files"),
+        ("Arquivos Markdown em docs/", "markdown_docs"),
+        ("Workflows com teste configurado", "test_workflows"),
+    ]
+    lines = [
+        '<table class="inventory-table">',
+        '<caption>Detalhamento das contagens</caption>',
+        '<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th>'
+        '<th scope="col">Privado</th><th scope="col">Total</th></tr></thead>',
+        '<tbody>',
+    ]
+    for label, key in rows:
+        a, b = total(public, key), total(private, key)
+        lines.append(f'<tr><th scope="row">{label}</th><td>{number(a)}</td>'
+                     f'<td>{number(b)}</td><td>{number(a + b)}</td></tr>')
+    lines += ['</tbody>', '</table>']
+    if public:
+        lines += ['<details class="spotlight-details metrics-sources">',
+                  '<summary>Commits de referência dos repositórios públicos</summary>',
+                  '<ul>']
+        lines += [f'<li><a href="{OWNER}/{name}/tree/{row["sha"]}">{name}</a></li>'
+                  for name, row in public.items()]
+        lines += ['</ul>', '</details>']
+    return "\n".join(lines)
+
+
+def html_summary(data):
+    public, private = data["public"], data["private"]
+    items = [
+        ("Repositórios", len(public) + PORTFOLIO_REPOS, len(private)),
+        ("Testes definidos", total(public, "tests"), total(private, "tests")),
+        ("Arquivos Markdown", total(public, "markdown"), total(private, "markdown")),
+        ("Workflows de CI/CD", total(public, "workflows"), total(private, "workflows")),
+        ("Commits", total(public, "commits"), total(private, "commits")),
+    ]
+    measured = data["measured"]
+    lines = [
+        '<p class="metrics-date">Medição dos repositórios · '
+        f'<time datetime="{measured}">{br_date(measured)}</time></p>',
+        '<dl class="inventory-metrics">',
+    ]
+    for i, (label, a, b) in enumerate(items):
+        classes = ["metric"]
+        if i < 2:
+            classes.append("metric-lead")
+        if i == 1:
+            classes.append("metric-tests")
+        lines += [
+            f'<div class="{" ".join(classes)}"><dt>{label}</dt>',
+            f'<dd><strong class="metric-total">{number(a + b)}</strong>',
+            f'<span class="metric-bar" aria-hidden="true"><span style="flex-grow: {a}"></span>'
+            f'<span style="flex-grow: {b}"></span></span>',
+            f'<span class="metric-split"><span>Público <b>{number(a)}</b></span>'
+            f'<span>Privado <b>{number(b)}</b></span></span></dd></div>',
+        ]
+    people = number(sum(data["mentoring"].values()))
+    lines += [
+        '<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>',
+        f'<dd><strong class="metric-total">{people}</strong>'
+        '<span class="metric-standalone">Fora do recorte de código</span></dd></div>',
+        '</dl>',
+    ]
+    return "\n".join(lines)
+
+
 def channel_text(op):
     return ", ".join(f"{CHANNELS[c]} ({number(n)})" for c, n in op["channels"].items())
 
@@ -272,8 +340,12 @@ def operation_text(data):
 
 
 def html_operation(data):
-    return (f"<p>{operation_text(data)} Recorte: branch deploy/render-wa-bundle, "
-            f"commit {data['private']['vitrine-smart']['sha']}.</p>")
+    return f"<p>{operation_text(data)}</p>"
+
+
+def html_swagger(data):
+    count = number(data["swagger_classes"])
+    return f"<p><strong>{count}</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>"
 
 
 def mentoring_text(data):
@@ -309,8 +381,9 @@ def markdown_table(data):
 
 
 HOME_BLOCKS = {"mentoring": html_mentoring, "teaser": html_teaser}
-METRICS_BLOCKS = {"summary": html_summary, "table": html_table, "operation": html_operation,
-                  "forks": html_forks}
+METRICS_BLOCKS = {"summary": html_kpis, "table": html_project_table, "operation": html_operation,
+                  "forks": html_forks, "overview": html_summary, "breakdown": html_table,
+                  "swagger": html_swagger}
 PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentoring": mentoring_text}
 
 
