@@ -3,6 +3,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import update_metrics as um
 
@@ -59,6 +60,34 @@ class PublishedDataTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "README.md: marcador metrics:table"):
                 um.outdated(self.data, [(profile, um.PROFILE_BLOCKS)])
 
+    def test_rejects_duplicate_opening_marker_with_one_closing_marker(self):
+        text = ("<!-- metrics:mentoring -->\n"
+                "<p>Conteúdo que não deve ser apagado.</p>\n"
+                "<!-- metrics:mentoring -->\n"
+                "<!-- /metrics:mentoring -->\n")
+        with self.assertRaisesRegex(ValueError, "marcador metrics:mentoring ausente ou repetido"):
+            um.render(text, {"mentoring": um.html_mentoring}, self.data)
+
+    def test_update_writes_nothing_when_a_later_target_has_no_markers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "metrics.json"
+            page = root / "index.html"
+            profile = root / "README.md"
+            originals = {data: "{}\n", page: "<!-- metrics:mentoring -->\n<!-- /metrics:mentoring -->\n",
+                         profile: "# Perfil\n"}
+            for path, text in originals.items():
+                path.write_text(text, encoding="utf-8")
+            targets = [(page, {"mentoring": um.html_mentoring}), (profile, um.PROFILE_BLOCKS)]
+            with (patch.object(um, "DATA", data), patch.object(um, "collect", return_value=self.data),
+                  patch.object(um, "targets", return_value=targets), patch("sys.argv", ["update_metrics.py"]),
+                  patch("sys.stderr") as stderr, self.assertRaises(SystemExit) as error):
+                um.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertIn("README.md: marcador metrics:table", stderr.write.call_args.args[0])
+            for path, original in originals.items():
+                self.assertEqual(path.read_text(encoding="utf-8"), original)
+
     def test_every_listed_project_can_be_filtered(self):
         text = (um.ROOT / "index.html").read_text(encoding="utf-8")
         filters = set(re.findall(r'data-filter="([^"]+)"', text)) - {"all"}
@@ -69,15 +98,15 @@ class PublishedDataTest(unittest.TestCase):
             categories = re.search(r'data-categories="([^"]+)"', item)
             self.assertTrue(categories and set(categories[1].split()) <= filters, item)
 
-    def test_page_states_the_counting_criterion_up_front(self):
-        text = (um.ROOT / "index.html").read_text(encoding="utf-8")
-        visible = text.split('id="metricas"')[1].split("<details")[0]
-        self.assertIn("Critério de contagem de testes:", visible)
-        self.assertIn("contagem estática", visible)
+    def test_page_states_the_counting_criterion(self):
+        text = (um.ROOT / "metricas.html").read_text(encoding="utf-8")
+        method = text.split('id="titulo-metodo"')[1].split("<details")[0]
+        self.assertIn("contagem estática", method)
 
     def test_page_matches_data(self):
-        text = (um.ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(um.render(text, um.SITE_BLOCKS, self.data), text)
+        targets = list(um.targets(None))
+        self.assertEqual([path.name for path, _ in targets], ["index.html", "metricas.html"])
+        self.assertEqual(um.outdated(self.data, targets), {})
 
     def test_summary_shows_totals_and_visibility(self):
         data = {
@@ -121,6 +150,13 @@ class PublishedDataTest(unittest.TestCase):
         self.assertIn("Privado <b>0</b>", um.html_summary(data))
         self.assertIn("<td>0</td><td>0</td><td>0</td>", um.html_table(data))
         self.assertNotIn('class="spotlight-details metrics-sources"', um.html_table(data))
+
+    def test_project_table_keeps_private_rows_anonymous(self):
+        table = um.html_project_table(self.data)
+        self.assertIn("Projeto privado 01", table)
+        for name, title, _ in um.PRIVATE:
+            self.assertNotIn(title, table)
+            self.assertNotIn(self.data["private"][name]["sha"], table)
 
     def test_missing_generated_section_raises(self):
         with self.assertRaisesRegex(ValueError, "marcador metrics:summary ausente"):

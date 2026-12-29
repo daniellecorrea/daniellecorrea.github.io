@@ -161,6 +161,7 @@ def collect(repos):
             bool(re.search(r"(?i)(swagger|openapi)[a-z]*\.java$", p))
             for name in PUBLIC for p in revision(name).files),
         "mentoring": MENTORING,
+        "portfolio_repos": PORTFOLIO_REPOS,
     }
 
 
@@ -184,6 +185,78 @@ def cells(row):
 COLUMNS = ["Testes definidos (arquivos)", "Markdown (em docs/)", "Workflows (com teste)", "Commits"]
 
 
+def total_row(rows):
+    return cells({key: total(rows, key) for key in
+                  ("tests", "test_files", "markdown", "markdown_docs", "workflows",
+                   "test_workflows", "commits")})
+
+
+def html_project_table(data):
+    def row(label, values):
+        data_cells = "".join(f'<td data-label="{c}">{v}</td>' for c, v in zip(COLUMNS, values))
+        return f'<tr><th scope="row">{label}</th>{data_cells}</tr>'
+
+    head = "".join(f'<th scope="col">{c}</th>' for c in COLUMNS)
+    lines = [
+        '<table class="metrics-table">',
+        f"<caption>Mesmo método de medição · {br_date(data['measured'])}</caption>",
+        f'<thead><tr><th scope="col">Projeto / revisão pública</th>{head}</tr></thead>',
+    ]
+    groups = [
+        ("Código privado", "private",
+         [(name, f"Projeto privado {i:02d}") for i, name in enumerate(data["private"], 1)]),
+        ("Repositórios públicos", "public",
+         [(name, f'<a href="{OWNER}/{name}/tree/{data["public"][name]["sha"]}">{name}</a>')
+          for name in PUBLIC]),
+    ]
+    for title, key, entries in groups:
+        lines.append(f'<tbody data-scope="{key}">')
+        lines.append(f'<tr class="group"><th scope="colgroup" colspan="5">{title}</th></tr>')
+        lines += [row(label, cells(data[key][name])) for name, label in entries]
+        lines.append(row(f"Subtotal: {title.lower()}", total_row(data[key])))
+        lines.append("</tbody>")
+    lines.append("</table>")
+    return "\n".join(lines)
+
+
+def combined(data, key):
+    return sum(total(data[scope], key) for scope in ("private", "public"))
+
+
+def scope_split(data, key, detail):
+    private, public = (number(total(data[scope], key)) for scope in ("private", "public"))
+    return f"{private} privados · {public} públicos · {detail}"
+
+
+def html_kpis(data):
+    op = data["operation"]
+    attempts = op["sent"] + op["failed"]
+    rate = f"{100 * op['sent'] / attempts:.2f}".replace(".", ",") + "%" if attempts else "—"
+    orgs = " · ".join(f"{count} {org}" for org, count in
+                      sorted(data["mentoring"].items(), key=lambda item: -item[1]))
+    items = [
+        ("Testes definidos", combined(data, "tests"),
+         scope_split(data, "tests", f"{combined(data, 'test_files')} arquivos")),
+        ("Documentação Markdown", combined(data, "markdown"),
+         scope_split(data, "markdown", f"{combined(data, 'markdown_docs')} em <code>docs/</code>")),
+        ("Commits auditados", combined(data, "commits"),
+         scope_split(data, "commits", f"{len(data['private']) + len(data['public'])} repositórios")),
+        ("Operação Vitrine Smart", op["sent"], f"Envios · {rate} sucesso · {op['snapshots']} snapshots"),
+        ("Mentoria", sum(data["mentoring"].values()), f"Pessoas · {orgs}"),
+    ]
+    body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{number(v)}</strong><span>{d}</span></dd></div>"
+                     for t, v, d in items)
+    return f'<dl class="metrics-kpis">\n{body}\n</dl>'
+
+
+def html_teaser(data):
+    items = [("testes definidos", combined(data, "tests")),
+             ("arquivos Markdown", combined(data, "markdown")),
+             ("commits auditados", combined(data, "commits"))]
+    body = "\n".join(f"<div><dt>{label}</dt><dd>{number(value)}</dd></div>" for label, value in items)
+    return f'<dl class="teaser-totals">\n{body}\n</dl>'
+
+
 def html_table(data):
     public, private = data["public"], data["private"]
     rows = [
@@ -192,7 +265,7 @@ def html_table(data):
         ("Workflows com teste configurado", "test_workflows"),
     ]
     lines = [
-        '<table class="metrics-table">',
+        '<table class="inventory-table">',
         '<caption>Detalhamento das contagens</caption>',
         '<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th>'
         '<th scope="col">Privado</th><th scope="col">Total</th></tr></thead>',
@@ -307,14 +380,20 @@ def markdown_table(data):
     return "\n".join(lines)
 
 
-SITE_BLOCKS = {"summary": html_summary, "table": html_table, "operation": html_operation,
-               "mentoring": html_mentoring, "forks": html_forks, "swagger": html_swagger}
+HOME_BLOCKS = {"mentoring": html_mentoring, "teaser": html_teaser}
+METRICS_BLOCKS = {"summary": html_kpis, "table": html_project_table, "operation": html_operation,
+                  "forks": html_forks, "overview": html_summary, "breakdown": html_table,
+                  "swagger": html_swagger}
 PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentoring": mentoring_text}
 
 
 def render(text, blocks, data):
     for name, build in blocks.items():
-        pattern = re.compile(rf"(<!-- metrics:{name} -->\n)(?:.*?\n)??([ \t]*<!-- /metrics:{name} -->)", re.S)
+        opening = f"<!-- metrics:{name} -->"
+        closing = f"<!-- /metrics:{name} -->"
+        if text.count(opening) != 1 or text.count(closing) != 1:
+            raise ValueError(f"marcador metrics:{name} ausente ou repetido")
+        pattern = re.compile(rf"({re.escape(opening)}\n)(?:.*?\n)??([ \t]*{re.escape(closing)})", re.S)
         text, found = pattern.subn(lambda m: m[1] + build(data) + "\n" + m[2], text)
         if found != 1:
             raise ValueError(f"marcador metrics:{name} ausente ou repetido")
@@ -322,7 +401,8 @@ def render(text, blocks, data):
 
 
 def targets(profile):
-    yield ROOT / "index.html", SITE_BLOCKS
+    yield ROOT / "index.html", HOME_BLOCKS
+    yield ROOT / "metricas.html", METRICS_BLOCKS
     if profile:
         yield profile / "README.md", PROFILE_BLOCKS
 
