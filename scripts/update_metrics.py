@@ -183,6 +183,7 @@ def cells(row):
 
 
 COLUMNS = ["Testes definidos (arquivos)", "Markdown (em docs/)", "Workflows (com teste)", "Commits"]
+COLUMN_METRICS = ("tests", "markdown", "workflows", "commits")
 
 
 def total_row(rows):
@@ -192,9 +193,12 @@ def total_row(rows):
 
 
 def html_project_table(data):
-    def row(label, values):
-        data_cells = "".join(f'<td data-label="{c}">{v}</td>' for c, v in zip(COLUMNS, values))
-        return f'<tr><th scope="row">{label}</th>{data_cells}</tr>'
+    def row(label, values, highlights=()):
+        data_cells = []
+        for i, (column, value) in enumerate(zip(COLUMNS, values)):
+            attrs = ' class="metric-max"' if i in highlights else ''
+            data_cells.append(f'<td{attrs} data-label="{column}">{value}</td>')
+        return f'<tr><th scope="row">{label}</th>{"".join(data_cells)}</tr>'
 
     head = "".join(f'<th scope="col">{c}</th>' for c in COLUMNS)
     lines = [
@@ -203,17 +207,23 @@ def html_project_table(data):
         f'<thead><tr><th scope="col">Projeto / revisão pública</th>{head}</tr></thead>',
     ]
     groups = [
-        ("Código privado", "private",
-         [(name, f"Projeto privado {i:02d}") for i, name in enumerate(data["private"], 1)]),
+        ("Código privado", "private", [(name, "Código privado") for name in data["private"]]),
         ("Repositórios públicos", "public",
-         [(name, f'<a href="{OWNER}/{name}/tree/{data["public"][name]["sha"]}">{name}</a>')
-          for name in PUBLIC]),
+         [(name, f'<a href="{OWNER}/{name}/tree/{record["sha"]}">{name}</a>')
+          for name, record in data["public"].items()]),
     ]
     for title, key, entries in groups:
         lines.append(f'<tbody data-scope="{key}">')
         lines.append(f'<tr class="group"><th scope="colgroup" colspan="5">{title}</th></tr>')
-        lines += [row(label, cells(data[key][name])) for name, label in entries]
-        lines.append(row(f"Subtotal: {title.lower()}", total_row(data[key])))
+        records = data[key]
+        maxima = [max((record[metric] for record in records.values()), default=0)
+                  for metric in COLUMN_METRICS]
+        for name, label in entries:
+            record = records[name]
+            highlights = {i for i, (metric, maximum) in enumerate(zip(COLUMN_METRICS, maxima))
+                          if maximum > 0 and record[metric] == maximum}
+            lines.append(row(label, cells(record), highlights))
+        lines.append(row(f"Subtotal: {title.lower()}", total_row(records)))
         lines.append("</tbody>")
     lines.append("</table>")
     return "\n".join(lines)
@@ -241,7 +251,8 @@ def html_kpis(data):
          scope_split(data, "markdown", f"{combined(data, 'markdown_docs')} em <code>docs/</code>")),
         ("Commits auditados", combined(data, "commits"),
          scope_split(data, "commits", f"{len(data['private']) + len(data['public'])} repositórios")),
-        ("Operação Vitrine Smart", op["sent"], f"Envios · {rate} sucesso · {op['snapshots']} snapshots"),
+        ("Operação Vitrine Smart", op["sent"],
+         f"Envios · {rate} de sucesso · {op['snapshots']} dias de histórico (snapshots)"),
         ("Mentoria", sum(data["mentoring"].values()), f"Pessoas · {orgs}"),
     ]
     body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{number(v)}</strong><span>{d}</span></dd></div>"
@@ -333,7 +344,7 @@ def operation_text(data):
     op = data["operation"]
     share = f"{100 * op['failed'] / (op['sent'] + op['failed']):.2f}".replace(".", ",")
     return (f"{number(op['sent'])} envios e {number(op['failed'])} falhas registrados "
-            f"({share}% de falha) em {op['snapshots']} snapshots diários, de {br_date(op['first'])} "
+            f"({share}% de falha) em {op['snapshots']} dias de histórico (snapshots diários), de {br_date(op['first'])} "
             f"a {br_date(op['last'])}. Canais: {channel_text(op)}. "
             f"{number(op['items'])} produtos distintos identificados; "
             f"{number(op['without_id'])} envios sem identificador.")
