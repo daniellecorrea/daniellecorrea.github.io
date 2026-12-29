@@ -21,6 +21,7 @@
         <a href="index.html">Início</a>
         <a href="index.html#projetos">Projetos</a>
         <a href="metricas.html" aria-current="page">Métricas</a>
+        <a href="#decisoes">Decisões</a>
         <a href="index.html#stack">Domínios</a>
         <a href="index.html#sobre">Trajetória</a>
         <a href="index.html#contato">Contato</a>
@@ -193,6 +194,57 @@
     </section>
 
     <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
+    <section class="data-panel" id="decisoes" aria-labelledby="titulo-decisoes">
+      <div class="metrics-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> Arquitetura / Escolhas</p>
+        <h2 id="titulo-decisoes">Decisões de arquitetura</h2>
+        <p>Agrupadas por projeto, com o documento de origem. “Com agentes” é minha leitura do efeito no desenvolvimento com agentes de código. <a href="index.html#decisoes">Ver a explicação tecnologia por tecnologia</a>.</p>
+      </div>
+      <div class="decision-list decision-pairs">
+        <article class="decision">
+          <h3>Vitrine Smart</h3>
+          <ul class="reasons">
+            <li><strong>Python e FastAPI em um processo:</strong> painel, API e agendador ficam no mesmo serviço. <cite>docs/ESPECIFICACAO.md</cite></li>
+            <li><strong>PostgreSQL com banco reserva:</strong> o reserva fica em outro fornecedor, depois de um bloqueio por cota no principal. <cite>AGENTS.md</cite></li>
+            <li><strong>Baileys:</strong> dispensa o Chrome, que não cabia nos 512 MB da hospedagem avaliada. <cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></li>
+            <li><strong>Playwright e Cypress:</strong> a mesma cobertura nos dois, para treinar equivalência de padrões. <cite>qa/README.md</cite></li>
+          </ul>
+          <p class="agentic"><strong>Com agentes:</strong> regras escritas, migrações versionadas e pytest com Ruff permitem conferir cada mudança antes de produção.</p>
+        </article>
+        <article class="decision">
+          <h3>taskCon</h3>
+          <ul class="reasons">
+            <li><strong>PWA offline-first:</strong> o estudo funciona sem rede depois do primeiro acesso, e conta é opcional. <cite>docs/ESPECIFICACAO.md</cite></li>
+            <li><strong>PDF.js e sql.js no navegador:</strong> o edital é lido sem enviar o arquivo, e os exercícios de SQL rodam sem servidor. <cite>docs/ESPECIFICACAO.md</cite></li>
+            <li><strong>JavaScript sem framework e Node.js sem dependências:</strong> arquivos estáticos sem compilação e servidor opcional só com módulos do Node. <cite>AGENTS.md</cite></li>
+            <li><strong>Capacitor:</strong> gera o APK Android a partir do mesmo app web. <cite>README.md</cite></li>
+          </ul>
+          <p class="agentic"><strong>Com agentes:</strong> há uma só base de código, pouco a instalar e comportamento testável localmente, sem credenciais.</p>
+        </article>
+        <article class="decision">
+          <h3>MOVIJ Football Tracker</h3>
+          <ul class="reasons">
+            <li><strong>Python e FastAPI:</strong> ecossistema de coleta em Python, mesma stack da Vitrine Smart e runtime Python na Vercel. <cite>docs/DECISOES.md, ADR-001</cite></li>
+            <li><strong>Sem Next.js por ora:</strong> evita um segundo runtime no app; fica como opção se a interface exigir. <cite>ADR-002</cite></li>
+            <li><strong>Feed .ics:</strong> padrão aberto, sem OAuth para assinar. <cite>ADR-003</cite></li>
+            <li><strong>Projeto de banco isolado:</strong> uma falha ou cota de outro sistema não afeta este; a ativação está pendente. <cite>ADR-006</cite></li>
+          </ul>
+          <p class="agentic"><strong>Com agentes:</strong> as decisões escritas e a demonstração sem rede nem banco dão contexto e um retorno rápido para cada tarefa.</p>
+        </article>
+        <article class="decision">
+          <h3>Avença</h3>
+          <ul class="reasons">
+            <li><strong>Next.js em monólito:</strong> equipe pequena, uma linguagem e um deploy. <cite>docs/ARQUITETURA.md, ADR-001</cite></li>
+            <li><strong>PostgreSQL sem recursos proprietários:</strong> portabilidade entre fornecedores. <cite>ADR-002</cite></li>
+            <li><strong>Autenticação própria:</strong> sem cota de fornecedor e com encerramento imediato de sessões. <cite>ADR-003</cite></li>
+            <li><strong>Render e Supabase gratuitos:</strong> custo zero no beta, com os limites aceitos por escrito. <cite>ADR-009</cite></li>
+          </ul>
+          <p class="agentic"><strong>Com agentes:</strong> TypeScript estrito, testes na CI e merge humano limitam o que passa sem conferência.</p>
+        </article>
+      </div>
+    </section>
+
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
     <section class="data-panel" aria-labelledby="titulo-metodo">
       <div class="metrics-heading">
         <p class="eyebrow"><span aria-hidden="true"></span> Fontes / Critérios</p>
@@ -277,19 +329,6 @@
 </tbody>
 </table>
         <!-- /metrics:forks -->
-      </details>
-      <details class="metrics-details">
-        <summary>Por que cada stack: motivos registrados na documentação</summary>
-        <ul class="reasons">
-          <li><strong>Vitrine Smart, Playwright e Cypress:</strong> a mesma cobertura nos dois, para treinar equivalência de padrões. <cite>qa/README.md</cite></li>
-          <li><strong>Vitrine Smart, Baileys:</strong> dispensa o Chrome, que não cabia nos 512 MB da hospedagem avaliada. <cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></li>
-          <li><strong>MOVIJ, Python/FastAPI:</strong> ecossistema de coleta em Python, mesma stack da Vitrine Smart e runtime Python na Vercel. <cite>docs/DECISOES.md, ADR-001</cite></li>
-          <li><strong>MOVIJ, sem Next.js por ora:</strong> evita um segundo runtime no app; fica como opção se a interface exigir. <cite>ADR-002</cite></li>
-          <li><strong>MOVIJ, feed .ics:</strong> padrão aberto, sem OAuth para assinar. <cite>ADR-003</cite></li>
-          <li><strong>Avença, Next.js em monólito:</strong> equipe pequena, uma linguagem e um deploy. <cite>docs/ARQUITETURA.md, ADR-001</cite></li>
-          <li><strong>Avença, PostgreSQL sem recursos proprietários:</strong> portabilidade entre fornecedores. <cite>ADR-002</cite></li>
-          <li><strong>Avença, autenticação própria:</strong> sem cota de fornecedor e com encerramento imediato de sessões. <cite>ADR-003</cite></li>
-        </ul>
       </details>
     </section>
   </main>

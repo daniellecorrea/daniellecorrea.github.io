@@ -98,6 +98,22 @@ class PublishedDataTest(unittest.TestCase):
             categories = re.search(r'data-categories="([^"]+)"', item)
             self.assertTrue(categories and set(categories[1].split()) <= filters, item)
 
+    def test_decisions_cover_each_project_on_both_pages(self):
+        for page in ("index.html", "metricas.html"):
+            text = (um.ROOT / page).read_text(encoding="utf-8")
+            section = text.split('id="decisoes"', 1)[1].split("</section>", 1)[0]
+            for title in ("Vitrine Smart", "taskCon", "MOVIJ Football Tracker", "Avença"):
+                with self.subTest(page=page, project=title):
+                    self.assertEqual(len(re.findall(rf"<h3[^>]*>{title}</h3>", section)), 1)
+            self.assertIn("Com agentes:", section)
+
+    def test_pages_never_link_private_repositories(self):
+        for page in ("index.html", "metricas.html"):
+            text = (um.ROOT / page).read_text(encoding="utf-8")
+            for name, _, _ in um.PRIVATE:
+                with self.subTest(page=page, repo=name):
+                    self.assertNotRegex(text, rf'(?i)href="[^"]*daniellecorrea/{name}[/"#?]')
+
     def test_page_matches_data(self):
         targets = list(um.targets(None))
         self.assertEqual([path.name for path, _ in targets], ["index.html", "metricas.html"])
