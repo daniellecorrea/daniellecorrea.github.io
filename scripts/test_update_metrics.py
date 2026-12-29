@@ -73,6 +73,53 @@ class PublishedDataTest(unittest.TestCase):
         text = (um.ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(um.render(text, um.SITE_BLOCKS, self.data), text)
 
+    def test_summary_shows_totals_and_visibility(self):
+        data = {
+            "measured": "2026-12-28",
+            "public": {"alpha": {"tests": 5, "markdown": 3, "workflows": 2, "commits": 35}},
+            "private": {"beta": {"tests": 18, "markdown": 14, "workflows": 3, "commits": 51}},
+            "mentoring": {"example": 4},
+        }
+        summary = um.html_summary(data)
+        for label, public, private, combined in [
+            ("Repositórios", 3, 1, 4),
+            ("Testes definidos", 5, 18, 23),
+            ("Arquivos Markdown", 3, 14, 17),
+            ("Workflows de CI/CD", 2, 3, 5),
+            ("Commits", 35, 51, 86),
+        ]:
+            with self.subTest(label=label):
+                card = summary.split(f"<dt>{label}</dt>", 1)[1].split("</dd>", 1)[0]
+                self.assertIn(f'class="metric-total">{combined}</strong>', card)
+                self.assertIn(f"flex-grow: {public}", card)
+                self.assertIn(f"flex-grow: {private}", card)
+                self.assertIn(f"Público <b>{public}</b>", card)
+                self.assertIn(f"Privado <b>{private}</b>", card)
+        self.assertIn('<dt>Pessoas mentoradas</dt>\n<dd><strong class="metric-total">4</strong>', summary)
+        self.assertNotIn("example", summary)
+
+    def test_breakdown_only_identifies_public_repositories(self):
+        table = um.html_table(self.data)
+        a, b = (sum(row["test_files"] for row in self.data[visibility].values())
+                for visibility in ("public", "private"))
+        self.assertIn(f"<td>{um.number(a)}</td><td>{um.number(b)}</td><td>{um.number(a + b)}</td>", table)
+        for name, row in self.data["public"].items():
+            self.assertIn(f"/{name}/tree/{row['sha']}", table)
+        for name, title, ref in um.PRIVATE:
+            self.assertNotIn(title, table)
+            self.assertNotIn(ref, um.html_operation(self.data))
+            self.assertNotIn(self.data["private"][name]["sha"], table)
+
+    def test_empty_project_groups_keep_zero_counts(self):
+        data = {**self.data, "public": {}, "private": {}, "mentoring": {}}
+        self.assertIn("Privado <b>0</b>", um.html_summary(data))
+        self.assertIn("<td>0</td><td>0</td><td>0</td>", um.html_table(data))
+        self.assertNotIn('class="spotlight-details metrics-sources"', um.html_table(data))
+
+    def test_missing_generated_section_raises(self):
+        with self.assertRaisesRegex(ValueError, "marcador metrics:summary ausente"):
+            um.render("<main></main>", {"summary": um.html_summary}, self.data)
+
 
 if __name__ == "__main__":
     unittest.main()
