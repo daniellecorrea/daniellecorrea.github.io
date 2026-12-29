@@ -316,7 +316,11 @@ PROFILE_BLOCKS = {"table": markdown_table, "operation": operation_text, "mentori
 
 def render(text, blocks, data):
     for name, build in blocks.items():
-        pattern = re.compile(rf"(<!-- metrics:{name} -->\n)(?:.*?\n)??([ \t]*<!-- /metrics:{name} -->)", re.S)
+        opening = f"<!-- metrics:{name} -->"
+        closing = f"<!-- /metrics:{name} -->"
+        if text.count(opening) != 1 or text.count(closing) != 1:
+            raise ValueError(f"marcador metrics:{name} ausente ou repetido")
+        pattern = re.compile(rf"({re.escape(opening)}\n)(?:.*?\n)??([ \t]*{re.escape(closing)})", re.S)
         text, found = pattern.subn(lambda m: m[1] + build(data) + "\n" + m[2], text)
         if found != 1:
             raise ValueError(f"marcador metrics:{name} ausente ou repetido")

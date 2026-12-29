@@ -60,6 +60,14 @@ class PublishedDataTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "README.md: marcador metrics:table"):
                 um.outdated(self.data, [(profile, um.PROFILE_BLOCKS)])
 
+    def test_rejects_duplicate_opening_marker_with_one_closing_marker(self):
+        text = ("<!-- metrics:mentoring -->\n"
+                "<p>Conteúdo que não deve ser apagado.</p>\n"
+                "<!-- metrics:mentoring -->\n"
+                "<!-- /metrics:mentoring -->\n")
+        with self.assertRaisesRegex(ValueError, "marcador metrics:mentoring ausente ou repetido"):
+            um.render(text, {"mentoring": um.html_mentoring}, self.data)
+
     def test_update_writes_nothing_when_a_later_target_has_no_markers(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
