@@ -241,7 +241,8 @@ def html_kpis(data):
          scope_split(data, "markdown", f"{combined(data, 'markdown_docs')} em <code>docs/</code>")),
         ("Commits auditados", combined(data, "commits"),
          scope_split(data, "commits", f"{len(data['private']) + len(data['public'])} repositórios")),
-        ("Operação Vitrine Smart", op["sent"], f"Envios · {rate} sucesso · {op['snapshots']} snapshots"),
+        ("Operação Vitrine Smart", op["sent"],
+         f"Envios · {rate} de sucesso · {op['snapshots']} dias de histórico (snapshots)"),
         ("Mentoria", sum(data["mentoring"].values()), f"Pessoas · {orgs}"),
     ]
     body = "\n".join(f"<div><dt>{t}</dt><dd><strong>{number(v)}</strong><span>{d}</span></dd></div>"
@@ -333,7 +334,7 @@ def operation_text(data):
     op = data["operation"]
     share = f"{100 * op['failed'] / (op['sent'] + op['failed']):.2f}".replace(".", ",")
     return (f"{number(op['sent'])} envios e {number(op['failed'])} falhas registrados "
-            f"({share}% de falha) em {op['snapshots']} snapshots diários, de {br_date(op['first'])} "
+            f"({share}% de falha) em {op['snapshots']} dias de histórico (snapshots diários), de {br_date(op['first'])} "
             f"a {br_date(op['last'])}. Canais: {channel_text(op)}. "
             f"{number(op['items'])} produtos distintos identificados; "
             f"{number(op['without_id'])} envios sem identificador.")

@@ -121,7 +121,7 @@
     document.querySelector('#operation-stats').append(
       fact('Produtos distintos identificados', format(op.items)),
       fact('Envios sem identificador', format(op.without_id)),
-      fact('Período dos snapshots', `${date(op.first)} a ${date(op.last)}`));
+      fact('Período do histórico (snapshots)', `${date(op.first)} a ${date(op.last)}`));
     document.querySelector('#operation-visuals').hidden = false;
     document.querySelector('#operation-details').open = false;
   }
