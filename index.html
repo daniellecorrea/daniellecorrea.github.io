@@ -17,7 +17,7 @@
       <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
       <nav id="menu" aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
-        <a href="#metricas">Métricas</a>
+        <a href="metricas.html">Métricas</a>
         <a href="#stack">Domínios</a>
         <a href="#sobre">Trajetória</a>
         <a href="#contato">Contato</a>
@@ -95,93 +95,20 @@
           <p>Também mantenho alinhamentos com outros times e reporto a evolução da equipe.</p>
         </details>
       </article>
-      <section class="spotlight inventory" id="metricas" aria-labelledby="titulo-inventario">
-        <h2 id="titulo-inventario">O trabalho em números</h2>
-        <p class="spotlight-intro">Repositórios públicos e privados, lado a lado.</p>
-        <!-- metrics:summary -->
-<p class="metrics-date">Medição dos repositórios · <time datetime="2026-12-28">28/12/2026</time></p>
-<dl class="inventory-metrics">
-<div class="metric metric-lead"><dt>Repositórios</dt>
-<dd><strong class="metric-total">22</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 16"></span><span style="flex-grow: 6"></span></span>
-<span class="metric-split"><span>Público <b>16</b></span><span>Privado <b>6</b></span></span></dd></div>
-<div class="metric metric-lead metric-tests"><dt>Testes definidos</dt>
-<dd><strong class="metric-total">826</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 39"></span><span style="flex-grow: 787"></span></span>
-<span class="metric-split"><span>Público <b>39</b></span><span>Privado <b>787</b></span></span></dd></div>
-<div class="metric"><dt>Arquivos Markdown</dt>
-<dd><strong class="metric-total">156</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 7"></span><span style="flex-grow: 149"></span></span>
-<span class="metric-split"><span>Público <b>7</b></span><span>Privado <b>149</b></span></span></dd></div>
-<div class="metric"><dt>Workflows de CI/CD</dt>
-<dd><strong class="metric-total">22</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 6"></span><span style="flex-grow: 16"></span></span>
-<span class="metric-split"><span>Público <b>6</b></span><span>Privado <b>16</b></span></span></dd></div>
-<div class="metric"><dt>Commits</dt>
-<dd><strong class="metric-total">678</strong>
-<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 54"></span><span style="flex-grow: 624"></span></span>
-<span class="metric-split"><span>Público <b>54</b></span><span>Privado <b>624</b></span></span></dd></div>
-<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>
-<dd><strong class="metric-total">6</strong><span class="metric-standalone">Fora do recorte de código</span></dd></div>
+      <section class="spotlight metrics-teaser" id="metricas" aria-labelledby="titulo-inventario">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> O trabalho em números</p>
+          <h2 id="titulo-inventario">Projetos em números</h2>
+          <p class="spotlight-intro">Compare testes, documentação e atividade dos projetos privados e públicos. Conheça também os dados de operação e mentoria.</p>
+        </div>
+        <!-- metrics:teaser -->
+<dl class="teaser-totals">
+<div><dt>testes definidos</dt><dd>843</dd></div>
+<div><dt>arquivos Markdown</dt><dd>156</dd></div>
+<div><dt>commits auditados</dt><dd>697</dd></div>
 </dl>
-        <!-- /metrics:summary -->
-        <!-- metrics:table -->
-<table class="metrics-table">
-<caption>Detalhamento das contagens</caption>
-<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th><th scope="col">Privado</th><th scope="col">Total</th></tr></thead>
-<tbody>
-<tr><th scope="row">Arquivos de teste</th><td>20</td><td>60</td><td>80</td></tr>
-<tr><th scope="row">Arquivos Markdown em docs/</th><td>0</td><td>87</td><td>87</td></tr>
-<tr><th scope="row">Workflows com teste configurado</th><td>6</td><td>7</td><td>13</td></tr>
-</tbody>
-</table>
-<details class="spotlight-details metrics-sources">
-<summary>Commits de referência dos repositórios públicos</summary>
-<ul>
-<li><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></li>
-<li><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></li>
-<li><a href="https://github.com/daniellecorrea/api-clientes/tree/b629150">api-clientes</a></li>
-<li><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7">apiClientes</a></li>
-<li><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955">bd_sistemacontas</a></li>
-<li><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce02">CypressExercicios</a></li>
-<li><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a">cypress-test</a></li>
-<li><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910">faturamentos-api</a></li>
-<li><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb5">pedidos-api</a></li>
-<li><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f82">productsApi</a></li>
-<li><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb">produtosApi</a></li>
-<li><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd">robot-framework</a></li>
-<li><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f6684">usuarios-api</a></li>
-<li><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf91">usuariosApi_ij</a></li>
-</ul>
-</details>
-        <!-- /metrics:table -->
-        <details class="spotlight-details">
-          <summary>Como os números são medidos</summary>
-          <p>Fonte: contagem direta nos repositórios, com o mesmo método para código público e privado. O recorte exclui o código da SouJunior e os forks. O total de repositórios inclui este site e o README de perfil; os arquivos e commits desses dois repositórios não entram nas demais contagens.</p>
-          <p>Cada teste declarado no código (pytest, JavaScript e TypeScript, JUnit, Gherkin ou Robot) conta uma vez. A contagem não mede execuções, cobertura nem aprovação, e exclui exemplos gerados automaticamente. Markdown não inclui relatórios automáticos nem dependências. Workflows com teste são os que têm um comando ou ação de teste configurado. Commits são os alcançáveis nas revisões medidas.</p>
-          <p>O total de pessoas mentoradas vem do balanço de mentorias de Danielle, separado das métricas de código.</p>
-          <!-- metrics:swagger -->
-<p><strong>12</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>
-          <!-- /metrics:swagger -->
-          <!-- metrics:forks -->
-<table class="inventory-table">
-<caption>Forks de estudo (não somados)</caption>
-<thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th><th scope="col">Markdown</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228">capybara_for_beginners</a></th><td>4</td><td>1</td></tr>
-<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-basico-v2/tree/e6f5a5b">cypress-basico-v2</a></th><td>0</td><td>19</td></tr>
-<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-do-zero-a-nuvem/tree/d563574">cypress-do-zero-a-nuvem</a></th><td>0</td><td>20</td></tr>
-</tbody>
-</table>
-          <!-- /metrics:forks -->
-        </details>
-        <details class="spotlight-details">
-          <summary>Outras contagens: operação e processos</summary>
-          <!-- metrics:operation -->
-<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 snapshots diários, de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador.</p>
-          <!-- /metrics:operation -->
-          <p>Os registros de operação cobrem apenas o período indicado. A documentação dos projetos registra 15 regras de negócio, 1 SIPOC e 19 registros de decisão de arquitetura (ADRs). Há também 5 destinos de publicação configurados, o que não comprova que estejam ativos.</p>
-        </details>
+        <!-- /metrics:teaser -->
+        <a class="button primary" href="metricas.html">Abrir aba de métricas →</a>
       </section>
     </section>
 
@@ -333,16 +260,23 @@
         <div class="other-projects">
           <h3>Outros projetos e estudos públicos</h3>
           <ul>
-            <li><a href="https://github.com/daniellecorrea/agendaApi">agendaApi</a><span>Agenda e cadastro de pessoas</span></li>
-            <li><a href="https://github.com/daniellecorrea/productsApi">productsApi</a><span>API de produtos e categorias</span></li>
-            <li><a href="https://github.com/daniellecorrea/produtosApi">produtosApi</a><span>API de produtos e categorias</span></li>
-            <li><a href="https://github.com/daniellecorrea/api-clientes">api-clientes</a><span>Teste em Java com pipeline de CI</span></li>
-            <li><a href="https://github.com/daniellecorrea/apiClientes">apiClientes</a><span>Coleção de exercícios Java</span></li>
-            <li><a href="https://github.com/daniellecorrea/bd_sistemacontas">bd_sistemacontas</a><span>Contas a pagar e receber, projeto de curso</span></li>
-            <li><a href="https://github.com/daniellecorrea/usuariosApi_ij">usuariosApi_ij</a><span>Modelagem e persistência de usuários e perfis</span></li>
-            <li><a href="https://github.com/daniellecorrea/cypress-test">cypress-test</a><span>Os mesmos cenários de autenticação do CypressExercicios</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/agendaApi">agendaApi</a><span>Agenda e cadastro de pessoas</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/productsApi">productsApi</a><span>API de produtos e categorias</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/produtosApi">produtosApi</a><span>API de produtos e categorias</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/api-clientes">api-clientes</a><span>Teste em Java com pipeline de CI</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/apiClientes">apiClientes</a><span>Coleção de exercícios Java</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/bd_sistemacontas">bd_sistemacontas</a><span>Contas a pagar e receber, projeto de curso</span></li>
+            <li data-categories="java"><a href="https://github.com/daniellecorrea/usuariosApi_ij">usuariosApi_ij</a><span>Modelagem e persistência de usuários e perfis</span></li>
+            <li data-categories="qa"><a href="https://github.com/daniellecorrea/cypress-test">cypress-test</a><span>Os mesmos cenários de autenticação do CypressExercicios</span></li>
           </ul>
         </div>
+        <details class="spotlight-details">
+          <summary>Estruturação de negócios e melhoria contínua</summary>
+          <div class="spotlight-panels">
+            <div><h3>Estruturação de negócios</h3><p>15 regras de negócio documentadas no taskCon; 1 SIPOC e 13 registros de decisão de arquitetura (ADRs) no Avença; 6 ADRs no MOVIJ; e 5 destinos de publicação previstos na configuração da Vitrine Smart (Telegram, WhatsApp, Instagram, Facebook e Pinterest), sem indicar que todos estão ativos.</p></div>
+            <div><h3>Melhoria contínua</h3><p>Há workflows de backup no Avença, no MOVIJ e na Vitrine Smart, e de auditoria diária no MOVIJ e na Vitrine Smart. Vitrine Smart também versiona failover de banco, limite de requisições de IA com disjuntor e monitoramento de confirmações de entrega. Configuração não comprova execução.</p></div>
+          </div>
+        </details>
       </div>
     </section>
 

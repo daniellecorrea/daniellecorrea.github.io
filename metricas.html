@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Métricas auditadas dos projetos de Danielle Corrêa: testes, documentação, commits, operação e mentoria.">
+  <title>Métricas do portfólio — Danielle Corrêa</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="metrics.css">
+  <script src="script.js" defer></script>
+  <script src="metrics.js" defer></script>
+</head>
+<body class="metrics-page" id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html"><span class="brand-mark" aria-hidden="true">DC</span> Danielle Corrêa</a>
+      <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="metricas.html" aria-current="page">Métricas</a>
+        <a href="index.html#stack">Domínios</a>
+        <a href="index.html#sobre">Trajetória</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap metrics-main" id="conteudo" tabindex="-1">
+    <section class="metrics-hero hero-banner" aria-labelledby="titulo">
+      <svg class="hero-grafismo" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="grafismo-hero" width="124" height="124" patternUnits="userSpaceOnUse" fill="none" stroke="#e0a458">
+            <path d="M62 0 124 62 62 124 0 62ZM62 18 106 62 62 106 18 62ZM62 37 87 62 62 87 37 62Z"/>
+            <path d="M0 26h13v-13h13V0m72 0v13h13v13h13M0 98h13v13h13v13m72 0v-13h13V98h13"/>
+          </pattern>
+          <pattern id="grafismo-friso" width="92" height="16" patternUnits="userSpaceOnUse" fill="none" stroke="#e0a458">
+            <path d="M0 8h15l8-6 8 6-8 6-8-6m16 0h11V4h8v8h8V8h3l8-6 8 6-8 6-8-6m16 0h15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grafismo-hero)"/>
+      </svg>
+      <div class="metrics-hero-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Portfólio / Dados auditados</p>
+          <h1 id="titulo">Métricas do <em>portfólio</em></h1>
+          <p class="metrics-lead">Testes, documentação e evolução do código, medidos nos repositórios. Com um olhar separado para a operação da Vitrine Smart e a mentoria.</p>
+        </div>
+        <svg class="hero-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <circle cx="120" cy="120" r="112" fill="#1b1316" stroke="#714534"/>
+          <circle cx="120" cy="120" r="100" fill="none" stroke="#e0a458" stroke-dasharray="2 7" opacity=".65"/>
+          <path d="M120 29 211 120 120 211 29 120ZM120 45 195 120 120 195 45 120Z" fill="none" stroke="#e07a52" opacity=".8"/>
+          <path d="M120 69v10l12 12-12 12-12-12 12-12m0 92v-10l-12-12 12-12 12 12-12 12M69 120h10l12-12 12 12-12 12-12-12m92 0h-10l-12 12-12-12 12-12 12 12" fill="none" stroke="#e0a458" stroke-width="1.5"/>
+          <path d="m120 108 12 12-12 12-12-12Z" fill="#e07a52"/>
+          <path d="M55 83V66h17V54h12m101 29V66h-17V54h-12M55 157v17h17v12h12m101-29v17h-17v12h-12" fill="none" stroke="#e07a52" opacity=".55"/>
+        </svg>
+      </div>
+      <!-- metrics:summary -->
+<dl class="metrics-kpis">
+<div><dt>Testes definidos</dt><dd><strong>843</strong><span>804 privados · 39 públicos · 83 arquivos</span></dd></div>
+<div><dt>Documentação Markdown</dt><dd><strong>156</strong><span>149 privados · 7 públicos · 87 em <code>docs/</code></span></dd></div>
+<div><dt>Commits auditados</dt><dd><strong>697</strong><span>643 privados · 54 públicos · 20 repositórios</span></dd></div>
+<div><dt>Operação Vitrine Smart</dt><dd><strong>10.907</strong><span>Envios · 97,72% sucesso · 46 snapshots</span></dd></div>
+<div><dt>Mentoria</dt><dd><strong>6</strong><span>Pessoas · 3 Dock · 2 SouJunior · 1 Muxi</span></dd></div>
+</dl>
+      <!-- /metrics:summary -->
+    </section>
+
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
+    <section class="data-panel" aria-labelledby="titulo-ranking">
+      <div class="metrics-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> Repositórios / Comparação</p>
+        <h2 id="titulo-ranking">Ranking por projeto</h2>
+        <p>Compare os projetos pela mesma métrica. Apenas os repositórios públicos exibem nome e commit.</p>
+      </div>
+      <p class="metrics-status" id="rank-status" role="status">O ranking interativo requer JavaScript. Consulte a <a href="#tabela">tabela auditada</a>.</p>
+      <div id="ranking" hidden>
+        <div class="metric-controls" aria-label="Métrica do ranking" role="group">
+          <button type="button" data-metric="tests" aria-pressed="true">Testes definidos</button>
+          <button type="button" data-metric="markdown" aria-pressed="false">Markdown</button>
+          <button type="button" data-metric="commits" aria-pressed="false">Commits</button>
+          <button type="button" data-metric="workflows" aria-pressed="false">Workflows CI</button>
+        </div>
+        <div class="metric-controls scope-controls" aria-label="Escopo do ranking" role="group">
+          <button type="button" data-rank-scope="all" aria-pressed="true">Todos</button>
+          <button type="button" data-rank-scope="private" aria-pressed="false">Privados</button>
+          <button type="button" data-rank-scope="public" aria-pressed="false">Públicos</button>
+        </div>
+        <ol class="rank-list" id="rank-list" aria-label="Projetos em ordem decrescente"></ol>
+        <button class="button rank-more" type="button" aria-controls="rank-list" aria-expanded="false" hidden></button>
+      </div>
+    </section>
+
+    <section class="data-panel" aria-labelledby="titulo-operacao">
+      <div class="metrics-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> Operação / Registros versionados</p>
+        <h2 id="titulo-operacao">Operação Vitrine Smart</h2>
+        <p>Um recorte histórico dos snapshots diários, não um painel em tempo real.</p>
+      </div>
+      <div id="operation-visuals" class="operation-visuals" hidden>
+        <figure class="success-ring">
+          <div class="ring-face" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <circle cx="60" cy="60" r="52" />
+              <circle id="success-arc" cx="60" cy="60" r="52" pathLength="100" transform="rotate(-90 60 60)" />
+            </svg>
+            <div><strong id="success-rate"></strong><span>sucesso</span></div>
+          </div>
+          <figcaption id="operation-legend"></figcaption>
+        </figure>
+        <div class="channels">
+          <h3>Envios por canal</h3>
+          <ul class="metric-bars" id="channel-bars"></ul>
+          <dl class="operation-stats" id="operation-stats"></dl>
+        </div>
+      </div>
+      <details class="metrics-details" id="operation-details" open>
+        <summary>Dados e recorte da operação</summary>
+        <!-- metrics:operation -->
+<p>10.907 envios e 254 falhas registrados (2,28% de falha) em 46 snapshots diários, de 23/10/2026 a 11/12/2026. Canais: Telegram (8.426), WhatsApp (1.490), Instagram (991). 2.378 produtos distintos identificados; 650 envios sem identificador.</p>
+        <!-- /metrics:operation -->
+        <p>Os demais projetos não têm telemetria de produção versionada.</p>
+      </details>
+    </section>
+
+    <div class="metrics-pair" id="metrics-pair" hidden>
+      <section class="data-panel" aria-labelledby="titulo-escopo">
+        <div class="metrics-heading">
+          <p class="eyebrow"><span aria-hidden="true"></span> Escopo / Comparação</p>
+          <h2 id="titulo-escopo">Privado × público</h2>
+          <p id="scope-repos"></p>
+        </div>
+        <ul class="metric-bars comparison" id="scope-bars"></ul>
+      </section>
+      <section class="data-panel mentoring-panel" aria-labelledby="titulo-mentoria">
+        <div class="metrics-heading">
+          <p class="eyebrow"><span aria-hidden="true"></span> Pessoas / Mentoria</p>
+          <h2 id="titulo-mentoria">Mentoria</h2>
+          <p id="mentoring-total"></p>
+        </div>
+        <ul class="metric-bars" id="mentoring-bars"></ul>
+      </section>
+    </div>
+
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
+    <section class="data-panel" id="tabela" aria-labelledby="titulo-tabela">
+      <div class="metrics-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> Evidências / Revisões Git</p>
+        <h2 id="titulo-tabela">Tabela auditada</h2>
+        <p>Contagens por projeto. Os links públicos abrem a revisão medida; os repositórios privados são numerados.</p>
+      </div>
+      <div class="metric-controls" id="table-filters" aria-label="Filtrar a tabela por escopo" role="group" hidden>
+        <button type="button" data-table-scope="all" aria-pressed="true">Todos</button>
+        <button type="button" data-table-scope="private" aria-pressed="false">Código privado</button>
+        <button type="button" data-table-scope="public" aria-pressed="false">Repositórios públicos</button>
+      </div>
+      <!-- metrics:table -->
+<table class="metrics-table">
+<caption>Mesmo método de medição · 29/12/2026</caption>
+<thead><tr><th scope="col">Projeto / revisão pública</th><th scope="col">Testes definidos (arquivos)</th><th scope="col">Markdown (em docs/)</th><th scope="col">Workflows (com teste)</th><th scope="col">Commits</th></tr></thead>
+<tbody data-scope="private">
+<tr class="group"><th scope="colgroup" colspan="5">Código privado</th></tr>
+<tr><th scope="row">Projeto privado 01</th><td data-label="Testes definidos (arquivos)">564 (32)</td><td data-label="Markdown (em docs/)">70 (53)</td><td data-label="Workflows (com teste)">5 (2)</td><td data-label="Commits">390</td></tr>
+<tr><th scope="row">Projeto privado 02</th><td data-label="Testes definidos (arquivos)">12 (2)</td><td data-label="Markdown (em docs/)">3 (0)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">68</td></tr>
+<tr><th scope="row">Projeto privado 03</th><td data-label="Testes definidos (arquivos)">86 (5)</td><td data-label="Markdown (em docs/)">23 (17)</td><td data-label="Workflows (com teste)">4 (2)</td><td data-label="Commits">103</td></tr>
+<tr><th scope="row">Projeto privado 04</th><td data-label="Testes definidos (arquivos)">128 (22)</td><td data-label="Markdown (em docs/)">32 (15)</td><td data-label="Workflows (com teste)">3 (1)</td><td data-label="Commits">49</td></tr>
+<tr><th scope="row">Projeto privado 05</th><td data-label="Testes definidos (arquivos)">14 (2)</td><td data-label="Markdown (em docs/)">7 (2)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">25</td></tr>
+<tr><th scope="row">Projeto privado 06</th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">14 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">8</td></tr>
+<tr><th scope="row">Subtotal: código privado</th><td data-label="Testes definidos (arquivos)">804 (63)</td><td data-label="Markdown (em docs/)">149 (87)</td><td data-label="Workflows (com teste)">16 (7)</td><td data-label="Commits">643</td></tr>
+</tbody>
+<tbody data-scope="public">
+<tr class="group"><th scope="colgroup" colspan="5">Repositórios públicos</th></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/api-clientes/tree/b629150">api-clientes</a></th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">10</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7">apiClientes</a></th><td data-label="Testes definidos (arquivos)">5 (4)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">3</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955">bd_sistemacontas</a></th><td data-label="Testes definidos (arquivos)">6 (4)</td><td data-label="Markdown (em docs/)">2 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce02">CypressExercicios</a></th><td data-label="Testes definidos (arquivos)">3 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a">cypress-test</a></th><td data-label="Testes definidos (arquivos)">3 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910">faturamentos-api</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb5">pedidos-api</a></th><td data-label="Testes definidos (arquivos)">0 (0)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">5</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f82">productsApi</a></th><td data-label="Testes definidos (arquivos)">5 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">1 (1)</td><td data-label="Commits">4</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb">produtosApi</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">1 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">2</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd">robot-framework</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f6684">usuarios-api</a></th><td data-label="Testes definidos (arquivos)">11 (3)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">1 (0)</td><td data-label="Commits">16</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf91">usuariosApi_ij</a></th><td data-label="Testes definidos (arquivos)">1 (1)</td><td data-label="Markdown (em docs/)">0 (0)</td><td data-label="Workflows (com teste)">0 (0)</td><td data-label="Commits">1</td></tr>
+<tr><th scope="row">Subtotal: repositórios públicos</th><td data-label="Testes definidos (arquivos)">39 (20)</td><td data-label="Markdown (em docs/)">7 (0)</td><td data-label="Workflows (com teste)">6 (5)</td><td data-label="Commits">54</td></tr>
+</tbody>
+</table>
+      <!-- /metrics:table -->
+    </section>
+
+    <svg class="grafismo-divider" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#grafismo-friso)"/></svg>
+    <section class="data-panel" aria-labelledby="titulo-metodo">
+      <div class="metrics-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> Fontes / Critérios</p>
+        <h2 id="titulo-metodo">Como medi os números</h2>
+        <p>Testes são definições no código (contagem estática), não execuções, cobertura, aprovações ou cenários únicos entre repositórios. O trabalho na SouJunior não entra nessas contagens de código.</p>
+      </div>
+      <details class="metrics-details">
+        <summary>Totais, detalhamento e fontes</summary>
+        <!-- metrics:overview -->
+<p class="metrics-date">Medição dos repositórios · <time datetime="2026-12-29">29/12/2026</time></p>
+<dl class="inventory-metrics">
+<div class="metric metric-lead"><dt>Repositórios</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 16"></span><span style="flex-grow: 6"></span></span>
+<span class="metric-split"><span>Público <b>16</b></span><span>Privado <b>6</b></span></span></dd></div>
+<div class="metric metric-lead metric-tests"><dt>Testes definidos</dt>
+<dd><strong class="metric-total">843</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 39"></span><span style="flex-grow: 804"></span></span>
+<span class="metric-split"><span>Público <b>39</b></span><span>Privado <b>804</b></span></span></dd></div>
+<div class="metric"><dt>Arquivos Markdown</dt>
+<dd><strong class="metric-total">156</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 7"></span><span style="flex-grow: 149"></span></span>
+<span class="metric-split"><span>Público <b>7</b></span><span>Privado <b>149</b></span></span></dd></div>
+<div class="metric"><dt>Workflows de CI/CD</dt>
+<dd><strong class="metric-total">22</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 6"></span><span style="flex-grow: 16"></span></span>
+<span class="metric-split"><span>Público <b>6</b></span><span>Privado <b>16</b></span></span></dd></div>
+<div class="metric"><dt>Commits</dt>
+<dd><strong class="metric-total">697</strong>
+<span class="metric-bar" aria-hidden="true"><span style="flex-grow: 54"></span><span style="flex-grow: 643"></span></span>
+<span class="metric-split"><span>Público <b>54</b></span><span>Privado <b>643</b></span></span></dd></div>
+<div class="metric metric-mentoring"><dt>Pessoas mentoradas</dt>
+<dd><strong class="metric-total">6</strong><span class="metric-standalone">Fora do recorte de código</span></dd></div>
+</dl>
+        <!-- /metrics:overview -->
+        <!-- metrics:breakdown -->
+<table class="inventory-table">
+<caption>Detalhamento das contagens</caption>
+<thead><tr><th scope="col">Indicador</th><th scope="col">Público</th><th scope="col">Privado</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arquivos de teste</th><td>20</td><td>63</td><td>83</td></tr>
+<tr><th scope="row">Arquivos Markdown em docs/</th><td>0</td><td>87</td><td>87</td></tr>
+<tr><th scope="row">Workflows com teste configurado</th><td>5</td><td>7</td><td>12</td></tr>
+</tbody>
+</table>
+<details class="spotlight-details metrics-sources">
+<summary>Commits de referência dos repositórios públicos</summary>
+<ul>
+<li><a href="https://github.com/daniellecorrea/agendaApi/tree/6f8ae50">agendaApi</a></li>
+<li><a href="https://github.com/daniellecorrea/api-assinaturas/tree/b20089c">api-assinaturas</a></li>
+<li><a href="https://github.com/daniellecorrea/api-clientes/tree/b629150">api-clientes</a></li>
+<li><a href="https://github.com/daniellecorrea/apiClientes/tree/33b17e7">apiClientes</a></li>
+<li><a href="https://github.com/daniellecorrea/bd_sistemacontas/tree/e831955">bd_sistemacontas</a></li>
+<li><a href="https://github.com/daniellecorrea/CypressExercicios/tree/6c3ce02">CypressExercicios</a></li>
+<li><a href="https://github.com/daniellecorrea/cypress-test/tree/b8e0b3a">cypress-test</a></li>
+<li><a href="https://github.com/daniellecorrea/faturamentos-api/tree/efa1910">faturamentos-api</a></li>
+<li><a href="https://github.com/daniellecorrea/pedidos-api/tree/064eeb5">pedidos-api</a></li>
+<li><a href="https://github.com/daniellecorrea/productsApi/tree/aa26f82">productsApi</a></li>
+<li><a href="https://github.com/daniellecorrea/produtosApi/tree/1e8f2eb">produtosApi</a></li>
+<li><a href="https://github.com/daniellecorrea/robot-framework/tree/a97a1bd">robot-framework</a></li>
+<li><a href="https://github.com/daniellecorrea/usuarios-api/tree/15f6684">usuarios-api</a></li>
+<li><a href="https://github.com/daniellecorrea/usuariosApi_ij/tree/5afbf91">usuariosApi_ij</a></li>
+</ul>
+</details>
+        <!-- /metrics:breakdown -->
+        <!-- metrics:swagger -->
+<p><strong>12</strong> classes Java de configuração Swagger em código público, não documentos OpenAPI.</p>
+        <!-- /metrics:swagger -->
+      </details>
+      <details class="metrics-details">
+        <summary>Método de contagem e forks de estudo</summary>
+        <p>Cada definição pytest, <code>it</code> ou <code>test</code> em JavaScript e TypeScript, método JUnit, cenário Gherkin ou caso Robot conta uma vez. A parametrização pode aumentar o número de casos executados. Os 2 exemplos Android gerados no taskCon ficam de fora. Markdown exclui relatórios automáticos de monitoramento e dependências. Workflow “com teste” tem comando ou ação de teste configurada, o que não comprova execução. Commits são os alcançáveis no commit indicado.</p>
+        <p>Fontes: <a href="data/metrics.json">dados auditados</a> e <a href="https://github.com/daniellecorrea/daniellecorrea.github.io/blob/main/scripts/update_metrics.py">script de medição</a>.</p>
+        <!-- metrics:forks -->
+<table class="inventory-table">
+<caption>Forks de estudo (não somados)</caption>
+<thead><tr><th scope="col">Repositório</th><th scope="col">Testes</th><th scope="col">Markdown</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/capybara_for_beginners/tree/32c2228">capybara_for_beginners</a></th><td>4</td><td>1</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-basico-v2/tree/e6f5a5b">cypress-basico-v2</a></th><td>0</td><td>19</td></tr>
+<tr><th scope="row"><a href="https://github.com/daniellecorrea/cypress-do-zero-a-nuvem/tree/d563574">cypress-do-zero-a-nuvem</a></th><td>0</td><td>20</td></tr>
+</tbody>
+</table>
+        <!-- /metrics:forks -->
+      </details>
+      <details class="metrics-details">
+        <summary>Por que cada stack: motivos registrados na documentação</summary>
+        <ul class="reasons">
+          <li><strong>Vitrine Smart, Playwright e Cypress:</strong> a mesma cobertura nos dois, para treinar equivalência de padrões. <cite>qa/README.md</cite></li>
+          <li><strong>Vitrine Smart, Baileys:</strong> dispensa o Chrome, que não cabia nos 512 MB da hospedagem avaliada. <cite>wa-gateway/DECISAO-RENDER.md (decisão original)</cite></li>
+          <li><strong>MOVIJ, Python/FastAPI:</strong> ecossistema de coleta em Python, mesma stack da Vitrine Smart e runtime Python na Vercel. <cite>docs/DECISOES.md, ADR-001</cite></li>
+          <li><strong>MOVIJ, sem Next.js por ora:</strong> evita um segundo runtime no app; fica como opção se a interface exigir. <cite>ADR-002</cite></li>
+          <li><strong>MOVIJ, feed .ics:</strong> padrão aberto, sem OAuth para assinar. <cite>ADR-003</cite></li>
+          <li><strong>Avença, Next.js em monólito:</strong> equipe pequena, uma linguagem e um deploy. <cite>docs/ARQUITETURA.md, ADR-001</cite></li>
+          <li><strong>Avença, PostgreSQL sem recursos proprietários:</strong> portabilidade entre fornecedores. <cite>ADR-002</cite></li>
+          <li><strong>Avença, autenticação própria:</strong> sem cota de fornecedor e com encerramento imediato de sessões. <cite>ADR-003</cite></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Danielle Corrêa</span>
+    <a href="index.html">Voltar ao portfólio <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
