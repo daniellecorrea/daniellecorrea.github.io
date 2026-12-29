@@ -77,6 +77,8 @@ nav a:hover { color: var(--accent); }
 .spotlight-panels h3 { font-size: 1.15rem; }
 .inventory { --metric-public: #e0a458; --metric-private: var(--accent); }
 .inventory .spotlight-intro { margin-top: .45rem; }
+.criterion { font-size: .9rem; }
+.criterion strong { color: var(--ink); }
 .metrics-date { margin-top: .55rem; color: var(--ink-muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .metrics-date time { color: var(--ink); }
 .inventory-metrics {

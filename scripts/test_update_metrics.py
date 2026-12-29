@@ -69,6 +69,12 @@ class PublishedDataTest(unittest.TestCase):
             categories = re.search(r'data-categories="([^"]+)"', item)
             self.assertTrue(categories and set(categories[1].split()) <= filters, item)
 
+    def test_page_states_the_counting_criterion_up_front(self):
+        text = (um.ROOT / "index.html").read_text(encoding="utf-8")
+        visible = text.split('id="metricas"')[1].split("<details")[0]
+        self.assertIn("Critério de contagem de testes:", visible)
+        self.assertIn("contagem estática", visible)
+
     def test_page_matches_data(self):
         text = (um.ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(um.render(text, um.SITE_BLOCKS, self.data), text)
